@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable | Microsoft Security Notes</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
+    body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 1.5rem; }
+    main { max-width: 36rem; }
+    h1 { margin-block: 0 0.75rem; }
+    a { font-weight: 650; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page introuvable <span lang="en">/ Page not found</span></h1>
+    <p>Cette adresse n’existe pas. <span lang="en">This address does not exist.</span></p>
+    <p><a id="home" href="/">Retour à l’accueil <span lang="en">/ Back to home</span></a></p>
+  </main>
+  <script>
+    // Project sites are served from /<repository>/, so the home page is the first path segment.
+    if (location.hostname.endsWith('.github.io')) {
+      document.getElementById('home').href = `/${location.pathname.split('/')[1]}/`;
+    }
+  </script>
+</body>
+</html>
