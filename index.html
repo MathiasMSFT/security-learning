@@ -28,12 +28,16 @@
       <h1 data-text="homeTitle">Décrypter Microsoft Security</h1>
       <p class="lede" data-text="intro">Des notes techniques pour comprendre ce que font les services de sécurité Microsoft, comment ils s’articulent et où s’arrêtent leurs responsabilités.</p>
     </header>
-    <noscript>
-      <p class="notice">Activez JavaScript pour afficher le contenu. <span lang="en">Enable JavaScript to display the content.</span></p>
-    </noscript>
-    <section class="catalog" aria-labelledby="topics-title" hidden>
+    <section class="catalog" aria-labelledby="topics-title">
       <h2 id="topics-title" data-text="topics">Sujets</h2>
-      <ul class="topic-grid" role="list"></ul>
+      <!-- Static copy of the cards (French): shown even if scripts fail; scripts replace it with the chosen language. -->
+      <ul class="topic-grid" role="list">
+        <li><a class="card" href="./entra-id/index.html"><p class="eyebrow">Identity / Zero Trust</p><h3>Microsoft Entra ID</h3><p class="muted">Authentification, accès conditionnel et décisions d’accès.</p><p class="card-cta">Ouvrir le dossier →</p></a></li>
+        <li><a class="card" href="./id-governance/index.html"><p class="eyebrow">Access lifecycle / Governance</p><h3>ID Governance</h3><p class="muted">Demandes d’accès, approbations, expiration et cycle de vie.</p><p class="card-cta">Ouvrir le dossier →</p></a></li>
+        <li><a class="card" href="./global-secure-access/index.html"><p class="eyebrow">SSE / Private Access</p><h3>Global Secure Access</h3><p class="muted">Accès réseau aux ressources privées et à Internet.</p><p class="card-cta">Ouvrir le dossier →</p></a></li>
+        <li><a class="card" href="./agents/index.html"><p class="eyebrow">AI agents / Entra Agent ID</p><h3>Agents</h3><p class="muted">Identités d’agent, jetons et autorisations.</p><p class="card-cta">Ouvrir le dossier →</p></a></li>
+        <li><a class="card" href="./use-cases/index.html"><p class="eyebrow">Value / Scenarios</p><h3>Use Cases</h3><p class="muted">Des scénarios concrets qui montrent la valeur de chaque solution, avec les preuves à présenter.</p><p class="card-cta">Ouvrir le dossier →</p></a></li>
+      </ul>
     </section>
   </main>
 

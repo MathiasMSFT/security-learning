@@ -9,11 +9,11 @@ const themeButton = document.querySelector('#theme');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const metaDescription = document.querySelector('meta[name="description"]');
 
+// Storage can be blocked or fail in unexpected ways (browser policy, privacy modes); it must never stop the page.
 function readPreference(key) {
   try {
     return localStorage.getItem(`security-learning:${key}`);
   } catch (error) {
-    if (error.name !== 'SecurityError') throw error;
     console.warn('Browser storage is not available; preferences will not persist.', error);
     return null;
   }
@@ -23,7 +23,6 @@ function savePreference(key, value) {
   try {
     localStorage.setItem(`security-learning:${key}`, value);
   } catch (error) {
-    if (error.name !== 'SecurityError' && error.name !== 'QuotaExceededError') throw error;
     console.warn('Could not save this preference.', error);
   }
 }
@@ -116,7 +115,12 @@ function start() {
 
   systemTheme.addEventListener('change', applyTheme);
   applyTheme();
-  render();
+  try {
+    render();
+  } catch (error) {
+    // Keep the controls usable even if a page renderer fails.
+    console.error('Could not render the page.', error);
+  }
   if (nav) nav.hidden = false;
   document.querySelector('.preferences').hidden = false;
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
