@@ -1,0 +1,106 @@
+site_name: Use Cases
+site_description: >-
+  Use cases that show the value of Microsoft Entra ID, ID Governance, Global
+  Secure Access, and Microsoft Entra Agent ID. Every product fact is grounded in
+  Microsoft Learn.
+# Served as a sub-folder of the Microsoft Security Notes site (GitHub repo MathiasMSFT/security-learning).
+site_url: https://mathiasmsft.github.io/security-learning/use-cases/
+repo_url: https://github.com/MathiasMSFT/security-learning
+repo_name: MathiasMSFT/security-learning
+docs_dir: docs
+copyright: >-
+  Content grounded in Microsoft Learn. Microsoft, Entra, and related names are
+  trademarks of the Microsoft group of companies. This is an independent
+  educational site.
+
+# Fail the build on broken internal links and missing heading anchors.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  language: en
+  icon:
+    logo: material/shield-lock
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tracking    # URL anchor tracking while scrolling
+    - navigation.top         # back-to-top button
+    - toc.follow             # the page outline follows the reading position
+    - content.code.copy      # copy-to-clipboard on code blocks
+    - search.suggest         # search-as-you-type suggestions
+    - search.highlight       # highlight search terms on the page
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  # French is the default language (served at the root); English lives under /en/.
+  # Pages use the suffix structure: index.fr.md and index.en.md.
+  - i18n:
+      docs_structure: suffix
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: fr
+          default: true
+          name: Français
+          build: true
+        - locale: en
+          name: English
+          build: true
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      width: 100%
+      height: auto
+      zoomable: true
+      draggable: true
+  # Per-page "Last updated" dates, pulled from git history. Requires the CI
+  # checkout to use fetch-depth: 0. Set ENABLED_GIT_REVISION_DATE=false to build
+  # locally before the files are committed.
+  - git-revision-date-localized:
+      enabled: !ENV [ENABLED_GIT_REVISION_DATE, true]
+      type: date
+      fallback_to_build_date: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true

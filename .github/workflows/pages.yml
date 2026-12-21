@@ -17,13 +17,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Full history lets the git-revision-date plugin compute each page's "last updated" date.
+          fetch-depth: 0
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: use-cases/requirements.txt
+      - name: Install MkDocs dependencies
+        run: pip install -r use-cases/requirements.txt
       - name: Stage static website
         run: |
           mkdir _site
           cp index.html 404.html _site/
           cp -R assets entra-id id-governance global-secure-access agents _site/
+      - name: Build Use Cases (mkdocs build --strict)
+        run: mkdocs build --strict -f use-cases/mkdocs.yml -d "$GITHUB_WORKSPACE/_site/use-cases"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

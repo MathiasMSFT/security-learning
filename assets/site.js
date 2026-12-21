@@ -30,7 +30,6 @@ function savePreference(key, value) {
 
 let language = readPreference('language') === 'en' ? 'en' : 'fr';
 let theme = readPreference('theme');
-let activeStep = 0;
 
 function applyTheme() {
   const dark = theme === 'dark' || (theme !== 'light' && systemTheme.matches);
@@ -60,31 +59,10 @@ function translate(copy) {
   });
 }
 
-function renderIndex(copy) {
-  const grid = document.querySelector('.topic-grid');
-  grid.replaceChildren();
-  for (const topic of topics) {
-    const item = element('li');
-    const card = link('', `${base}${topic.id}/index.html`, 'card');
-    const title = element('h3', topic.title);
-    title.id = `card-${topic.id}`;
-    card.setAttribute('aria-labelledby', title.id);
-    card.append(
-      element('p', topic.tags, 'eyebrow'),
-      title,
-      element('p', topic[language], 'muted'),
-      element('p', `${copy.explore} →`, 'card-cta'),
-    );
-    item.append(card);
-    grid.append(item);
-  }
-  document.querySelector('.catalog').hidden = false;
-}
-
-function renderDiagram(note, steps) {
-  const list = note.querySelector('.diagram');
-  const detail = note.querySelector('.detail');
+// Builds a row of selectable steps with a detail line below; `onSelect` lets the caller remember the choice.
+function renderSteps(list, detail, steps, selected, onSelect) {
   list.replaceChildren();
+  list.style.setProperty('--steps', steps.length);
 
   const buttons = steps.map(([label], index) => {
     const item = element('li');
@@ -100,7 +78,7 @@ function renderDiagram(note, steps) {
   });
 
   function select(index) {
-    activeStep = index;
+    onSelect(index);
     buttons.forEach((button, position) => {
       button.setAttribute('aria-pressed', String(position === index));
     });
@@ -108,34 +86,7 @@ function renderDiagram(note, steps) {
     detail.replaceChildren(element('strong', label), ` — ${body}`);
   }
 
-  select(activeStep);
-}
-
-function renderArticle() {
-  const note = document.querySelector('.note');
-  const topic = topics.find(candidate => candidate.id === page);
-  const { headline, summary, explanation, steps, distinction, example } = articleContent[language];
-  document.title = `${topic.title}: ${headline} | Microsoft Security Notes`;
-  metaDescription.content = summary;
-  document.querySelector('.crumb-title').textContent = topic.title;
-  note.querySelector('.note-topic').textContent = topic.title;
-  note.querySelector('h1').textContent = headline;
-  note.querySelector('.lede').textContent = summary;
-  note.querySelector('.explanation').textContent = explanation;
-  note.querySelector('.distinction-title').textContent = distinction[0];
-  note.querySelector('.distinction-text').textContent = distinction[1];
-  note.querySelector('.example-text').textContent = example;
-  renderDiagram(note, steps);
-
-  const references = note.querySelector('.references ul');
-  references.replaceChildren();
-  const locale = language === 'fr' ? 'fr-fr' : 'en-us';
-  for (const [path, enLabel, frLabel] of articleContent.references) {
-    const item = element('li');
-    item.append(link(language === 'fr' ? frLabel : enLabel, `https://learn.microsoft.com/${locale}/entra/${path}`));
-    references.append(item);
-  }
-  note.hidden = false;
+  select(selected);
 }
 
 function render() {
@@ -145,36 +96,30 @@ function render() {
   languageButton.textContent = language === 'fr' ? 'English' : 'Français';
   translate(copy);
 
-  nav.replaceChildren();
-  for (const topic of topics) {
-    const topicLink = link(topic.title, `${base}${topic.id}/index.html`);
-    if (topic.id === page) topicLink.setAttribute('aria-current', 'page');
-    nav.append(topicLink);
-  }
-
-  if (page === 'home') {
-    metaDescription.content = copy.description;
-    renderIndex(copy);
-  } else {
-    renderArticle();
-  }
+  if (typeof renderNav === 'function') renderNav(copy);
+  renderPage(copy);
 }
 
-languageButton.addEventListener('click', () => {
-  language = language === 'fr' ? 'en' : 'fr';
-  render();
-  savePreference('language', language);
-});
+// Runs after every deferred script, so the page renderer and its content are already defined.
+function start() {
+  languageButton.addEventListener('click', () => {
+    language = language === 'fr' ? 'en' : 'fr';
+    render();
+    savePreference('language', language);
+  });
 
-themeButton.addEventListener('click', () => {
-  theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeButton.addEventListener('click', () => {
+    theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    savePreference('theme', theme);
+  });
+
+  systemTheme.addEventListener('change', applyTheme);
   applyTheme();
-  savePreference('theme', theme);
-});
+  render();
+  if (nav) nav.hidden = false;
+  document.querySelector('.preferences').hidden = false;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
 
-systemTheme.addEventListener('change', applyTheme);
-applyTheme();
-render();
-nav.hidden = false;
-document.querySelector('.preferences').hidden = false;
-document.getElementById(location.hash.slice(1))?.scrollIntoView();
+document.addEventListener('DOMContentLoaded', start);

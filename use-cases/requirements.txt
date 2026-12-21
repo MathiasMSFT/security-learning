@@ -1,0 +1,13 @@
+# Use Cases — documentation build dependencies
+# Same pinned versions as the Microsoft Security Workshop model, plus the i18n plugin
+# that provides the French/English language switch.
+
+mkdocs-material==9.7.6
+mkdocs-glightbox==0.4.0
+mkdocs-git-revision-date-localized-plugin==1.2.9
+mkdocs-static-i18n==1.3.1
+pymdown-extensions==11.0.1
+# Markdown is pinned explicitly: pymdownx.superfences (fenced code blocks) breaks
+# if Markdown floats to an incompatible release, so keep this pinned to a version
+# verified to work with the pinned pymdown-extensions above.
+markdown==3.10.2

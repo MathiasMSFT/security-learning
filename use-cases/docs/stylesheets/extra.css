@@ -1,0 +1,52 @@
+/* Use Cases — small visual polish on top of Material.
+   Kept intentionally minimal; the theme does the heavy lifting. */
+
+/* Hero block at the top of the page */
+.use-case-hero {
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(135deg, var(--md-primary-fg-color), var(--md-accent-fg-color));
+  color: #fff;
+  margin-bottom: 1.4rem;
+}
+.use-case-hero h1,
+.use-case-hero p {
+  color: #fff;
+}
+.use-case-hero h1 {
+  margin-top: 0;
+}
+.use-case-hero p {
+  margin-bottom: 0;
+  opacity: 0.95;
+}
+.use-case-hero a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Make Material grid cards feel a touch more clickable */
+.md-typeset .grid.cards > ul > li {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Mermaid diagrams: center and give breathing room */
+.md-typeset .mermaid {
+  margin: 1.2rem auto;
+  text-align: center;
+}
+
+/* Use-case blocks: challenge / what it does / evidence / learn more */
+.md-typeset .use-case {
+  margin: 1rem 0 1.6rem;
+  padding: 0.2rem 1rem 0.4rem;
+  border-inline-start: 4px solid var(--md-accent-fg-color);
+}
+.md-typeset .use-case ul {
+  margin-top: 0.4rem;
+}
