@@ -21,14 +21,98 @@ No human, neither at the helpdesk nor among the managers, has the privilege requ
 ### Prerequisites
 
 - A **Microsoft Entra ID group**.
-- Assign this group to the **Temporary Access Pass (TAP) authentication method**.
 - An **ID Governance license**.
 - An **Azure subscription**.
 
 ### Steps
 
-!!! note "Coming soon"
-    The steps are being written.
+#### Step 1: assign the group to the TAP authentication method
+
+Before users can sign in with a TAP, the method must be enabled in the Authentication methods policy, and you choose which users and groups can use it.
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an **Authentication Policy Administrator**.
+2. Browse to **Entra ID > Authentication methods > Policies**.
+3. From the list of methods, select **Temporary Access Pass**.
+4. Select **Enable**, then choose the users and groups to include: select your **Microsoft Entra ID group**.
+5. (Optional) Select **Configure** to change the default TAP settings, then **Update**.
+6. Select **Save** to apply the policy.
+
+??? note "Configurable TAP settings (default values)"
+    - **Minimum lifetime**: 1 hour (10 to 43,200 minutes, that is 30 days).
+    - **Maximum lifetime**: 8 hours (10 to 43,200 minutes).
+    - **Default lifetime**: 1 hour (10 to 43,200 minutes); an individual pass can override it, within the minimum and maximum lifetime.
+    - **One-time use**: False by default. If you enforce it in the policy, all passes created in the tenant are one-time use.
+    - **Length**: 8 characters by default (8 to 48).
+
+#### Step 2: create a catalog for operational activities
+
+A catalog is a container of resources and access packages. Create one to group what relates to these activities, for example **Operational activities**.
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an **Identity Governance Administrator**.
+2. Browse to **ID Governance > Catalogs**.
+3. Select **New catalog**.
+4. Enter a unique name, for example **Operational activities**, and a description.
+5. Set **Enabled** to **Yes** if you want the access packages in the catalog to be available to request as soon as they’re created. Leave **Enabled for external users** set to **No** if the packages in this catalog only concern users already in the directory.
+6. Select **Create**.
+
+#### Step 3: create a custom extension in this catalog
+
+A custom extension links an Azure Logic App to a catalog: it can then be called from the access package policies of this catalog. This feature requires a Microsoft Entra ID Governance or Microsoft Entra Suite license.
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an **Identity Governance Administrator**. Least privilege roles also include Catalog owner and Resource group owner.
+2. Browse to **ID Governance > Catalogs**, then select the **Operational activities** catalog.
+3. In the left menu, select **Custom Extensions**, then **Add a Custom Extension**.
+4. **Basics** tab: enter the name of the extension, which should be the name of the Logic App you’re linking, and a description of the workflow.
+5. **Extension Type** tab: choose the type that matches the policy stage where the extension will be called.
+    - ✅**Request workflow**: supports the stages *access package request is created*, *request is approved*, *assignment is granted*, and *assignment is removed*. This type supports *Launch and wait*.
+    - **Pre-expiration workflow**: supports the stages *14 days before assignment expiry* and *1 day before expiration*. This type doesn’t support *Launch and wait*.
+6. **Extension Configuration** tab: choose the behavior.
+    - ✅**Launch and continue**: the policy action triggers the Logic App, then the access package process continues.
+    - **Launch and wait**: the process is paused until the Logic App completes its task and a resume action is sent. If no response comes back within the defined wait time, the process is considered a failure.
+7. **Details** tab: choose whether to create a new Logic App (default) or use an existing consumption plan Logic App. In both cases, provide:
+    - an **Azure subscription**
+    - a **resource group** that has Logic App resource creation permissions, if you create a new Logic App.
+8. **Review and Create** tab: review the summary, then select **Create**.
+
+The extension then appears in the **Custom Extensions** tab of the catalog, and you can call it in access package policies.
+
+!!! info "Good to know"
+    A new Logic App created from this wizard starts **blank**: you then need to edit its definition in the Logic App designer. The path `/subscriptions/{SubscriptionId}/resourceGroups/{RG Name}/providers/Microsoft.Logic/workflows/{Logicapp Name}` can’t exceed 150 characters.
+
+!!! note "Logic App coming soon"
+    The Logic App used to generate and send the TAP will be added to this page.
+
+#### Step 4: create the "Request a TAP" access package
+
+An access package must be in a catalog, and you can’t move it to another catalog after it’s created: create it directly in the **Operational activities** catalog.
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an **Identity Governance Administrator**. Least privilege roles also include Catalog owner and Access package manager.
+2. Browse to **ID Governance > Entitlement management > Access package**, then select **New access package**.
+3. **Basics** tab: enter the name **Request a TAP** and a description (users see this information when they submit a request). In the **Catalog** list, select **Operational activities**, then **Next: Resource roles**.
+4. **Resource roles** tab: select the **Groups and Teams** resource type, then, in the panel that appears, choose the **Microsoft Entra ID group created in the prerequisites and assigned to the TAP method in step 1**. In the **Role** list, select **Member**. Identities who request and receive the package thus become members of the group, which lets them use the TAP. Then select **Next: Requests**.
+5. **Requests** tab: create the initial policy, which specifies who can request the package, with its approval and lifecycle settings.
+
+    !!! tip "Rename the policy"
+        **Initial Policy** is the name assigned by default to this first policy. It’s recommended to change it to **Self-Assignment**: it’s much more meaningful.
+
+6. **Lifecycle** tab: enable expiration.
+    - In the **Expiration** section, set **Access package assignments expire** to **Number of days**, then enter **1**.
+    - Leave **Users can request specific timeline** set to **No**: the user can’t choose a period.
+    - Select **Show advanced expiration settings** and leave **Allow users to extend access** set to **No**: the user can’t extend this access.
+
+    The goal is to be able to remove this method offered to the employee: when the assignment expires, the access granted by the package is removed.
+
+7. **Custom Extensions** tab: call the custom extension from the policy.
+    - In the **Stage** menu, select **Request is created**.
+    - In the **Custom Extension** menu, select the custom extension (Logic App) you created in step 3. It must be of the **Request workflow** type, the type that supports this stage.
+
+Every access package must have at least one policy for identities to be assigned to it. You can then add more policies, add or remove resource roles, and change the hidden setting.
+
+!!! note "Package settings coming soon"
+    The request policy (who can request and for whom) is being written.
+
+!!! note "Next steps coming soon"
+    The next steps are being written.
 
 ## Result
 
@@ -41,4 +125,8 @@ In less than one minute, the new employee can sign in with a TAP, then change th
 ## Learn more
 
 - [Configure a Temporary Access Pass](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass)
+- [Create and manage a catalog of resources in entitlement management](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-catalog-create)
+- [Trigger Logic Apps with custom extensions in entitlement management](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-logic-apps-integration)
+- [Create an access package in entitlement management](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create)
+- [Change lifecycle settings for an access package](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-lifecycle-policy)
 - [Conditional Access authentication strengths](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths)
