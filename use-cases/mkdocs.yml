@@ -67,15 +67,9 @@ nav:
       - Conditional Access:
           - entra-id/conditional-access/index.md
           - entra-id/conditional-access/protect-admins.md
-      - entra-id/report-only.md
-      - entra-id/coverage-gaps.md
-      - entra-id/emergency-access.md
   - ID Governance:
       - id-governance/index.md
-      - id-governance/time-limited-access.md
-      - id-governance/delegate-to-business.md
-      - id-governance/attribute-based-access.md
-      - id-governance/approval-traceability.md
+      - id-governance/secure-fast-tap.md
   - Global Secure Access:
       - global-secure-access/index.md
       - global-secure-access/no-legacy-vpn.md

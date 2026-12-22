@@ -22,29 +22,11 @@ Les états des demandes, de *Soumise* à *Accès expiré*, et les affectations q
 
 <div class="grid cards" markdown>
 
-- **[Donner un accès limité dans le temps à une équipe projet ou à un partenaire](time-limited-access.md)**
+- **[Obtenir un TAP rapidement et de manière sécuritaire](secure-fast-tap.md)**
 
     ---
 
-    Packages d’accès avec approbation et expiration, y compris pour des organisations connectées.
-
-- **[Laisser les métiers gérer leurs propres accès](delegate-to-business.md)**
-
-    ---
-
-    Catalogues et délégation, pour que le service informatique ne soit plus le goulot d’étranglement.
-
-- **[Attribuer et retirer un accès selon les attributs](attribute-based-access.md)**
-
-    ---
-
-    Stratégies d’affectation automatique pilotées par les propriétés de l’identité.
-
-- **[Un accès soumis à l’approbation du responsable, avec traçabilité](approval-traceability.md)**
-
-    ---
-
-    Justification, approbation en une ou plusieurs étapes, et états de la demande.
+    Un manager demande un Temporary Access Pass pour un nouvel employé, sans communiquer de mot de passe.
 
 </div>
 

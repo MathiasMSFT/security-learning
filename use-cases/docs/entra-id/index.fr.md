@@ -16,7 +16,7 @@ Des décisions d’accès fondées sur des signaux : bloquer, accorder ou exiger
 
 ## Preuve à montrer
 
-Les résultats par stratégie dans les journaux de connexion, et l’onglet *Couverture* de l’accès conditionnel.
+Les résultats par stratégie dans les journaux de connexion.
 
 ## Cas d’usage
 
@@ -26,25 +26,7 @@ Les résultats par stratégie dans les journaux de connexion, et l’onglet *Cou
 
     ---
 
-    Exiger l’authentification multifacteur pour les rôles d’administration.
-
-- **[Déployer une nouvelle stratégie sans mauvaise surprise](report-only.md)**
-
-    ---
-
-    Mode rapport seul et outil What If, avant de passer une stratégie à *Activé*.
-
-- **[Voir et combler les trous de couverture](coverage-gaps.md)**
-
-    ---
-
-    Repérer les applications qui n’ont aucune stratégie d’accès conditionnel.
-
-- **[Garder la main en cas d’urgence](emergency-access.md)**
-
-    ---
-
-    Comptes d’accès d’urgence, exclus des stratégies qui bloquent la connexion.
+    Exiger l’authentification multifacteur résistante à l’hameçonnage pour les rôles d’administration.
 
 </div>
 
@@ -54,7 +36,4 @@ Toutes les pages sont sur Microsoft Learn.
 
 - [Qu’est-ce que l’accès conditionnel ?](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/overview)
 - [Créer une stratégie d’accès conditionnel](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/concept-conditional-access-policies)
-- [Mode rapport seul et insights](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/concept-conditional-access-report-only)
-- [Outil What If](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/what-if-tool)
 - [Stratégies d’accès conditionnel courantes](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/concept-conditional-access-policy-common)
-- [Gérer les comptes d’accès d’urgence](https://learn.microsoft.com/fr-fr/entra/identity/role-based-access-control/security-emergency-access)

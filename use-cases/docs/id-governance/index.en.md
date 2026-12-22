@@ -22,29 +22,11 @@ Request states, from *Submitted* to *Access expired*, and assignments that expir
 
 <div class="grid cards" markdown>
 
-- **[Give time-limited access to a project team or a partner](time-limited-access.md)**
+- **[Get a TAP quickly and securely](secure-fast-tap.md)**
 
     ---
 
-    Access packages with approval and expiration, including for connected organizations.
-
-- **[Let the business manage its own access](delegate-to-business.md)**
-
-    ---
-
-    Catalogs and delegation, so IT isn’t the bottleneck.
-
-- **[Assign and remove access based on attributes](attribute-based-access.md)**
-
-    ---
-
-    Automatic assignment policies driven by identity properties.
-
-- **[Access that needs the manager’s approval, with traceability](approval-traceability.md)**
-
-    ---
-
-    Justification, single- or multi-stage approval, and request states.
+    A manager requests a Temporary Access Pass for a new employee, without communicating a password.
 
 </div>
 

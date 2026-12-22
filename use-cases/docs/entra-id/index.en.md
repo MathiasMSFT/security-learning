@@ -16,7 +16,7 @@ Access decisions based on signals: block, grant, or require additional controls 
 
 ## Evidence to show
 
-Per-policy results in the sign-in logs, and the *Coverage* tab of Conditional Access.
+Per-policy results in the sign-in logs.
 
 ## Use cases
 
@@ -26,25 +26,7 @@ Per-policy results in the sign-in logs, and the *Coverage* tab of Conditional Ac
 
     ---
 
-    Require multifactor authentication for administrative roles.
-
-- **[Roll out a new policy without nasty surprises](report-only.md)**
-
-    ---
-
-    Report-only mode and the What If tool, before switching a policy to *On*.
-
-- **[See and close coverage gaps](coverage-gaps.md)**
-
-    ---
-
-    Find the applications that have no Conditional Access policy.
-
-- **[Stay in control in an emergency](emergency-access.md)**
-
-    ---
-
-    Emergency access accounts, excluded from policies that block sign-in.
+    Require phishing-resistant multifactor authentication for administrative roles.
 
 </div>
 
@@ -54,7 +36,4 @@ All pages are on Microsoft Learn.
 
 - [What is Conditional Access?](https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview)
 - [Build a Conditional Access policy](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policies)
-- [Policy insights and report-only mode](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only)
-- [The What If tool](https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool)
 - [Common Conditional Access policies](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common)
-- [Manage emergency access admin accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access)
