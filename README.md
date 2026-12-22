@@ -24,7 +24,7 @@ agents/                    Index Agents
     index.html
     assets/content.js      Contenu FR/EN, règles du simulateur et sources
 use-cases/                 Sous-site MkDocs Material (FR/EN) : la valeur des solutions
-apps/                      Applications autonomes, une par dossier (apps/secure-workforce-tenant/)
+apps/                      Applications autonomes, une par dossier (secure-workforce-tenant/, e7-value-explorer/)
 .github/workflows/         Déploiement GitHub Pages
 ```
 

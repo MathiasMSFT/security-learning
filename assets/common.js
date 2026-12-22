@@ -113,4 +113,12 @@ const apps = [
     fr: 'Suivi interactif de 154 contrôles pour sécuriser un tenant Microsoft Entra Workforce, avec statuts, tags, export JSON/CSV et liens Microsoft Learn.',
     en: 'Interactive tracker of 154 controls to secure a Microsoft Entra Workforce tenant, with statuses, tags, JSON/CSV export, and Microsoft Learn links.',
   },
+  {
+    id: 'e7-value-explorer',
+    title: 'Microsoft 365 E7 value explorer',
+    titles: { fr: 'Explorateur de valeur Microsoft 365 E7', en: 'Microsoft 365 E7 value explorer' },
+    tags: 'Value / Microsoft 365 E7',
+    fr: 'Catalogue de 51 cas d’usage pour présenter la valeur de Microsoft 365 E7, en distinguant le socle E5 des ajouts E7, avec KPI, pilote, limites et sources Microsoft.',
+    en: 'Catalog of 51 use cases to present the value of Microsoft 365 E7, separating the E5 baseline from E7 additions, with KPIs, pilot, limits, and Microsoft sources.',
+  },
 ];

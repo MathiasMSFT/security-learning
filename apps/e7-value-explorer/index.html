@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Découvrir la valeur business de Microsoft 365 E7 : cas d'usage, KPI, prérequis et sources Microsoft.">
+<title>E7 | Explorateur de valeur business</title>
+<style>
+:root{--navy:#112b37;--ink:#17333e;--muted:#586d75;--bg:#f4f6f5;--line:#dce4e3;--teal:#126d63;--lime:#d8f18b;--orange:#fae0cb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #278bcb;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}h1,h2,h3,p{margin-top:0}button:disabled{opacity:.45;cursor:not-allowed}.skip{position:fixed;top:-80px;left:20px;z-index:10;background:white;padding:12px}.skip:focus{top:10px}
+.layout{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--navy);color:#fff;padding:32px 23px;display:flex;flex-direction:column;gap:27px}.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}.brand-icon{display:grid;place-items:center;width:44px;height:44px;background:var(--lime);color:var(--navy);border-radius:13px;font-size:22px;font-weight:800}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:1.9px;font-weight:700}.sidebar .eyebrow{color:#b3c7ca}.sidebar p{color:#c7d7da;font-size:13px}.nav-list{display:grid;gap:7px}.nav-list button{border:0;border-radius:9px;text-align:left;padding:12px 13px;background:transparent;color:#d6e3e5}.nav-list button[aria-pressed=true]{background:#294550;color:white}.nav-list button:hover{background:#294550}.nav-count{float:right;font-size:12px;background:#3b5661;border-radius:5px;padding:1px 7px}.sidebar-note{margin-top:auto;border-top:1px solid #38515c;padding-top:21px}.sidebar-note a{color:var(--lime)}main{padding:30px 42px 45px;max-width:1600px;width:100%}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px;color:var(--muted);font-size:12px}.live-label{display:inline-flex;align-items:center;gap:7px}.dot{height:7px;width:7px;border-radius:100%;background:var(--teal)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:white;color:var(--ink);font-weight:600;font-size:13px}.btn:hover{border-color:var(--teal)}.btn-primary{background:var(--teal);border-color:var(--teal);color:white}.btn[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}.hero{background:#e7eeea;border:1px solid #d5e0d9;border-radius:18px;padding:32px 35px;display:grid;grid-template-columns:1fr 215px;gap:25px;align-items:center;margin-bottom:22px}.hero .eyebrow{color:var(--teal);margin-bottom:12px}h1{font-size:clamp(28px,3.2vw,43px);letter-spacing:-1.5px;line-height:1.13;margin-bottom:16px;max-width:750px}.hero p{color:var(--muted);max-width:690px;margin-bottom:0}.hero-art{background:var(--navy);color:white;border-radius:16px;padding:23px;transform:rotate(2deg)}.hero-art strong{font-size:54px;line-height:1;color:var(--lime);display:block;margin-bottom:16px}.hero-art span{display:block;font-size:12px;padding:7px 0;border-top:1px solid #44606a}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:23px}.metric{padding:17px 20px;background:white;border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;gap:15px}.metric strong{font-size:28px;font-weight:700}.metric span{color:var(--muted);font-size:12px}.notice{border-left:3px solid #bd7548;background:#fff6ed;padding:12px 16px;font-size:13px;margin-bottom:24px;border-radius:0 7px 7px 0}.notice p{margin:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:13px}.section-head h2{font-size:22px;letter-spacing:-.5px;margin:0}.section-head span{font-size:12px;color:var(--muted)}.filters{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}.filter-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}label{font-size:12px;font-weight:650;display:block;margin-bottom:5px}input[type=search],select{width:100%;border:1px solid #c6d4d5;border-radius:7px;background:white;color:var(--ink);padding:10px 11px;min-height:43px}input[type=search]::placeholder{color:#687d85}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:20px;padding:6px 13px;font-size:12px}.chip[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}.filter-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}.reset{background:none;border:0;color:var(--teal);font-size:12px;text-decoration:underline;padding:6px}.results-label{font-size:13px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;display:flex;flex-direction:column;transition:border-color .15s}.card:hover{border-color:#94b5b1}.card.selected{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:13px}.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:5px;padding:4px 7px;line-height:1.4}.tag-extra{background:#e7f2d1;color:#3b5c0e}.tag-base{background:#eaf0f4;color:#365d77}.card-number{color:#60737b;font-size:11px}.path{font-size:11px;color:var(--muted);margin-bottom:8px}.card h3{font-size:18px;line-height:1.32;letter-spacing:-.25px;margin-bottom:11px}.card .value{font-size:13px;color:var(--muted);margin-bottom:15px}.outcome{font-size:11px;font-weight:650;color:var(--teal);margin-bottom:19px}.card-actions{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between}.card-actions .btn{font-size:12px;padding:8px 10px}.select-btn{border:1px solid var(--line);background:white;color:var(--teal);border-radius:7px;padding:8px 10px;font-size:12px}.select-btn[aria-pressed=true]{background:#e4f2ec;border-color:var(--teal)}.empty{padding:40px;text-align:center;background:white;border:1px dashed #b6c9ca;border-radius:12px}.empty h3{margin-bottom:7px}.empty p{color:var(--muted)}[hidden]{display:none!important}.boundary{margin-top:35px;border:1px solid var(--line);background:white;border-radius:12px;padding:21px}.boundary summary{font-weight:650;cursor:pointer}.boundary ul{padding-left:20px;color:var(--muted);font-size:13px}.boundary li{margin-top:9px}.foot{font-size:11px;color:var(--muted);margin-top:24px}.error{background:#fff0f0;border:1px solid #a62f2f;padding:20px;color:#8d2424;margin-bottom:18px}
+dialog{border:0;border-radius:17px;width:min(900px,calc(100% - 30px));max-height:90vh;padding:0;color:var(--ink);box-shadow:0 20px 80px #102a3655}dialog::backdrop{background:#0e2535a8}.dialog-header{background:#e7eeea;padding:26px 31px;position:relative}.dialog-header h2{font-size:27px;letter-spacing:-.6px;line-height:1.2;padding-right:30px;margin:13px 0}.close{position:absolute;right:18px;top:17px;font-size:22px;background:white;border:1px solid #c4d2d0;border-radius:8px;width:36px;height:36px;line-height:1}.detail-body{padding:27px 31px}.exec{padding:18px 20px;background:var(--navy);color:white;border-radius:10px;margin-bottom:24px}.exec .eyebrow{color:var(--lime);margin-bottom:9px}.exec p{margin:0}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}.detail-section h3{font-size:13px;color:var(--teal);margin-bottom:7px}.detail-section p{font-size:14px;margin-bottom:0}.detail-full{grid-column:1/-1}.kpi{background:#f1f5f1;border:1px solid #dde7dd;border-radius:9px;padding:16px}.limits{background:#fff5eb;padding:16px;border-radius:9px}.source-list{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;padding:0;list-style:none;margin:0}.source-list a{display:inline-block;padding:5px 0}.dialog-footer{margin-top:23px;display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-footer small{font-size:11px;color:var(--muted)}.status{font-size:12px;color:var(--teal);min-height:20px;margin-top:8px}#print-area{display:none}
+@media(min-width:1600px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:1200px){main{padding:25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:222px minmax(0,1fr)}.sidebar{padding:27px 18px}.hero{grid-template-columns:1fr;padding:26px}.hero-art{display:none}}@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{padding:17px 20px;gap:15px}.sidebar>p,.sidebar-note,.sidebar>.eyebrow{display:none}.nav-list{display:flex;flex-wrap:wrap;gap:5px}.nav-list button{font-size:12px;padding:8px 10px}.nav-count{margin-left:8px}.brand-icon{width:35px;height:35px;font-size:18px}.topbar{align-items:flex-start}.filter-row{grid-template-columns:1fr}.hero{padding:23px}.metrics{gap:8px}.metric{padding:13px;gap:9px}.metric strong{font-size:23px}.metric span{font-size:11px}.detail-grid{grid-template-columns:1fr}.detail-full{grid-column:auto}}@media(max-width:500px){main{padding:18px 14px}.cards{grid-template-columns:1fr}.topbar{flex-direction:column}.metrics{grid-template-columns:1fr}.metric{padding:10px 15px}.metric strong{min-width:35px}.section-head{align-items:flex-start}.section-head span{max-width:110px;text-align:right}.dialog-header,.detail-body{padding:22px}.dialog-footer{align-items:flex-start;flex-direction:column}h1{letter-spacing:-.8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#language{width:auto;min-height:38px;padding:8px 10px}
+.custom-tools{margin-bottom:20px;align-items:center}.custom-tools small{color:var(--muted);font-size:12px}.case-form{padding:25px 30px}.case-form input,.case-form textarea{width:100%;border:1px solid #c6d4d5;border-radius:7px;padding:10px;font:inherit;color:var(--ink)}.case-form textarea{resize:vertical;min-height:76px}.case-form fieldset{border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}.case-form legend{font-weight:700;padding:0 7px}.case-form .field{margin-bottom:14px}.case-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}.case-languages{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.source-row{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.source-row:first-child{border-top:0;padding-top:0}.source-labels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-help{color:var(--muted);font-size:13px}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.personal-label{color:var(--teal);font-weight:650}#custom-error{margin-top:10px}
+@media(max-width:700px){.case-languages,.case-meta,.source-labels{grid-template-columns:1fr}.case-form{padding:20px}.custom-tools small{width:100%}}
+@media print{body{background:white;font-size:11pt}.layout,dialog,.skip{display:none!important}#print-area{display:block}#print-area h1{font-size:25pt}#print-area h2{font-size:17pt}#print-area h3{font-size:11pt;color:#17333e;margin-bottom:4px}#print-area p{margin-bottom:10px}#print-area article{break-before:page}#print-area a{color:#17333e;overflow-wrap:anywhere}#print-area .source-list{display:block}#print-area .source-list a::after{content:" — " attr(href);font-size:9pt}.print-meta{font-size:10pt;color:#485e66}@page{margin:18mm}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogue">Aller au catalogue</a>
+<div class="layout">
+<aside class="sidebar" aria-label="Composants de la licence">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">E7</span>Value Explorer</div>
+  <p>Des capacités technologiques.<br>Des décisions business.</p>
+  <div><p class="eyebrow">Explorer les composants</p><nav class="nav-list" id="suite-nav" aria-label="Filtrer par composant"></nav></div>
+  <div class="sidebar-note"><p class="eyebrow">Le bon angle</p><p>Quel problème résout-on ?<br>Pour qui ? Avec quelle preuve ?</p><a href="https://www.microsoft.com/en-us/microsoft-365/enterprise/e7" target="_blank" rel="noopener noreferrer">Voir l'offre Microsoft E7 ↗</a></div>
+</aside>
+<main id="main">
+  <header class="topbar"><span class="live-label"><span class="dot" aria-hidden="true"></span> MICROSOFT 365 / LECTURE BUSINESS</span><div class="toolbar"><button class="btn" id="selection-toggle" aria-pressed="false">Ma sélection (0)</button><button class="btn" id="export" disabled>Exporter JSON</button><button class="btn" id="print">Imprimer les fiches</button><select id="language" class="btn" aria-label="Langue / Language"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option></select></div></header>
+  <section class="hero" aria-labelledby="hero-title"><div><p class="eyebrow">De la licence à l'impact</p><h1 id="hero-title">Votre E7 peut faire plus.<br>Voyez ce qu'elle change.</h1><p>Explorez des cas d'usage précis, reliez chaque fonctionnalité à un enjeu métier et préparez un pilote avec des indicateurs mesurables.</p></div><div class="hero-art" aria-hidden="true"><strong>E7</strong><span>01 / Microsoft 365 E5</span><span>02 / Microsoft 365 Copilot</span><span>03 / Microsoft Agent 365</span><span>04 / Microsoft Entra Suite</span></div></section>
+  <div class="metrics" aria-label="Couverture du catalogue"><div class="metric"><strong id="total-cases">0</strong><span>cas d'usage concrets<br>à explorer</span></div><div class="metric"><strong id="total-products">0</strong><span>produits ou domaines<br>couverts</span></div><div class="metric"><strong>4</strong><span>composants E7<br>reliés à la valeur</span></div></div>
+  <div class="notice"><p><strong>Inclus ne veut pas dire activé.</strong> Catalogue prioritaire, non exhaustif, documenté au 20 novembre 2026. Les bénéfices sont attendus, pas garantis. Chaque fiche précise les prérequis et limites ; les droits dépendent aussi du contrat, du marché et de la variante Teams.</p></div>
+  <div class="toolbar custom-tools"><button class="btn btn-primary" id="add-case">+ Ajouter un cas</button><button class="btn" id="backup-cases" disabled>Sauvegarder mes cas (JSON)</button><button class="btn" id="import-cases">Importer des cas</button><input id="import-file" type="file" accept=".json,application/json" aria-label="Importer des cas / Import cases" hidden><small id="custom-count">0 cas personnel · stockage dans ce navigateur</small></div>
+  <div class="error" id="custom-error" role="alert" hidden></div>
+  <section id="catalogue" aria-labelledby="catalogue-title">
+    <div class="section-head"><h2 id="catalogue-title">Quel impact recherchez-vous ?</h2><span>Cas illustratifs · Sources Microsoft</span></div>
+    <div class="filters"><div class="filter-row"><div><label for="search">Rechercher un besoin ou une capacité</label><input type="search" id="search" placeholder="Exfiltration, MFA, onboarding, finance…"></div><div><label for="product">Produit / domaine</label><select id="product"><option value="all">Tous les produits</option></select></div><div><label for="entitlement">Origine des droits</label><select id="entitlement"><option value="all">Tout E7</option><option value="extra">Ajouts E7 par rapport à E5</option><option value="base">Déjà dans le socle E5</option></select></div></div><div class="chips" id="outcome-filters" role="group" aria-label="Enjeu métier"></div><div class="filter-footer"><p class="results-label" id="result-count" role="status" aria-live="polite"></p><button class="reset" id="reset">Réinitialiser les filtres</button></div></div>
+    <div class="error" id="error" role="alert" hidden></div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty" hidden><h3>Aucun cas dans cette vue</h3><p id="empty-message">Élargissez vos filtres ou essayez un autre mot-clé.</p><button class="btn" id="empty-reset">Voir tout le catalogue</button></div>
+    <p class="status" id="action-status" role="status" aria-live="polite"></p>
+  </section>
+  <details class="boundary"><summary>Ce que cette licence ne promet pas — points de vigilance</summary><ul><li><strong>Tenant Restrictions n'est pas un DLP universel.</strong> Le profil Microsoft GSA est déjà disponible avec Entra ID P1/P2. La restriction vise les accès externes couverts, pas tous les canaux d'exfiltration ni les droits dans votre propre tenant.</li><li><strong>Private Access n'ajoute pas du MFA au code d'une application.</strong> Conditional Access protège le chemin réseau publié. Les accès directs et l'authentification native doivent aussi être maîtrisés.</li><li><strong>Teams / Teams Phone :</strong> vérifier la variante avec ou sans Teams. La connectivité PSTN, les numéros et les consommations téléphoniques sont à prévoir ; Teams Premium n'est pas présumé inclus.</li><li><strong>Intune :</strong> les capacités avancées décrites ici sont annoncées dans E5 à partir de juillet 2026. Vérifier l'activation effective du tenant et les plateformes supportées.</li><li><strong>Security Copilot :</strong> capacité mensuelle incluse sous conditions, pas un service illimité. <strong>Sentinel</strong> reste soumis à ses propres coûts de collecte, stockage et analyse.</li><li><strong>Agents / Copilot Studio :</strong> droits inclus pour certains usages de l'utilisateur licencié, sous limites d'usage raisonnable. Les canaux externes, usages autonomes, connecteurs et consommations non couverts nécessitent une validation spécifique.</li><li><strong>Windows 365, Fabric / Power BI Premium, Planner Premium, Visio desktop et Purview Data Governance hors périmètre M365 :</strong> ne pas confondre intégration à l'écosystème et droit automatiquement inclus.</li><li><strong>Conformité :</strong> un contrôle technique n'est ni une certification ni une garantie de conformité. Conserver l'analyse juridique, la gouvernance et les preuves opérationnelles.</li></ul></details>
+  <footer class="foot">Support indépendant d'aide à la décision · Aucun accès à votre tenant · Aucune télémétrie · La sélection est conservée seulement pendant cette ouverture du fichier.</footer>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+<dialog id="case-editor" aria-labelledby="editor-title"><div id="editor-content"></div></dialog>
+<div id="print-area"></div>
+<noscript><p class="error">Activez JavaScript pour explorer le catalogue interactif. Aucun script externe n'est requis.</p></noscript>
+<script>
+"use strict";
+const verifiedDate = "20 novembre 2026";
+const sources = {
+  e7: {label:"Offre Microsoft 365 E7",url:"https://www.microsoft.com/en-us/microsoft-365/enterprise/e7"},
+  licenses: {label:"Guide des suites et licences",url:"https://www.microsoft.com/licensing/guidance/subscription-suites"},
+  entra: {label:"Offres Microsoft Entra",url:"https://www.microsoft.com/en-us/security/microsoft-entra-pricing"},
+  gsa: {label:"GSA : fonctionnalités et licences",url:"https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access"},
+  tr: {label:"Universal Tenant Restrictions",url:"https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-universal-tenant-restrictions"},
+  private: {label:"Private Access et accès par application",url:"https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access"},
+  governance: {label:"Entra ID Governance",url:"https://learn.microsoft.com/en-us/entra/id-governance/identity-governance-overview"},
+  tenantGovernance: {label:"Documentation Tenant Governance",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/"},
+  tenantOverview: {label:"Tenant Governance : capacités",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/overview"},
+  tenantLicensing: {label:"Tenant Governance : licences et quotas",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/licensing"},
+  tenantFaq: {label:"Tenant Governance : FAQ et limites",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/faq"},
+  tenantConfiguration: {label:"Gestion de configuration et dérives",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/configuration-management"},
+  tenantResourcePolicy: {label:"Resource policy (préversion)",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/resource-policy-overview"},
+  tenantPolicyQuickstart: {label:"Pilote de politique de nommage applicatif",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/resource-policy-quickstart-portal"},
+  tenantCreation: {label:"Créer un tenant Workforce gouverné",url:"https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/how-to-create-tenant"},
+  xdr: {label:"Vue d'ensemble Defender XDR",url:"https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"},
+  air: {label:"Investigation et réponse automatisées",url:"https://learn.microsoft.com/en-us/defender-xdr/m365d-autoir"},
+  purview: {label:"Description de service Purview",url:"https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"},
+  intune: {label:"Intune : droits et évolution 2026",url:"https://www.microsoft.com/en-us/security/microsoft-intune-pricing"},
+  securityCopilot: {label:"Security Copilot dans E5",url:"https://www.microsoft.com/en-us/security/security-copilot-in-microsoft-365-e5"},
+  agents: {label:"Agent 365 : capacités et disponibilité",url:"https://learn.microsoft.com/en-us/microsoft-agent-365/overview"},
+  studio: {label:"Guide de licence Copilot Studio",url:"https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/MicrosoftCopilotStudioLicensingGuide.pdf"}
+};
+const suites = {all:"Tout E7",entra:"Entra Suite",copilot:"Microsoft 365 Copilot",agents:"Agent 365",e5:"Socle Microsoft 365 E5"};
+const outcomes = {all:"Tous les enjeux",risk:"Réduire le risque",cost:"Optimiser les coûts",productivity:"Gagner en productivité",compliance:"Renforcer la conformité",experience:"Améliorer l'expérience"};
+const products = {
+  internet:{name:"GSA · Internet Access",suite:"entra"},
+  private:{name:"GSA · Private Access",suite:"entra"},
+  governance:{name:"Entra ID Governance",suite:"entra"},
+  verified:{name:"Entra Verified ID",suite:"entra"},
+  identity:{name:"Entra ID P2 / ID Protection",suite:"e5"},
+  m365copilot:{name:"Copilot dans Microsoft 365",suite:"copilot"},
+  studio:{name:"Agents / Copilot Studio",suite:"copilot"},
+  agent365:{name:"Microsoft Agent 365",suite:"agents"},
+  endpoint:{name:"Defender for Endpoint P2",suite:"e5"},
+  office:{name:"Defender for Office 365 P2",suite:"e5"},
+  defenderIdentity:{name:"Defender for Identity",suite:"e5"},
+  cloudapps:{name:"Defender for Cloud Apps",suite:"e5"},
+  xdr:{name:"Defender XDR",suite:"e5"},
+  iot:{name:"Defender for IoT · Enterprise IoT",suite:"e5"},
+  purview:{name:"Microsoft Purview",suite:"e5"},
+  intune:{name:"Intune · Gestion des terminaux",suite:"e5"},
+  securitycopilot:{name:"Microsoft Security Copilot",suite:"e5"},
+  apps:{name:"Microsoft 365 Apps",suite:"e5"},
+  collaboration:{name:"SharePoint / OneDrive / Exchange",suite:"e5"},
+  teams:{name:"Teams / Teams Phone",suite:"e5"},
+  powerbi:{name:"Power BI Pro",suite:"e5"},
+  work:{name:"Planner / Lists / Forms / Loop",suite:"e5"},
+  windows:{name:"Windows Enterprise",suite:"e5"}
+};
+const cases = [
+  {
+    id:"tenant-restrictions",product:"internet",entitlement:"base",outcome:"risk",feature:"Universal Tenant Restrictions (TRv2)",
+    title:"Fermer la porte aux tenants non approuvés",
+    scenario:"Un collaborateur accède, depuis son poste de travail, à un tenant Microsoft 365 externe non autorisé et pourrait y déposer des informations professionnelles.",
+    action:"Configurer TRv2 avec blocage par défaut et exceptions partenaires ; activer Universal Tenant Restrictions via le profil Microsoft de GSA sur les appareils ou réseaux distants couverts.",
+    value:"Réduire une voie d'exfiltration vers des environnements externes tout en conservant les collaborations partenaires explicitement approuvées.",
+    kpi:"Taux de blocage des essais vers tenants interdits = essais bloqués / essais interdits réalisés × 100. Mesurer aussi les faux blocages partenaires dans un protocole de test.",
+    pilot:"Sur un groupe pilote, tester le tenant interne, un partenaire autorisé et un tenant externe interdit ; vérifier les journaux et un parcours de partage métier.",
+    prereq:"Entra ID P1/P2 ; politique TRv2 ; profil Microsoft actif avec services Entra en Tunnel ; client GSA ou connectivité de réseau distant ; rôles administratifs requis.",
+    limits:"Déjà accessible via P1/P2 : pas exclusif à E7. Ne s'applique pas aux accès à votre propre tenant, y compris les invités. Ne couvre pas toutes les destinations ni tous les canaux de fuite ; compléter par Purview DLP et la gouvernance du partage.",
+    sources:["tr","gsa","licenses"]
+  },
+  {
+    id:"private-mfa",product:"private",entitlement:"extra",outcome:"risk",feature:"Accès par application + Conditional Access",
+    title:"Exiger du MFA avant l'accès à un ERP interne",
+    scenario:"La finance utilise un ERP ancien hébergé dans le datacenter, accessible aujourd'hui après une connexion VPN ; l'ERP n'intègre pas lui-même du MFA moderne.",
+    action:"Publier les FQDN/IP et ports de l'ERP dans une application GSA Private Access, affecter le groupe Finance et appliquer une politique Conditional Access exigeant MFA sur cet accès.",
+    value:"Ajouter un contrôle d'identité moderne au chemin d'accès à un actif critique, sans imposer une réécriture immédiate de l'ERP.",
+    kpi:"Couverture MFA = sessions d'accès ERP couvertes par la politique MFA / sessions ERP via le chemin publié × 100 ; suivre séparément les chemins directs résiduels.",
+    pilot:"Publier un ERP de test pour un groupe Finance ; tester un utilisateur autorisé, un non affecté et une tentative sans satisfaire MFA. Valider aussi les dépendances réseau.",
+    prereq:"Private Access + Entra ID P1/P2 ; client GSA compatible ; connecteurs privés avec résolution DNS et accès à l'ERP ; affectations et politique CA ; comptes d'urgence prévus.",
+    limits:"MFA protège l'accès réseau, pas l'authentification native de l'ERP. Une MFA déjà satisfaite peut être réutilisée selon la politique. Fermer ou contrôler les accès contournant GSA ; valider protocoles, plateformes et limites actuelles.",
+    sources:["private","gsa","entra"]
+  },
+  {
+    id:"private-vendor",product:"private",entitlement:"extra",outcome:"risk",feature:"Segmentation par application",
+    title:"Donner à un prestataire un accès, pas tout le réseau",
+    scenario:"Un intégrateur doit maintenir un serveur applicatif pendant une mission, sans accéder aux partages RH ni aux autres serveurs du réseau.",
+    action:"Créer une application Private Access limitée aux destinations et ports nécessaires, affecter le groupe du prestataire et combiner Conditional Access avec expiration des droits via la gouvernance.",
+    value:"Réduire l'exposition du réseau lors d'une intervention externe et rendre le périmètre d'accès explicite et révisable.",
+    kpi:"Destinations non autorisées atteignables depuis le poste pilote : compter les réussites dans une liste de tests validée. Mesurer aussi le délai de retrait d'accès en fin de mission.",
+    pilot:"Définir une matrice serveur/port avec l'intégrateur ; tester les accès permis et refusés, puis simuler la fin de mission.",
+    prereq:"Client GSA et connecteur privé ; application dédiée ; groupes affectés ; politiques CA ; vérifier les règles de licence des invités et la gestion de leur poste.",
+    limits:"Le moindre privilège dépend de la configuration ; ne pas exposer de larges plages dans Quick Access. L'expiration n'est pas automatique sans workflow ; un compte interne dédié et un invité ont des conditions différentes.",
+    sources:["private","gsa","governance"]
+  },
+  {
+    id:"private-vpn",product:"private",entitlement:"extra",outcome:"cost",feature:"ZTNA / remplacement ciblé du VPN",
+    title:"Réduire la dépendance au VPN des équipes distantes",
+    scenario:"Le support traite des tickets VPN récurrents pour des commerciaux qui n'ont besoin que de deux applications internes.",
+    action:"Publier ces deux applications via Private Access et migrer un groupe pilote vers l'accès par identité plutôt qu'un accès réseau général.",
+    value:"Simplifier le parcours utilisateur et évaluer la rationalisation des coûts VPN sur le périmètre réellement migrable.",
+    kpi:"Tickets d'accès / 100 utilisateurs / mois, temps médian de résolution et coût annuel évitable des composants VPN effectivement retirés ; comparer avant/après.",
+    pilot:"Cartographier les dépendances de deux applications ; tester en parallèle du VPN, puis migrer une équipe avec retour arrière documenté.",
+    prereq:"Inventaire applications/protocoles ; Private Access, P1/P2, clients et connecteurs redondants ; accompagnement du support.",
+    limits:"Pas de promesse de remplacement universel : valider compatibilité, résilience, latence et usages spécifiques. Aucun gain financier tant que les coûts existants ne sont pas effectivement supprimés.",
+    sources:["private","gsa"]
+  },
+  {
+    id:"internet-filter",product:"internet",entitlement:"extra",outcome:"risk",feature:"Secure Web Gateway / filtrage web",
+    title:"Encadrer l'accès au web et aux outils IA non approuvés",
+    scenario:"Des employés utilisent des sites de partage ou d'IA non approuvés pour traiter des données de l'entreprise.",
+    action:"Acheminer le trafic Internet couvert par Internet Access ; appliquer des règles par catégories et domaines pour limiter les destinations interdites, avec exceptions justifiées.",
+    value:"Réduire l'accès aux destinations risquées et rendre la politique d'usage acceptable concrète pour les utilisateurs.",
+    kpi:"Taux de blocage des destinations interdites testées ; demandes d'exception / 100 utilisateurs ; faux blocages sur les applications métier.",
+    pilot:"Commencer par un groupe et une liste de destinations validées, tester les flux métier puis déployer les règles de blocage convenues.",
+    prereq:"Entra Internet Access + P1/P2 ; acquisition du trafic via client ou réseau distant compatible ; politiques de filtrage et processus d'exception.",
+    limits:"Un filtrage de destination n'inspecte pas à lui seul toutes les données envoyées et ne constitue pas une DLP exhaustive. Les capacités d'inspection et leur statut doivent être revalidés avant déploiement.",
+    sources:["gsa","entra"]
+  },
+  {
+    id:"compliant-network",product:"internet",entitlement:"base",outcome:"risk",feature:"Compliant Network Check",
+    title:"Réserver des applications sensibles au chemin réseau maîtrisé",
+    scenario:"Une application financière cloud reste accessible depuis un poste non couvert par le périmètre réseau de sécurité de l'entreprise.",
+    action:"Utiliser le contrôle de réseau conforme GSA dans Conditional Access pour les applications Entra compatibles et les flux Microsoft couverts.",
+    value:"Réduire les accès hors du chemin de contrôle choisi sans maintenir uniquement des listes d'adresses IP d'entreprise.",
+    kpi:"Accès hors chemin maîtrisé refusés / tentatives de test hors chemin × 100 ; mesurer les refus erronés sur les utilisateurs autorisés.",
+    pilot:"Tester une application non critique avec et sans acheminement GSA ; documenter les conditions CA et les accès de secours avant extension.",
+    prereq:"Entra P1/P2 ; profil Microsoft GSA ; application intégrée Entra ; client ou réseau couvert ; politique Conditional Access appropriée.",
+    limits:"Réseau conforme ne signifie pas terminal conforme ni utilisateur sans risque. Le contrôle doit être combiné aux autres conditions CA ; il n'est pas exclusivement additionnel E7.",
+    sources:["gsa","licenses"]
+  },
+  {
+    id:"lifecycle",product:"governance",entitlement:"extra",outcome:"productivity",feature:"Lifecycle Workflows",
+    title:"Préparer l'arrivée et sécuriser le départ d'un employé",
+    scenario:"Les RH annoncent une arrivée ou un départ, mais l'IT traite manuellement des tâches avec retards et oublis.",
+    action:"Déclencher des workflows sur les événements de cycle de vie : tâches d'arrivée, groupes et retrait des accès couverts au départ ; connecter les systèmes nécessaires.",
+    value:"Réduire les tâches répétitives et la fenêtre pendant laquelle un ancien employé conserve des accès.",
+    kpi:"Temps entre événement RH et exécution des tâches critiques ; taux de workflows terminés sans intervention ; nombre d'accès résiduels après départ.",
+    pilot:"Tester une arrivée, un changement de poste et un départ fictifs ; vérifier chaque tâche et les comptes dans les applications aval.",
+    prereq:"Entra ID Governance ; attributs RH fiables et synchronisés ; workflows, propriétaires et intégrations aval ; gestion des échecs.",
+    limits:"Le retrait de tous les comptes SaaS/on-premises n'est pas garanti sans provisioning et intégrations. Prévoir les exceptions, la conservation légale et la détection d'échecs.",
+    sources:["governance","entra"]
+  },
+  {
+    id:"tenant-discovery",product:"governance",entitlement:"extra",outcome:"risk",feature:"Tenant Governance · Related tenants",
+    title:"Identifier les tenants inconnus liés à votre organisation",
+    scenario:"Après plusieurs acquisitions, la DSI connaît les tenants des filiales déclarées mais ignore certains tenants de test ou créés par des employés, ainsi que leurs liens avec les données du groupe.",
+    action:"Activer Related tenants et examiner les signaux B2B, applications multitenants et comptes de facturation partagés ; attribuer un responsable à chaque relation et décider des suites à donner.",
+    value:"Réduire les angles morts de gouvernance et prioriser les relations susceptibles d'exposer des données ou des budgets de l'entreprise.",
+    kpi:"Tenants découverts examinés / tenants découverts × 100 ; relations sans responsable ; délai entre découverte et décision de gouvernance. Rapprocher avec l'inventaire connu, sans supposer une découverte exhaustive.",
+    pilot:"Comparer les résultats aux tenants de deux filiales et aux partenaires connus ; investiguer trois relations inattendues avec les équipes identité et facturation avant toute restriction.",
+    prereq:"Entra ID Governance, inclus dans Entra Suite/E7, pour chaque administrateur qui utilise Related tenants, même en consultation ; rôles requis et signaux disponibles.",
+    limits:"Une relation observable ne prouve ni propriété ni compromission. La découverte dépend des signaux et n'inventorie pas tous les tenants existants. Elle ne donne aucun accès administratif et ne bloque pas automatiquement les échanges.",
+    sources:["tenantGovernance","tenantOverview","tenantLicensing","tenantFaq"]
+  },
+  {
+    id:"tenant-delegation",product:"governance",entitlement:"base",outcome:"productivity",feature:"Tenant Governance · Governance relationships / GDAP",
+    title:"Administrer une filiale sans distribuer des rôles globaux",
+    scenario:"Le groupe doit aider une filiale à administrer son tenant, mais souhaite éviter des comptes invités dotés de privilèges excessifs et difficiles à maintenir.",
+    action:"Établir une relation de gouvernance approuvée par le tenant de la filiale, déléguer uniquement les rôles nécessaires via GDAP et affecter les groupes d'administrateurs du tenant gouvernant.",
+    value:"Structurer une administration inter-tenant au moindre privilège et réduire la gestion manuelle des accès administratifs individuels.",
+    kpi:"Administrateurs à privilèges permanents excessifs ; tâches pilotes réalisées avec les seuls rôles délégués ; temps d'attribution et de révocation d'accès.",
+    pilot:"Avec une filiale de test, faire approuver une relation limitée, tester une tâche autorisée et une tâche hors périmètre, puis vérifier la résiliation de la relation.",
+    prereq:"Entra P1/P2 ou ID Governance pour les administrateurs concernés dans le tenant gouvernant ; approbation de la filiale, groupes, rôles délégués et permissions des workloads visés.",
+    limits:"GDAP via Tenant Governance est déjà accessible avec P1/P2 : pas exclusif à E7. L'injection d'applications multitenants personnalisées exige ID Governance. La filiale peut résilier la relation ; elle ne peut pas coexister avec une relation GDAP Partner Center entre les mêmes tenants. Expiration et relations multi-niveaux sont en préversion ; aucun accès transitif automatique.",
+    sources:["tenantGovernance","tenantOverview","tenantLicensing","tenantFaq"]
+  },
+  {
+    id:"tenant-drift",product:"governance",entitlement:"base",outcome:"compliance",feature:"Tenant Governance · Configuration management / drift detection",
+    title:"Détecter qu'une configuration s'écarte du standard approuvé",
+    scenario:"Une politique Conditional Access de test est modifiée après validation ; sans suivi de configuration, le RSSI ne sait pas si les paramètres restent alignés sur le standard du groupe.",
+    action:"Capturer un snapshot, faire valider une baseline JSON et créer un moniteur comparant les ressources supportées à cet état cible ; examiner les dérives, corriger ou approuver le changement, puis vérifier le prochain résultat.",
+    value:"Rendre les écarts de configuration visibles et produire des éléments factuels pour les revues de sécurité et les audits.",
+    kpi:"Ressources critiques couvertes / ressources critiques éligibles × 100 ; délai changement → détection puis correction ; dérives non justifiées ouvertes ; exécutions de moniteur réussies.",
+    pilot:"Suivre une politique Conditional Access non productive et quelques paramètres supportés ; modifier un paramètre de test, constater la dérive, restaurer le standard et vérifier sa clôture au passage suivant.",
+    prereq:"P1/P2 pour la capacité Basic ; baseline approuvée, rôles et permissions de lecture du service Tenant Configuration Management. Pour un tenant gouverné : relation active et autorisations déléguées/workloads appropriées.",
+    limits:"Basic couvre déjà le monitoring avec P1/P2 : jusqu'à 30 moniteurs et 800 ressources de configuration par tenant/jour selon les quotas documentés. ID Governance ajoute 10 ressources/jour et 35 ressources de snapshot/mois par licence. Intervalle par défaut de six heures, pas du temps réel. Le monitoring ne bloque ni ne corrige automatiquement les changements. Moniteurs inter-tenant, templates et déploiements sont en préversion ; snapshots supprimés après sept jours, à archiver si nécessaires.",
+    sources:["tenantGovernance","tenantConfiguration","tenantLicensing","tenantFaq"]
+  },
+  {
+    id:"tenant-resource-policy",product:"governance",entitlement:"extra",outcome:"compliance",feature:"Tenant Governance · Resource policy (préversion / preview)",
+    title:"Imposer un standard avant de créer une application",
+    scenario:"Les équipes enregistrent des applications avec des noms incohérents ; l'IT perd du temps à identifier le département responsable pendant les revues d'accès et les investigations.",
+    action:"Affecter la politique intégrée exigeant un préfixe de département pour les noms d'applications. Tester les requêtes simulées, observer en doNotEnforce, puis activer enforce sur le périmètre validé pour refuser les requêtes non conformes.",
+    value:"Faire respecter un standard au moment du changement plutôt que découvrir et corriger systématiquement les écarts après coup.",
+    kpi:"Requêtes de création non conformes bloquées / requêtes non conformes testées × 100 en enforce ; faux blocages métier ; évaluations en erreur ; applications préexistantes hors standard suivies séparément.",
+    pilot:"Dans un tenant de test, simuler Inventory-Taker puis Sales-Inventory-Taker avec le préfixe Sales- autorisé ; inspecter les décisions par affectation, observer les requêtes réelles avant tout blocage.",
+    prereq:"Service plan Entra ID Governance, inclus dans Entra Suite/E7, pour créer et activer les affectations, même en mode rapport seul ; rôle Resource Policy Administrator et permissions Graph d'évaluation adaptées.",
+    limits:"Fonction en préversion, à revalider avant production. P1/P2 seuls ne suffisent pas pour la plupart des opérations. Seules les requêtes Graph correspondant aux ressources/actions supportées sont évaluées : pas un contrôle universel. Aucun scan ni remédiation automatique des ressources existantes. Une autre affectation en enforce peut encore bloquer une requête évaluée en doNotEnforce ; un HTTP 200 de simulation ne prouve pas la conformité.",
+    sources:["tenantGovernance","tenantResourcePolicy","tenantPolicyQuickstart","tenantLicensing"]
+  },
+  {
+    id:"tenant-creation",product:"governance",entitlement:"base",outcome:"risk",feature:"Tenant Governance · Secure tenant creation",
+    title:"Créer un tenant de projet sans perdre le contrôle administratif",
+    scenario:"Un projet nécessite un tenant Workforce distinct ; si son dernier administrateur quitte l'entreprise, le groupe risque de ne plus pouvoir en assurer la gouvernance.",
+    action:"Utiliser le parcours Governed Workforce depuis le tenant principal avec un governance policy template default défini ; établir la relation à la création et conserver l'asset de facturation Entra dans la souscription Azure choisie.",
+    value:"Encadrer la création de tenants additionnels et préparer la récupération de l'accès administratif plutôt que dépendre d'une seule personne.",
+    kpi:"Tenants créés via le parcours approuvé / tenants de projet créés × 100 ; relations attendues effectivement établies ; tenants sans responsable ; procédure de récupération documentée et testée en environnement approuvé.",
+    pilot:"Créer un tenant de test avec le template default, vérifier les délégations et l'asset Azure, puis valider les responsabilités et le plan de récupération avant toute donnée réelle.",
+    prereq:"Tenant principal avec produit Microsoft payant admissible ; souscription Azure payante EA ou Pay-As-You-Go et droits ARM requis ; rôle Tenant Creator ; template de gouvernance nommé default pour établir automatiquement la relation.",
+    limits:"La création sécurisée est accessible avec Entra Free pour les clients Microsoft payants : pas une valeur exclusivement nouvelle d'E7. Les essais et tenants uniquement gratuits ne suffisent pas. Sans template default, aucune relation n'est automatiquement créée. Ce parcours concerne les tenants Workforce, pas les tenants External ID clients ; E7 ne fournit pas automatiquement une souscription Azure ni les licences des services du nouveau tenant.",
+    sources:["tenantGovernance","tenantCreation","tenantLicensing"]
+  },
+  {
+    id:"access-package",product:"governance",entitlement:"extra",outcome:"experience",feature:"Entitlement Management / packages d'accès",
+    title:"Accorder un kit d'accès pour une mission projet",
+    scenario:"Un nouveau chef de projet attend plusieurs validations séparées pour accéder à l'équipe, aux documents et à l'application du projet.",
+    action:"Regrouper les ressources compatibles dans un package d'accès avec demande, approbation, échéance et revue périodique.",
+    value:"Accélérer le démarrage des missions et donner au métier un processus d'accès lisible, avec une date de fin.",
+    kpi:"Délai médian demande → accès complet ; demandes traitées sans ticket IT / demandes totales × 100 ; accès expirés correctement.",
+    pilot:"Créer un package pour un projet réel, tester approbation, refus et expiration sur des ressources de test.",
+    prereq:"Catalogues et propriétaires ; ressources compatibles ; politiques de demande ; dates de fin et règles de séparation des tâches.",
+    limits:"Certaines capacités sont déjà dans P2/E5 ; E7 apporte le périmètre étendu Governance. Ne pas attribuer tous les packages d'accès exclusivement à E7. Les ressources non intégrées restent à traiter.",
+    sources:["governance","entra","licenses"]
+  },
+  {
+    id:"access-reviews",product:"governance",entitlement:"base",outcome:"compliance",feature:"Access Reviews / recertification",
+    title:"Prouver que les accès sensibles sont encore justifiés",
+    scenario:"La direction Audit demande pourquoi des anciens membres d'un projet possèdent encore des droits sur un site confidentiel.",
+    action:"Mettre en place des revues récurrentes avec propriétaires désignés, décisions tracées et retrait des accès selon la politique.",
+    value:"Réduire l'accumulation de droits et produire des preuves de contrôle pour les audits.",
+    kpi:"Revues terminées à échéance / revues dues × 100 ; accès supprimés après revue ; décisions de maintien sans justification.",
+    pilot:"Revoir un groupe sensible et un groupe d'invités ; contrôler le résultat des retraits et archiver la preuve.",
+    prereq:"P2 pour les capacités de base couvertes ; propriétaires, périmètre de revue et politique de retrait. Governance pour les capacités étendues.",
+    limits:"Les revues de base ne sont pas nouvelles dans E7 ; l'étendue exacte dépend du type de ressource et de fonctionnalité. Une décision humaine erronée reste possible ; la preuve de revue ne garantit pas la conformité.",
+    sources:["governance","entra"]
+  },
+  {
+    id:"verified-helpdesk",product:"verified",entitlement:"extra",outcome:"risk",feature:"Verified ID / Face Check",
+    title:"Renforcer la vérification lors d'une récupération de compte",
+    scenario:"Un appelant demande au support la réinitialisation de ses méthodes MFA ; un attaquant pourrait usurper l'identité du collaborateur.",
+    action:"Intégrer une vérification Verified ID avec Face Check dans un parcours de récupération approuvé, avant les actions sensibles du support.",
+    value:"Ajouter un signal de vérification d'identité au processus humain pour réduire le risque d'ingénierie sociale.",
+    kpi:"Demandes sensibles suivant le parcours approuvé / demandes sensibles totales × 100 ; taux d'échec légitime et délai de récupération.",
+    pilot:"Tester avec des participants volontaires, établir la procédure alternative et faire valider le traitement des données par juridique et protection des données.",
+    prereq:"Droits Verified ID/Face Check et quotas à confirmer ; émission de justificatifs, intégration au helpdesk, appareil compatible et base juridique appropriée.",
+    limits:"Ne réinitialise pas automatiquement le compte. La vérification ne garantit pas l'absence de fraude. Données et traitement biométriques : validation juridique, consentement si applicable, alternative accessible et règles locales indispensables.",
+    sources:["entra","e7"]
+  },
+  {
+    id:"identity-risk",product:"identity",entitlement:"base",outcome:"risk",feature:"Identity Protection / Conditional Access basé sur le risque",
+    title:"Réagir à une identité potentiellement compromise",
+    scenario:"Un compte commercial présente des signaux de connexion suspects alors qu'il accède aux fichiers clients.",
+    action:"Exploiter les risques utilisateur/connexion d'Entra ID Protection dans des politiques Conditional Access de blocage ou de remédiation adaptées.",
+    value:"Réduire la durée d'exposition d'un compte compromis tout en conservant une réponse proportionnée au risque.",
+    kpi:"Temps médian signal → remédiation ; sessions risquées traitées / sessions à traiter ; faux positifs avec impact utilisateur.",
+    pilot:"Évaluer les politiques en mode rapport seul, analyser les impacts, puis activer sur un groupe avec exclusions d'urgence contrôlées.",
+    prereq:"Entra ID P2 ; MFA/SSPR configurés pour les remédiations choisies ; SOC et helpdesk avec procédure d'escalade.",
+    limits:"Déjà inclus dans E5. Les signaux ne prouvent pas à eux seuls une compromission ; certaines détections dépendent de services Defender et du contexte disponible.",
+    sources:["entra","xdr","licenses"]
+  },
+  {
+    id:"pim",product:"identity",entitlement:"base",outcome:"risk",feature:"Privileged Identity Management (PIM)",
+    title:"Éviter les administrateurs permanents",
+    scenario:"Un administrateur conserve un rôle élevé toute l'année alors qu'il n'en a besoin que pour quelques interventions.",
+    action:"Rendre les rôles éligibles, imposer une activation limitée dans le temps avec justification et contrôles adaptés, puis revoir les affectations.",
+    value:"Réduire la durée et le nombre de privilèges actifs tout en conservant une capacité d'intervention tracée.",
+    kpi:"Comptes à privilèges permanents ; heures de rôles privilégiés actifs par mois ; activations conformes à la procédure / activations totales.",
+    pilot:"Migrer un rôle administratif de test, vérifier l'activation, l'expiration et l'accès d'urgence sans créer de verrouillage administratif.",
+    prereq:"Entra ID P2 pour les capacités PIM couvertes ; modèle de rôles, MFA, comptes d'urgence et journalisation.",
+    limits:"PIM de base est déjà dans E5 ; le périmètre complet dépend de Governance. Ne retire pas les privilèges locaux ou applicatifs non intégrés et ne remplace pas la séparation des tâches.",
+    sources:["entra","governance","licenses"]
+  },
+  {
+    id:"copilot-board",product:"m365copilot",entitlement:"extra",outcome:"productivity",feature:"Copilot dans Word et PowerPoint",
+    title:"Préparer un dossier de comité de direction",
+    scenario:"Une directrice assemble chaque mois des notes et rapports autorisés pour préparer la synthèse du comité de direction.",
+    action:"Utiliser Copilot pour produire une première synthèse et une trame de présentation à partir de documents sélectionnés, puis faire vérifier chiffres, références et recommandations.",
+    value:"Réduire le temps de préparation initiale et consacrer davantage d'effort à l'analyse et aux décisions.",
+    kpi:"Minutes pour obtenir un dossier validé ; nombre de corrections factuelles ; taux de réutilisation des brouillons. Comparer des dossiers de complexité équivalente.",
+    pilot:"Mesurer un cycle de préparation sans Copilot puis avec Copilot, sur des documents non sensibles approuvés et avec le même niveau de contrôle qualité.",
+    prereq:"Microsoft 365 Copilot ; applications et formats compatibles ; documents accessibles ; règles de classification et formation aux prompts.",
+    limits:"Une réponse peut être inexacte ou incomplète ; validation humaine obligatoire. Copilot respecte les permissions existantes, y compris celles qui seraient trop larges.",
+    sources:["e7","licenses"]
+  },
+  {
+    id:"copilot-meeting",product:"m365copilot",entitlement:"extra",outcome:"productivity",feature:"Copilot dans Teams",
+    title:"Transformer une réunion projet en décisions suivies",
+    scenario:"Les responsables de chantier passent du temps à reconstruire qui a décidé quoi après une réunion de coordination.",
+    action:"Utiliser Copilot dans la réunion Teams pour résumer les échanges disponibles, relever les décisions et proposer des actions que les responsables valident.",
+    value:"Réduire le travail de compte rendu et limiter la perte d'information entre la réunion et l'exécution.",
+    kpi:"Temps de production du compte rendu validé ; actions avec propriétaire et échéance / actions validées ; corrections sur les décisions rapportées.",
+    pilot:"Tester trois réunions consenties avec transcription/politiques adaptées ; comparer le résumé aux décisions confirmées par les participants.",
+    prereq:"Licence Teams selon la variante et Microsoft 365 Copilot ; politiques de réunion/transcription ; information des participants et règles de conservation.",
+    limits:"Disponibilité selon mode de réunion et transcription. N'attribue ni ne réalise automatiquement toutes les tâches ; vérifier les propos et respecter les règles de confidentialité.",
+    sources:["e7","licenses"]
+  },
+  {
+    id:"copilot-sales",product:"m365copilot",entitlement:"extra",outcome:"experience",feature:"Copilot dans Outlook / recherche contextualisée",
+    title:"Reprendre un dossier client sans relire tous les échanges",
+    scenario:"Un commercial remplace un collègue et doit comprendre les engagements présents dans les mails et documents auxquels il a accès.",
+    action:"Demander une synthèse des échanges et points ouverts dans le contexte Microsoft 365 autorisé, puis préparer un brouillon de réponse et valider chaque engagement.",
+    value:"Accélérer la reprise du dossier et améliorer la continuité de la relation client.",
+    kpi:"Temps de préparation avant contact ; engagements manqués ou incorrects dans les brouillons ; taux de réponses validées au premier contrôle.",
+    pilot:"Choisir cinq dossiers autorisés ; comparer les synthèses à une liste de faits vérifiée et chronométrer la préparation.",
+    prereq:"Copilot, données accessibles et à jour ; gouvernance des droits ; applications supportées et validation métier.",
+    limits:"Ne présume pas d'une intégration Dynamics/Sales Copilot ou de données CRM non connectées. Informations manquantes et hallucinations possibles ; aucun envoi automatique sans processus approuvé.",
+    sources:["e7","licenses"]
+  },
+  {
+    id:"copilot-excel",product:"m365copilot",entitlement:"extra",outcome:"productivity",feature:"Copilot dans Excel",
+    title:"Accélérer une première analyse des écarts financiers",
+    scenario:"Un contrôleur de gestion prépare une analyse mensuelle des écarts de dépenses par centre de coûts.",
+    action:"Sur un classeur compatible et structuré, demander une première analyse des tendances et formules, puis contrôler les calculs et les interprétations.",
+    value:"Réduire le temps de première exploration et laisser au contrôleur le travail de validation et d'explication business.",
+    kpi:"Temps jusqu'à une analyse validée ; erreurs de calcul ou d'interprétation détectées ; nombre de corrections avant diffusion.",
+    pilot:"Rejouer une clôture historique avec résultat connu ; vérifier les totaux, les formules et les conclusions avant toute utilisation réelle.",
+    prereq:"Copilot et Excel compatible ; données structurées et autorisées ; contrôles de qualité et validation Finance.",
+    limits:"Pas un moteur de clôture comptable ni une garantie de calcul exact. Capacités et contraintes de format évoluent ; pas de gain chiffré sans mesure.",
+    sources:["e7","licenses"]
+  },
+  {
+    id:"studio-hr",product:"studio",entitlement:"extra",outcome:"experience",feature:"Agent de connaissances RH",
+    title:"Répondre aux questions RH à partir des règles approuvées",
+    scenario:"Le helpdesk RH répond souvent aux mêmes questions sur congés, avantages et procédures internes.",
+    action:"Construire un agent fondé sur des contenus RH approuvés et accessibles, avec références, tests de réponses et renvoi vers un humain pour les cas individuels.",
+    value:"Faciliter l'accès à l'information et réduire les questions répétitives sans automatiser les décisions individuelles sensibles.",
+    kpi:"Questions résolues correctement sans intervention / questions éligibles × 100 ; réponses sans source ou erronées ; escalades légitimes réussies.",
+    pilot:"Créer un jeu de questions anonymes avec réponses validées par RH ; tester les permissions entre populations et les questions hors périmètre.",
+    prereq:"Droits de création/usage Copilot Studio à vérifier ; utilisateurs authentifiés licenciés ; sources RH à jour et propriétaires de contenu.",
+    limits:"Les droits inclus ne couvrent pas indistinctement tout usage. Limites d'usage raisonnable et consommations additionnelles selon identité, canal et exécution ; aucun accès automatique aux dossiers RH.",
+    sources:["studio","e7","agents"]
+  },
+  {
+    id:"agents-registry",product:"agent365",entitlement:"extra",outcome:"risk",feature:"Registre des agents / ownership",
+    title:"Savoir quels agents existent et qui en répond",
+    scenario:"Plusieurs équipes déploient des agents IA ; la DSI ne connaît ni leurs propriétaires ni leurs accès aux outils et données.",
+    action:"Utiliser le registre Agent 365 et connecter les plateformes prises en charge ; assigner des propriétaires et examiner usages et signaux de risque.",
+    value:"Rendre le portefeuille d'agents gouvernable et éviter les agents orphelins dans les processus métier.",
+    kpi:"Agents inventoriés avec propriétaire actif / agents connus × 100 ; agents orphelins ; délai de prise en charge des agents à risque.",
+    pilot:"Rapprocher le registre avec l'inventaire de trois équipes et une plateforme connectée ; traiter les écarts et les propriétaires absents.",
+    prereq:"Agent 365, disponibilité Commercial et rôles appropriés ; plateformes connectées et agents enregistrés ; processus d'ownership.",
+    limits:"La vue n'est pas magiquement exhaustive de tous les agents non connectés. Vérifier intégrations, couverture et droits par utilisateur ; Agent 365 n'est pas le runtime universel de tous les agents.",
+    sources:["agents","licenses"]
+  },
+  {
+    id:"agents-govern",product:"agent365",entitlement:"extra",outcome:"compliance",feature:"Approbation / politiques / accès des agents",
+    title:"Autoriser un agent d'achat avec des garde-fous",
+    scenario:"Une équipe veut diffuser un agent qui aide les acheteurs à consulter des procédures et préparer des demandes ; ses accès doivent être contrôlés.",
+    action:"Examiner et approuver l'agent avant publication ; limiter utilisateurs et outils accessibles ; appliquer les politiques disponibles avec Entra et Purview et conserver les traces.",
+    value:"Permettre l'innovation sans supprimer la responsabilité métier ni la traçabilité des accès.",
+    kpi:"Agents diffusés après approbation / agents diffusés ; outils et droits justifiés / droits examinés ; incidents d'accès ou de partage détectés.",
+    pilot:"Tester les réponses et accès autorisés, les demandes hors périmètre et le blocage de l'agent pendant une investigation.",
+    prereq:"Agent 365 ; intégrations Entra/Purview/Defender et télémétrie couvertes ; propriétaire métier, politique de publication et revue des accès.",
+    limits:"Les contrôles dépendent de l'intégration et du type d'agent. Une approbation ne valide pas toutes les actions futures ; maintenir validation humaine pour les engagements financiers.",
+    sources:["agents","e7","purview"]
+  },
+  {
+    id:"agents-cost",product:"agent365",entitlement:"extra",outcome:"cost",feature:"Observabilité d'usage / suivi Copilot Credits",
+    title:"Piloter le portefeuille IA par usage et consommation",
+    scenario:"Le directeur financier veut savoir quels agents sont utilisés et où se concentrent les consommations IA.",
+    action:"Exploiter les vues d'usage et de consommation des Copilot Credits disponibles par agent, utilisateur ou groupe ; fixer les limites et règles de revue prises en charge.",
+    value:"Éclairer les décisions d'investissement et détecter les usages coûteux ou peu adoptés.",
+    kpi:"Copilot Credits consommés / tâche métier validée ; utilisateurs actifs / utilisateurs ciblés ; agents sans usage sur une période définie.",
+    pilot:"Suivre deux agents pendant un mois, rapprocher consommations et tâches réellement terminées, puis décider de maintenir, corriger ou retirer.",
+    prereq:"Agent 365 et accès aux vues de consommation ; télémétrie disponible ; définition d'une tâche utile et responsabilité financière.",
+    limits:"Heures d'exécution ne signifie pas heures humaines économisées. Les consommations d'agents restent soumises à leurs droits et facturation ; Agent 365 ne rend pas toutes les exécutions gratuites.",
+    sources:["agents","studio"]
+  },
+  {
+    id:"endpoint-ransomware",product:"endpoint",entitlement:"base",outcome:"risk",feature:"EDR / isolation du terminal",
+    title:"Contenir un poste compromis avant la propagation",
+    scenario:"Un poste du service comptable présente un comportement suspect susceptible de perturber les opérations de clôture.",
+    action:"Déployer Defender for Endpoint P2 et un processus SOC pour investiguer les alertes, isoler le poste si nécessaire et appliquer les remédiations.",
+    value:"Limiter le périmètre d'un incident et protéger la continuité des activités critiques.",
+    kpi:"Temps alerte → confinement ; postes onboardés sains / postes éligibles × 100 ; temps de remise en service validée.",
+    pilot:"Valider le runbook d'isolation avec une simulation approuvée sur poste de test et vérifier l'impact métier et le retour en service.",
+    prereq:"Onboarding des terminaux compatibles ; capteurs actifs ; rôles SOC, procédures de réponse et continuité.",
+    limits:"La licence ne déploie pas les capteurs. La prévention et la réponse ne garantissent pas l'absence de ransomware ; sauvegardes et tests de restauration restent nécessaires.",
+    sources:["xdr","air","licenses"]
+  },
+  {
+    id:"office-phishing",product:"office",entitlement:"base",outcome:"risk",feature:"Protection email / investigation / simulations",
+    title:"Réduire le risque de phishing dans la finance",
+    scenario:"Des messages imitant un fournisseur demandent à la comptabilité de modifier des coordonnées bancaires.",
+    action:"Configurer les protections Defender for Office 365, le signalement utilisateur et la réponse aux campagnes ; associer formation et double validation métier des changements bancaires.",
+    value:"Réduire l'exposition aux campagnes de phishing sans dépendre uniquement de l'attention des employés.",
+    kpi:"Temps signalement → traitement d'une campagne ; messages dangereux détectés ; taux de signalement lors de simulations autorisées.",
+    pilot:"Valider les politiques sur un groupe Finance, vérifier les faux positifs fournisseurs et tester le circuit de signalement.",
+    prereq:"Protection des flux de messagerie ; politiques adaptées ; service de signalement ; SOC et procédure Finance.",
+    limits:"Aucune protection ne garantit la détection de chaque fraude. Les contrôles de paiement restent indispensables ; les simulations doivent respecter les politiques internes.",
+    sources:["xdr","air","licenses"]
+  },
+  {
+    id:"defender-ad",product:"defenderIdentity",entitlement:"base",outcome:"risk",feature:"Détection sur identités Active Directory",
+    title:"Surveiller les attaques visant l'annuaire historique",
+    scenario:"Des applications internes dépendent encore d'Active Directory ; une compromission d'identité pourrait atteindre des ressources critiques.",
+    action:"Déployer les capteurs Defender for Identity sur les emplacements supportés et intégrer leurs signaux aux investigations XDR.",
+    value:"Rendre visibles les attaques et comportements à risque sur le patrimoine d'identités hybride.",
+    kpi:"Contrôleurs/serveurs éligibles couverts par capteurs sains ; délai de triage des alertes d'identité ; remédiations terminées.",
+    pilot:"Déployer selon les prérequis sur un périmètre AD de test et exécuter une simulation défensive autorisée avec le SOC.",
+    prereq:"Infrastructure AD compatible ; capteurs, permissions et connectivité ; baseline opérationnelle et runbooks SOC.",
+    limits:"Un tenant cloud licencié n'active pas la surveillance AD sans capteurs. La détection ne remplace pas le durcissement, les correctifs et la réduction des privilèges.",
+    sources:["xdr","licenses"]
+  },
+  {
+    id:"cloudapps-shadow",product:"cloudapps",entitlement:"base",outcome:"risk",feature:"Cloud Discovery / contrôles SaaS",
+    title:"Identifier le SaaS non maîtrisé avant de l'interdire",
+    scenario:"Les métiers achètent et utilisent des services cloud hors catalogue ; l'IT ignore où passent les données.",
+    action:"Collecter les signaux de découverte disponibles dans Defender for Cloud Apps, évaluer les applications et décider de les approuver, encadrer ou bloquer via les contrôles intégrés appropriés.",
+    value:"Transformer le shadow IT en décisions de gouvernance fondées sur l'usage réel plutôt qu'en interdictions aveugles.",
+    kpi:"Applications découvertes évaluées / applications découvertes ; services sensibles avec propriétaire ; utilisateurs migrés vers une alternative approuvée.",
+    pilot:"Analyser un mois de signaux disponibles, examiner les principales applications avec les métiers et tester les mécanismes de blocage choisis.",
+    prereq:"Sources de données/connecteurs ou intégration Endpoint ; critères de risque ; processus d'approbation ; intégration pour l'enforcement.",
+    limits:"La découverte dépend des signaux collectés et n'est pas un inventaire universel. Marquer un service non approuvé ne garantit pas à lui seul son blocage sur tous les chemins.",
+    sources:["xdr","gsa","licenses"]
+  },
+  {
+    id:"xdr-response",product:"xdr",entitlement:"base",outcome:"productivity",feature:"Corrélation / Automated Investigation and Response",
+    title:"Traiter un incident, pas une pile d'alertes isolées",
+    scenario:"Le SOC reçoit des alertes sur un mail, un poste et un compte pour une même attaque et perd du temps à les rapprocher.",
+    action:"Utiliser la corrélation Defender XDR et les investigations automatisées ; définir les actions autorisées automatiquement et celles soumises à validation.",
+    value:"Réduire le travail de triage répétitif et accélérer la coordination de la réponse.",
+    kpi:"Temps médian de triage et de résolution d'incident ; actions automatisées validées / actions proposées ; incidents réouverts après remédiation.",
+    pilot:"Rejouer un incident de test sur plusieurs domaines, comparer le runbook manuel et le parcours XDR puis valider les autorisations.",
+    prereq:"Services Defender concernés déployés et reliés ; RBAC ; configuration AIR et workflow d'approbation.",
+    limits:"Couverture liée aux services et données actifs. L'automatisation ne doit pas supprimer la supervision des actions à fort impact ; XDR ne signifie pas Sentinel gratuit.",
+    sources:["xdr","air","licenses"]
+  },
+  {
+    id:"iot-inventory",product:"iot",entitlement:"base",outcome:"risk",feature:"Enterprise IoT / découverte des appareils",
+    title:"Rendre visibles les équipements oubliés des bureaux",
+    scenario:"Des imprimantes et autres équipements connectés échappent à l'inventaire du service IT.",
+    action:"Exploiter les capacités Enterprise IoT et la découverte d'appareils intégrée au périmètre Defender supporté pour prioriser l'inventaire et le traitement du risque.",
+    value:"Réduire les angles morts et attribuer un responsable aux actifs non gérés.",
+    kpi:"Appareils découverts avec propriétaire / appareils découverts ; écarts inventaire corrigés ; actifs à risque avec plan de traitement.",
+    pilot:"Rapprocher les découvertes d'un site de bureau avec l'inventaire réseau et vérifier les équipements avec les responsables locaux.",
+    prereq:"Droits Enterprise IoT ; sources de découverte et Endpoint configurés ; accès réseau et gouvernance d'inventaire.",
+    limits:"Ne pas confondre Enterprise IoT avec une couverture OT industrielle illimitée. Vérifier quotas d'appareils, mode de collecte et licences des capteurs/scénarios distincts.",
+    sources:["licenses","xdr"]
+  },
+  {
+    id:"dlp",product:"purview",entitlement:"base",outcome:"risk",feature:"Data Loss Prevention / Endpoint DLP",
+    title:"Limiter la sortie de données sensibles par les canaux couverts",
+    scenario:"Un fichier contenant des informations clients est envoyé à l'extérieur ou copié depuis un terminal d'entreprise.",
+    action:"Définir les données sensibles et les politiques Purview DLP pour les emplacements et terminaux supportés ; commencer par observer, puis avertir ou bloquer selon le risque.",
+    value:"Réduire les erreurs de manipulation et les transferts non autorisés avec une politique liée au contenu, en complément des restrictions réseau.",
+    kpi:"Scénarios de fuite testés bloqués / scénarios couverts testés × 100 ; faux positifs ; exceptions justifiées et incidents confirmés.",
+    pilot:"Tester des données synthétiques sur email, partage et terminal supportés ; valider les règles et les impacts avec les métiers.",
+    prereq:"Types d'informations/étiquettes ; emplacements licenciés ; onboarding des terminaux pour Endpoint DLP ; procédure d'exception.",
+    limits:"Ne couvre pas tous les formats, systèmes et canaux. Les droits varient par fonctionnalité et population ; l'ensemble de Purview hors Microsoft 365 n'est pas automatiquement inclus.",
+    sources:["purview","licenses"]
+  },
+  {
+    id:"labels",product:"purview",entitlement:"base",outcome:"compliance",feature:"Information Protection / étiquettes de sensibilité",
+    title:"Garder un contrat confidentiel protégé après partage",
+    scenario:"Un contrat stratégique doit être partagé avec un nombre limité de destinataires internes ou partenaires.",
+    action:"Appliquer une étiquette de sensibilité avec chiffrement et droits adaptés dans les applications et formats compatibles ; former les utilisateurs au bon niveau de classification.",
+    value:"Faire suivre une protection au document et réduire le risque d'un partage trop large.",
+    kpi:"Documents du périmètre correctement étiquetés / documents échantillonnés ; essais d'ouverture non autorisés refusés ; difficultés partenaires.",
+    pilot:"Tester un contrat fictif avec destinataire autorisé et non autorisé, depuis différents clients supportés.",
+    prereq:"Taxonomie d'étiquettes ; publication des politiques ; clients et formats supportés ; identité et droits des destinataires.",
+    limits:"La protection dépend du format et du client ; elle n'empêche pas toute capture ou divulgation par un utilisateur autorisé. Les politiques de chiffrement doivent préserver les processus métier.",
+    sources:["purview","licenses"]
+  },
+  {
+    id:"insider",product:"purview",entitlement:"base",outcome:"risk",feature:"Insider Risk Management",
+    title:"Prioriser les signaux de fuite interne avec un cadre responsable",
+    scenario:"Des activités de téléchargement ou de partage inhabituelles doivent être examinées sans transformer chaque employé en suspect.",
+    action:"Configurer des politiques de risque interne avec signaux autorisés, confidentialité, rôles séparés et traitement des alertes par une équipe habilitée.",
+    value:"Donner un processus d'investigation proportionné aux risques de fuite involontaire ou malveillante.",
+    kpi:"Alertes examinées dans le délai convenu ; incidents confirmés / alertes examinées ; accès aux dossiers d'investigation revus.",
+    pilot:"Faire valider le cadre juridique et RH, tester avec comptes et données fictifs puis vérifier la séparation des rôles.",
+    prereq:"Licences des utilisateurs concernés ; signaux activés ; gouvernance juridique/RH, confidentialité et procédure d'investigation.",
+    limits:"Un score ou une alerte n'est pas une preuve de faute. Pas de décision disciplinaire automatisée ; règles locales, information des employés et protection des données à valider.",
+    sources:["purview","licenses"]
+  },
+  {
+    id:"ediscovery",product:"purview",entitlement:"base",outcome:"compliance",feature:"eDiscovery (Premium)",
+    title:"Répondre à une investigation sans collecte improvisée",
+    scenario:"Le juridique doit préserver et analyser des échanges et documents Microsoft 365 liés à un litige.",
+    action:"Créer un dossier eDiscovery avec responsables habilités, conservation, collecte, analyse et revue sur les sources couvertes.",
+    value:"Structurer le travail juridique et rendre la collecte plus traçable et reproductible.",
+    kpi:"Temps demande → collecte exploitable ; sources requises effectivement couvertes ; exceptions et erreurs de collecte.",
+    pilot:"Simuler une demande sur des comptes fictifs avec une liste de documents attendus ; contrôler les droits, la conservation et les exports.",
+    prereq:"Licences des populations concernées ; rôles eDiscovery ; périmètre et procédure légale ; sources supportées.",
+    limits:"Ne constitue pas un avis juridique ni une garantie d'admissibilité. Les sources externes, volumes et capacités avancées doivent être vérifiés séparément.",
+    sources:["purview","licenses"]
+  },
+  {
+    id:"audit",product:"purview",entitlement:"base",outcome:"compliance",feature:"Audit (Premium)",
+    title:"Conserver des traces utiles aux investigations",
+    scenario:"Une enquête intervient plusieurs mois après un accès suspect et l'équipe a besoin d'événements utilisateur et administrateur.",
+    action:"Configurer la collecte et les politiques de rétention Audit Premium pour les utilisateurs et événements couverts ; contrôler régulièrement la disponibilité des traces.",
+    value:"Améliorer la capacité de reconstitution des faits et la préparation aux enquêtes.",
+    kpi:"Événements attendus retrouvés / événements générés dans les tests ; délai de recherche ; écarts à la rétention requise.",
+    pilot:"Générer des événements de test connus, les retrouver avec les rôles d'investigation et vérifier les politiques de rétention applicables.",
+    prereq:"Audit actif ; utilisateurs licenciés ; rôles et politiques ; définition des événements nécessaires à l'investigation.",
+    limits:"Rétention jusqu'à un an pour certaines activités couvertes, pas une conservation illimitée de tout événement. Des besoins plus longs ou d'autres sources peuvent nécessiter des options et un stockage distincts.",
+    sources:["purview","licenses"]
+  },
+  {
+    id:"communication",product:"purview",entitlement:"base",outcome:"compliance",feature:"Communication Compliance",
+    title:"Examiner les communications à risque avec des reviewers habilités",
+    scenario:"Une organisation réglementée doit détecter des communications potentiellement contraires à ses règles internes ou obligations.",
+    action:"Définir des politiques sur les canaux couverts, puis faire examiner les alertes par des reviewers habilités avec protection de la confidentialité.",
+    value:"Structurer la détection et le traitement des écarts sans dépendre seulement de signalements informels.",
+    kpi:"Alertes examinées à échéance ; faux positifs après revue ; dossiers traités selon la procédure approuvée.",
+    pilot:"Tester des communications synthétiques attendues et hors périmètre ; vérifier les accès des reviewers et la procédure d'escalade.",
+    prereq:"Licences et canaux supportés ; politique interne ; validation juridique et RH ; reviewers formés et séparation des rôles.",
+    limits:"Les classificateurs peuvent se tromper ; une alerte n'établit pas une violation. La surveillance doit respecter les règles locales et n'inclut pas tous les canaux tiers sans intégration.",
+    sources:["purview","licenses"]
+  },
+  {
+    id:"intune-compliance",product:"intune",entitlement:"base",outcome:"risk",feature:"Gestion MDM/MAM / conformité + Conditional Access",
+    title:"Conditionner l'accès métier à un terminal conforme",
+    scenario:"Des employés accèdent aux applications sensibles depuis des équipements dont le chiffrement ou l'état de sécurité n'est pas maîtrisé.",
+    action:"Définir les règles de conformité Intune et les combiner avec Conditional Access ; prévoir une remédiation claire pour les postes non conformes.",
+    value:"Réduire l'exposition aux appareils ne satisfaisant pas le niveau de sécurité requis.",
+    kpi:"Terminaux conformes / terminaux gérés ; accès sensibles hors conformité refusés ; temps médian de remédiation.",
+    pilot:"Tester un poste conforme et un non conforme, d'abord en évaluation contrôlée, puis appliquer la politique sur un groupe.",
+    prereq:"Intune Plan 1 ; enrôlement ou protection d'applications selon scénario ; Entra CA ; règles et support utilisateur.",
+    limits:"Gestion du terminal et protection de l'application sont des scénarios différents. La conformité est un signal, pas la preuve d'absence de compromission ; prévoir les plateformes et exceptions.",
+    sources:["intune","licenses","entra"]
+  },
+  {
+    id:"intune-epm",product:"intune",entitlement:"base",outcome:"risk",feature:"Endpoint Privilege Management",
+    title:"Autoriser une élévation précise sans administrateur local permanent",
+    scenario:"Un ingénieur a besoin d'exécuter un outil nécessitant des privilèges élevés, mais ne devrait pas administrer librement son poste.",
+    action:"Utiliser EPM pour des règles d'élévation ciblées et contrôlées sur les postes supportés, plutôt que maintenir un compte administrateur permanent.",
+    value:"Concilier autonomie professionnelle et réduction des privilèges sur les terminaux.",
+    kpi:"Utilisateurs administrateurs locaux permanents ; élévations conformes / élévations totales ; tickets bloquants liés aux élévations.",
+    pilot:"Tester un outil signé avec règles d'élévation, refus d'un outil non autorisé et revue des journaux.",
+    prereq:"Intune et EPM activés ; postes supportés ; règles, vérification des applications et support des exceptions.",
+    limits:"Annoncé dans E5 à partir de juillet 2026 ; vérifier activation effective. Ne gouverne pas tous les privilèges de tous les systèmes ; ne pas confondre avec PIM des rôles cloud.",
+    sources:["intune","licenses"]
+  },
+  {
+    id:"intune-help",product:"intune",entitlement:"base",outcome:"experience",feature:"Remote Help",
+    title:"Résoudre un problème utilisateur avec assistance contrôlée",
+    scenario:"Un employé distant est bloqué par un problème de configuration que le support ne peut diagnostiquer à partir d'une description téléphonique.",
+    action:"Utiliser Remote Help sur plateformes supportées avec identité vérifiée, rôles adaptés et traçabilité de l'assistance.",
+    value:"Réduire les interruptions de travail et encadrer l'accès du support aux terminaux.",
+    kpi:"Temps médian de résolution ; taux de résolution au premier contact ; sessions d'assistance conformes à la procédure.",
+    pilot:"Tester une session consentie, les limites des rôles support et les journaux sur un groupe pilote.",
+    prereq:"Intune/Remote Help activés ; application et plateformes supportées ; licences des participants selon conditions ; rôles et procédure.",
+    limits:"Évolution annoncée dans E5 à partir de juillet 2026 ; vérifier activation. Ce n'est pas un accès universel et sans consentement à tout équipement ; capacités différentes selon plateforme.",
+    sources:["intune","licenses"]
+  },
+  {
+    id:"intune-analytics",product:"intune",entitlement:"base",outcome:"productivity",feature:"Advanced Analytics",
+    title:"Prioriser les postes qui pénalisent vraiment les employés",
+    scenario:"L'IT renouvelle des appareils sans savoir quels modèles ou configurations génèrent le plus de problèmes de performance.",
+    action:"Exploiter les analyses avancées des terminaux pour identifier des cohortes à problème et vérifier l'effet des remédiations.",
+    value:"Cibler les efforts d'amélioration et les investissements matériels sur les irritants observés.",
+    kpi:"Temps de démarrage et incidents par cohorte ; tickets / 100 postes ; évolution après correction à population comparable.",
+    pilot:"Comparer deux cohortes avec télémétrie disponible, corriger une cause identifiée puis mesurer les résultats.",
+    prereq:"Intune et Analytics activés ; postes compatibles ; collecte des signaux autorisée et représentative.",
+    limits:"Annonce d'inclusion E5 à partir de juillet 2026, activation à vérifier. La télémétrie technique ne mesure pas à elle seule la productivité ou la satisfaction.",
+    sources:["intune","licenses"]
+  },
+  {
+    id:"intune-apps",product:"intune",entitlement:"base",outcome:"cost",feature:"Enterprise App Management",
+    title:"Réduire le travail de packaging des applications prises en charge",
+    scenario:"L'équipe poste de travail consacre du temps à préparer et maintenir les packages des applications récurrentes.",
+    action:"Utiliser le catalogue d'applications d'Enterprise App Management pour les logiciels couverts, puis organiser le déploiement, les mises à jour et les validations.",
+    value:"Réduire une partie du travail de préparation et standardiser les déploiements applicatifs.",
+    kpi:"Heures de packaging par version déployée ; applications éligibles gérées via le catalogue ; taux de déploiement réussi.",
+    pilot:"Choisir trois applications présentes au catalogue et comparer préparation, validation et déploiement au processus existant.",
+    prereq:"Intune/EAM activés ; applications du catalogue ; groupes de test et processus de gestion des versions.",
+    limits:"Inclusion E5 annoncée à partir de juillet 2026, activation à confirmer. Le catalogue n'inclut pas tous les logiciels et ne fournit pas leurs licences commerciales ; tester les mises à jour.",
+    sources:["intune","licenses"]
+  },
+  {
+    id:"intune-pki",product:"intune",entitlement:"base",outcome:"cost",feature:"Microsoft Cloud PKI",
+    title:"Simplifier l'émission de certificats pour les appareils gérés",
+    scenario:"L'accès Wi-Fi sécurisé des terminaux gérés dépend d'une infrastructure de certificats à maintenir.",
+    action:"Évaluer Cloud PKI pour émettre et gérer des certificats sur les scénarios et appareils Intune supportés.",
+    value:"Réduire la complexité opérationnelle du cycle de vie des certificats sur le périmètre couvert.",
+    kpi:"Heures de maintenance PKI évitables ; taux de délivrance/renouvellement réussi ; incidents d'accès liés aux certificats.",
+    pilot:"Configurer une chaîne de confiance de test et vérifier émission, renouvellement et révocation avec le Wi-Fi pilote.",
+    prereq:"Intune/Cloud PKI activés ; appareils et profils supportés ; validation de l'architecture de confiance et des exigences de sécurité.",
+    limits:"Inclusion E5 annoncée à partir de juillet 2026 ; vérifier activation. Ne remplace pas toutes les fonctions d'une PKI d'entreprise et ne supprime pas automatiquement les dépendances existantes.",
+    sources:["intune","licenses"]
+  },
+  {
+    id:"intune-plan2",product:"intune",entitlement:"base",outcome:"experience",feature:"Intune Plan 2 / Tunnel for MAM",
+    title:"Protéger un accès mobile métier sans gérer tout le téléphone",
+    scenario:"Un employé utilise une application mobile professionnelle nécessitant une connexion à une ressource interne sur un appareil personnel.",
+    action:"Évaluer Tunnel for MAM pour les applications, plateformes et scénarios supportés, avec politiques de protection des applications.",
+    value:"Permettre certains usages BYOD tout en séparant mieux le périmètre professionnel du terminal personnel.",
+    kpi:"Scénarios mobiles supportés validés ; taux de connexion réussie ; tickets d'accès et écarts aux règles de protection.",
+    pilot:"Tester une application compatible avec données synthétiques, accès interne et retrait des données professionnelles selon la politique.",
+    prereq:"Intune Plan 2 et Plan 1 activés ; infrastructure Tunnel ; applications compatibles ; règles MAM et information de l'utilisateur.",
+    limits:"Inclusion E5 annoncée à partir de juillet 2026. Pas un tunnel pour toute application mobile ; les appareils spécialisés et mises à jour FOTA de Plan 2 ont leurs propres conditions.",
+    sources:["intune","licenses"]
+  },
+  {
+    id:"security-copilot",product:"securitycopilot",entitlement:"base",outcome:"productivity",feature:"Assistance IA aux opérations de sécurité",
+    title:"Accélérer la préparation d'une investigation SOC",
+    scenario:"Un analyste doit rassembler et expliquer les éléments disponibles d'un incident pour préparer la passation à l'équipe suivante.",
+    action:"Utiliser Security Copilot avec les services intégrés pour assister la synthèse et l'investigation, puis faire valider les conclusions et actions par l'analyste.",
+    value:"Réduire le temps de préparation des analyses répétitives et améliorer la continuité du traitement.",
+    kpi:"Temps jusqu'à une synthèse validée ; corrections factuelles ; SCUs consommées par investigation utile.",
+    pilot:"Rejouer des incidents clôturés avec conclusions connues ; mesurer temps, qualité et consommation dans la capacité disponible.",
+    prereq:"Bénéfice inclus activé pour le tenant ; données/connecteurs et permissions ; rôles SOC ; suivi de la capacité.",
+    limits:"E5/E7 : 400 SCUs par mois pour 1 000 licences utilisateur payantes, plafond de 10 000 SCUs/mois, selon conditions Microsoft et activation. Pas illimité ; les dépassements et autres services doivent être vérifiés. Validation humaine requise.",
+    sources:["securityCopilot","intune","licenses"]
+  },
+  {
+    id:"apps-coauthor",product:"apps",entitlement:"base",outcome:"productivity",feature:"Word / Excel / PowerPoint / coédition",
+    title:"Remplacer les versions de documents envoyées par email",
+    scenario:"Une équipe commerciale maintient plusieurs versions d'une proposition et perd du temps à réconcilier les corrections.",
+    action:"Utiliser les applications Microsoft 365 avec un document partagé dans SharePoint ou OneDrive, des permissions adaptées et un processus de validation.",
+    value:"Réduire les conflits de version et le temps de consolidation des contributions.",
+    kpi:"Temps de consolidation ; conflits de version par dossier ; documents de travail référencés dans un espace unique.",
+    pilot:"Réaliser une proposition avec coédition et comparer au cycle précédent, à taille d'équipe similaire.",
+    prereq:"Applications compatibles ; SharePoint/OneDrive ; permissions, conventions et accompagnement.",
+    limits:"Déjà dans le socle E5, même avant E5 pour plusieurs capacités. Coédition et historique ne remplacent pas un workflow d'approbation ni une politique de sauvegarde.",
+    sources:["e7","licenses"]
+  },
+  {
+    id:"collab-project",product:"collaboration",entitlement:"base",outcome:"experience",feature:"SharePoint / OneDrive / Exchange Online",
+    title:"Créer un espace projet et une communication structurée",
+    scenario:"Une équipe projet échange ses fichiers par pièces jointes et ne dispose pas d'un point de référence partagé avec les partenaires.",
+    action:"Organiser le site projet et les partages SharePoint/OneDrive ; utiliser Exchange pour la communication, avec règles d'accès externe, cycle de vie et propriétaires.",
+    value:"Faciliter la collaboration et réduire les copies dispersées de documents métier.",
+    kpi:"Documents de référence centralisés ; demandes d'accès ; liens obsolètes ; temps pour retrouver une information validée.",
+    pilot:"Migrer un projet vers un site contrôlé, tester accès interne/externe et clôture du projet.",
+    prereq:"Services activés ; configuration du partage ; propriétaires ; classification et règles de conservation.",
+    limits:"Stockage, quotas, archivage et droits externes suivent les conditions de service. La centralisation ne résout pas automatiquement le surpartage ; Exchange n'est pas un contrôle anti-fraude complet.",
+    sources:["licenses","e7","purview"]
+  },
+  {
+    id:"teams-phone",product:"teams",entitlement:"base",outcome:"cost",feature:"Teams Phone Standard / Audio Conferencing",
+    title:"Évaluer la consolidation de la téléphonie d'entreprise",
+    scenario:"L'entreprise utilise un système téléphonique séparé alors que les collaborateurs travaillent déjà dans Teams.",
+    action:"Évaluer Teams Phone pour les usages compatibles, avec un modèle de connectivité PSTN, numérotation et qualité de service adapté.",
+    value:"Simplifier certains parcours d'appel et étudier les coûts réellement évitables d'une infrastructure téléphonique distincte.",
+    kpi:"Coût total par utilisateur téléphonique ; qualité des appels ; tickets ; coûts de systèmes retirés après migration.",
+    pilot:"Migrer un petit groupe avec appels internes/externes et tests de continuité, d'urgence et de routage.",
+    prereq:"Licence Teams selon la variante ; Teams Phone ; connectivité PSTN et numéros via une option appropriée ; réseau et exigences locales.",
+    limits:"Phone Standard ne signifie pas forfait d'appels PSTN illimité. Variante sans Teams : licence Teams séparée nécessaire. Teams Premium et scénarios de centre de contact non présumés inclus.",
+    sources:["licenses","e7"]
+  },
+  {
+    id:"powerbi",product:"powerbi",entitlement:"base",outcome:"productivity",feature:"Power BI Pro",
+    title:"Donner une lecture commune des indicateurs de gestion",
+    scenario:"Finance et opérations présentent des chiffres différents car leurs rapports utilisent des extractions et définitions distinctes.",
+    action:"Créer des rapports Power BI avec modèle de données et indicateurs validés ; publier et partager selon les droits Pro et les règles d'accès.",
+    value:"Réduire le temps de réconciliation et centrer les échanges sur les actions plutôt que sur la définition des chiffres.",
+    kpi:"Temps de production du reporting ; divergences entre rapports ; fréquence de rafraîchissement réussie ; utilisateurs actifs.",
+    pilot:"Publier un tableau de bord avec cinq KPI approuvés et rapprocher ses résultats d'une référence Finance.",
+    prereq:"Power BI Pro pour les auteurs/consommateurs selon le mode de partage ; données, passerelle si nécessaire et gouvernance du modèle.",
+    limits:"Pro n'est pas Fabric/Premium illimité. Capacités, limites de modèle et licences de consultation varient selon l'architecture ; la qualité dépend des données sources.",
+    sources:["licenses","e7"]
+  },
+  {
+    id:"work-process",product:"work",entitlement:"base",outcome:"productivity",feature:"Forms / Lists / Planner / Loop",
+    title:"Rendre les demandes et les actions visibles",
+    scenario:"Les demandes d'une équipe opérations et les actions de réunion restent dispersées dans des emails et notes individuelles.",
+    action:"Collecter des informations avec Forms, structurer un suivi avec Lists, organiser les tâches avec Planner et collaborer sur les notes via Loop selon les besoins.",
+    value:"Donner un point de suivi commun et réduire les relances manuelles et les tâches oubliées.",
+    kpi:"Demandes avec propriétaire et statut ; tâches terminées à échéance / tâches dues ; temps consacré aux relances.",
+    pilot:"Choisir un processus simple, définir champs et responsabilités puis suivre deux cycles avec l'équipe.",
+    prereq:"Services activés ; modèle de suivi ; responsabilités et accès ; intégrations nécessaires configurées.",
+    limits:"Ces outils ne constituent pas automatiquement un workflow intégré : relier les étapes si nécessaire. Planner Premium et automatisations/connecteurs Premium ne sont pas présumés inclus.",
+    sources:["e7","licenses"]
+  },
+  {
+    id:"windows",product:"windows",entitlement:"base",outcome:"risk",feature:"Windows Enterprise / gestion et durcissement",
+    title:"Standardiser la sécurité du poste de travail",
+    scenario:"Le parc Windows présente des configurations hétérogènes et des écarts de sécurité difficiles à corriger.",
+    action:"Exploiter les droits Windows Enterprise applicables et la gestion Intune pour déployer une baseline testée, les mises à jour et le chiffrement selon les besoins.",
+    value:"Réduire les écarts de configuration et rendre le niveau de sécurité du parc plus prévisible.",
+    kpi:"Postes conformes à la baseline ; délai de déploiement des mises à jour ; incidents causés par les changements de configuration.",
+    pilot:"Valider la baseline sur un anneau de test, vérifier compatibilité des applications et déployer par étapes avec retour arrière.",
+    prereq:"Droits Windows et OS qualifiant selon contrat ; matériel compatible ; gestion des appareils et politique de mises à jour.",
+    limits:"E7 ne fournit pas automatiquement un Cloud PC Windows 365 ni le matériel. Les droits de mise à niveau, plateformes et prérequis doivent être confirmés contractuellement.",
+    sources:["e7","intune"]
+  }
+];
+
+const englishCases = {
+  "tenant-restrictions":{
+    feature:"Universal Tenant Restrictions (TRv2)",title:"Close the door to unapproved tenants",
+    scenario:"An employee accesses an unauthorized external Microsoft 365 tenant from their work device and could upload business information there.",
+    action:"Configure TRv2 with default blocking and partner exceptions; enable Universal Tenant Restrictions through the GSA Microsoft traffic profile on covered devices or remote networks.",
+    value:"Reduce an exfiltration route to external environments while preserving explicitly approved partner collaboration.",
+    kpi:"Blocking rate for forbidden-tenant tests = blocked attempts / attempted forbidden accesses × 100. Also measure incorrect partner blocks using a test protocol.",
+    pilot:"With a pilot group, test the home tenant, an allowed partner and a forbidden external tenant; verify logs and a business sharing workflow.",
+    prereq:"Entra ID P1/P2; TRv2 policy; active Microsoft profile with Entra services set to Tunnel; GSA client or remote network connectivity; required administrative roles.",
+    limits:"Already available through P1/P2: not exclusive to E7. Does not apply to access to your own tenant, including guests. Does not cover every destination or leakage channel; complement it with Purview DLP and sharing governance."
+  },
+  "private-mfa":{
+    feature:"Per-app access + Conditional Access",title:"Require MFA before accessing an internal ERP",
+    scenario:"Finance uses a legacy ERP hosted in the datacenter, currently accessed through a VPN; the ERP itself does not integrate modern MFA.",
+    action:"Publish the ERP FQDNs/IPs and ports in a GSA Private Access app, assign the Finance group and apply a Conditional Access policy requiring MFA for this access.",
+    value:"Add a modern identity control to the access path of a critical asset without requiring an immediate ERP rewrite.",
+    kpi:"MFA coverage = ERP access sessions covered by the MFA policy / ERP sessions through the published path × 100; track remaining direct access paths separately.",
+    pilot:"Publish a test ERP for a Finance group; test an authorized user, an unassigned user and an attempt without satisfying MFA. Validate network dependencies too.",
+    prereq:"Private Access + Entra ID P1/P2; compatible GSA client; private connectors with DNS resolution and ERP connectivity; assignments and CA policy; planned emergency accounts.",
+    limits:"MFA protects network access, not native ERP authentication. Previously satisfied MFA may be reused depending on policy. Close or control paths bypassing GSA; validate protocols, platforms and current limitations."
+  },
+  "private-vendor":{
+    feature:"Per-app segmentation",title:"Give a contractor access, not the entire network",
+    scenario:"An integrator needs to maintain an application server during an engagement without accessing HR shares or other network servers.",
+    action:"Create a Private Access app limited to required destinations and ports, assign the contractor group and combine Conditional Access with access expiration through governance.",
+    value:"Reduce network exposure during external work and make the access scope explicit and reviewable.",
+    kpi:"Count unauthorized destinations reachable from the pilot device against an approved test list. Also measure access removal time at the end of the engagement.",
+    pilot:"Define a server/port matrix with the integrator; test permitted and denied accesses, then simulate the end of the engagement.",
+    prereq:"GSA client and private connector; dedicated app; assigned groups; CA policies; verify guest licensing and device management requirements.",
+    limits:"Least privilege depends on configuration; do not expose broad ranges in Quick Access. Expiration is not automatic without a workflow; a dedicated internal account and a guest have different conditions."
+  },
+  "private-vpn":{
+    feature:"ZTNA / targeted VPN replacement",title:"Reduce remote teams' dependence on VPN",
+    scenario:"Support handles recurring VPN tickets for sales staff who only need two internal applications.",
+    action:"Publish these applications through Private Access and migrate a pilot group to identity-based access rather than general network access.",
+    value:"Simplify the user journey and assess VPN cost rationalization for the scope that can actually be migrated.",
+    kpi:"Access tickets / 100 users / month, median resolution time and avoidable annual cost of VPN components actually retired; compare before and after.",
+    pilot:"Map two applications' dependencies; test alongside the VPN, then migrate a team with a documented rollback.",
+    prereq:"Application/protocol inventory; Private Access, P1/P2, clients and redundant connectors; support enablement.",
+    limits:"No promise of universal replacement: validate compatibility, resilience, latency and specialized uses. No financial benefit until existing costs are actually removed."
+  },
+  "internet-filter":{
+    feature:"Secure Web Gateway / web filtering",title:"Control access to the web and unapproved AI tools",
+    scenario:"Employees use unapproved sharing or AI sites to process company data.",
+    action:"Route covered Internet traffic through Internet Access; apply category and domain rules to restrict forbidden destinations, with justified exceptions.",
+    value:"Reduce access to risky destinations and make the acceptable-use policy tangible for users.",
+    kpi:"Blocking rate for tested forbidden destinations; exception requests / 100 users; incorrect blocks of business applications.",
+    pilot:"Start with a group and an approved destination list, test business traffic and then deploy the agreed blocking rules.",
+    prereq:"Entra Internet Access + P1/P2; traffic acquisition through a compatible client or remote network; filtering policies and exception process.",
+    limits:"Destination filtering alone does not inspect all transmitted data and is not comprehensive DLP. Revalidate inspection capabilities and their availability status before deployment."
+  },
+  "compliant-network":{
+    feature:"Compliant Network Check",title:"Restrict sensitive applications to the controlled network path",
+    scenario:"A cloud finance application remains accessible from a device outside the company's network security perimeter.",
+    action:"Use the GSA compliant network control in Conditional Access for compatible Entra applications and covered Microsoft traffic.",
+    value:"Reduce access outside the chosen control path without relying solely on corporate IP address lists.",
+    kpi:"Denied off-path accesses / off-path test attempts × 100; measure incorrect denials for authorized users.",
+    pilot:"Test a noncritical application with and without GSA routing; document CA conditions and fallback access before expanding.",
+    prereq:"Entra P1/P2; GSA Microsoft profile; Entra-integrated application; covered client or network; appropriate Conditional Access policy.",
+    limits:"A compliant network does not mean a compliant device or a risk-free user. Combine this control with other CA conditions; it is not exclusively incremental to E7."
+  },
+  "lifecycle":{
+    feature:"Lifecycle Workflows",title:"Prepare employee onboarding and secure offboarding",
+    scenario:"HR announces a joiner or leaver, but IT handles tasks manually with delays and omissions.",
+    action:"Trigger workflows on lifecycle events: onboarding tasks, groups and removal of covered access on departure; connect the necessary systems.",
+    value:"Reduce repetitive tasks and the window during which a former employee retains access.",
+    kpi:"Time from HR event to critical task execution; workflows completed without intervention; residual accesses after departure.",
+    pilot:"Test a fictitious arrival, role change and departure; verify each task and accounts in downstream applications.",
+    prereq:"Entra ID Governance; reliable synchronized HR attributes; workflows, owners and downstream integrations; failure handling.",
+    limits:"Removal of every SaaS/on-premises account is not guaranteed without provisioning and integrations. Plan for exceptions, legal retention and failure detection."
+  },
+  "tenant-discovery":{
+    feature:"Tenant Governance · Related tenants",title:"Identify unknown tenants linked to your organization",
+    scenario:"After several acquisitions, IT knows the declared subsidiaries' tenants but not certain test or employee-created tenants, or their connections to group data.",
+    action:"Enable Related tenants and review B2B, multitenant application and shared billing signals; assign an owner to each relationship and decide on follow-up actions.",
+    value:"Reduce governance blind spots and prioritize relationships that could expose company data or budgets.",
+    kpi:"Discovered tenants reviewed / discovered tenants × 100; relationships without owners; discovery-to-governance-decision time. Reconcile with the known inventory without assuming exhaustive discovery.",
+    pilot:"Compare findings with two subsidiaries' tenants and known partners; investigate three unexpected relationships with identity and billing teams before restricting access.",
+    prereq:"Entra ID Governance, included in Entra Suite/E7, for each administrator using Related tenants, including read-only viewing; required roles and available signals.",
+    limits:"An observable relationship proves neither ownership nor compromise. Discovery depends on signals and does not inventory every existing tenant. It grants no administrative access and does not automatically block exchanges."
+  },
+  "tenant-delegation":{
+    feature:"Tenant Governance · Governance relationships / GDAP",title:"Administer a subsidiary without handing out global roles",
+    scenario:"The group needs to help a subsidiary administer its tenant while avoiding guest accounts with excessive privileges that are difficult to maintain.",
+    action:"Establish a governance relationship approved by the subsidiary tenant, delegate only necessary roles through GDAP and assign administrator groups from the governing tenant.",
+    value:"Structure least-privilege cross-tenant administration and reduce manual management of individual administrative access.",
+    kpi:"Administrators with excessive standing privileges; pilot tasks completed using only delegated roles; access assignment and revocation time.",
+    pilot:"With a test subsidiary, approve a limited relationship, test an authorized and an out-of-scope task, then verify relationship termination.",
+    prereq:"Entra P1/P2 or ID Governance for relevant administrators in the governing tenant; subsidiary approval, groups, delegated roles and target workload permissions.",
+    limits:"Tenant Governance GDAP is already available with P1/P2: not exclusive to E7. Custom multitenant application injection requires ID Governance. The subsidiary can terminate the relationship; it cannot coexist with Partner Center GDAP between the same tenants. Expiration and multi-tier relationships are in preview; no automatic transitive access."
+  },
+  "tenant-drift":{
+    feature:"Tenant Governance · Configuration management / drift detection",title:"Detect configuration drift from the approved standard",
+    scenario:"A test Conditional Access policy is modified after approval; without configuration monitoring, the CISO cannot tell whether settings still align with the group standard.",
+    action:"Capture a snapshot, approve a JSON baseline and create a monitor comparing supported resources against the desired state; review drift, remediate or approve the change and verify the next result.",
+    value:"Make configuration deviations visible and provide factual evidence for security reviews and audits.",
+    kpi:"Covered critical resources / eligible critical resources × 100; change-to-detection and remediation time; open unjustified drifts; successful monitor executions.",
+    pilot:"Monitor a nonproduction Conditional Access policy and a few supported settings; change a test setting, observe drift, restore the standard and verify closure on the next run.",
+    prereq:"P1/P2 for Basic capacity; approved baseline, roles and Tenant Configuration Management service read permissions. For a governed tenant: active relationship and appropriate delegated/workload permissions.",
+    limits:"Basic monitoring is already available with P1/P2: up to 30 monitors and 800 configuration resources per tenant/day under documented quotas. ID Governance adds 10 resources/day and 35 snapshot resources/month per license. Default interval is six hours, not real time. Monitoring neither blocks nor automatically remediates changes. Cross-tenant monitors, templates and deployments are in preview; snapshots are deleted after seven days and must be archived if needed."
+  },
+  "tenant-resource-policy":{
+    feature:"Tenant Governance · Resource policy (preview)",title:"Enforce a standard before an application is created",
+    scenario:"Teams register applications with inconsistent names; IT spends time identifying the responsible department during access reviews and investigations.",
+    action:"Assign the built-in policy requiring a department prefix for application names. Test simulated requests, observe in doNotEnforce, then enable enforce for the validated scope to reject noncompliant requests.",
+    value:"Apply a standard at change time rather than repeatedly discovering and correcting deviations afterwards.",
+    kpi:"Blocked noncompliant creation requests / tested noncompliant requests × 100 in enforce mode; incorrect business blocks; evaluation errors; track preexisting nonstandard applications separately.",
+    pilot:"In a test tenant, simulate Inventory-Taker and then Sales-Inventory-Taker with the Sales- prefix allowed; inspect per-assignment decisions and observe real requests before blocking.",
+    prereq:"Entra ID Governance service plan, included in Entra Suite/E7, to create and activate assignments, including report-only mode; Resource Policy Administrator role and appropriate Graph evaluation permissions.",
+    limits:"Preview feature: revalidate before production. P1/P2 alone are insufficient for most operations. Only matching Graph requests for supported resources/actions are evaluated: not a universal control. No automatic scan or remediation of existing resources. Another enforce assignment may still block a request evaluated in doNotEnforce; HTTP 200 from a simulation does not prove compliance."
+  },
+  "tenant-creation":{
+    feature:"Tenant Governance · Secure tenant creation",title:"Create a project tenant without losing administrative control",
+    scenario:"A project needs a separate Workforce tenant; if its last administrator leaves, the group could lose its ability to govern that tenant.",
+    action:"Use the Governed Workforce flow from the home tenant with a configured default governance policy template; establish the relationship at creation and retain the Entra billing asset in the chosen Azure subscription.",
+    value:"Govern add-on tenant creation and prepare administrative access recovery rather than depending on a single person.",
+    kpi:"Tenants created through the approved flow / project tenants created × 100; expected relationships actually established; ownerless tenants; documented recovery procedure tested in an approved environment.",
+    pilot:"Create a test tenant with the default template, verify delegations and the Azure asset, then validate ownership and recovery planning before introducing real data.",
+    prereq:"Home tenant with a qualifying paid Microsoft product; paid EA or Pay-As-You-Go Azure subscription and required ARM permissions; Tenant Creator role; governance template named default for automatic relationship creation.",
+    limits:"Secure creation is available with Entra Free for paid Microsoft customers: not exclusively new E7 value. Trials and free-only tenants are insufficient. Without the default template, no relationship is automatically created. This flow is for Workforce tenants, not External ID customer tenants; E7 does not automatically provide an Azure subscription or service licenses for the new tenant."
+  },
+  "access-package":{
+    feature:"Entitlement Management / access packages",title:"Grant an access kit for a project engagement",
+    scenario:"A new project manager waits for separate approvals to access the team, documents and project application.",
+    action:"Bundle compatible resources in an access package with requests, approval, expiration and periodic review.",
+    value:"Accelerate project starts and give business teams a clear access process with an end date.",
+    kpi:"Median request-to-full-access time; requests handled without IT tickets / total requests × 100; correctly expired access.",
+    pilot:"Create a package for a real project; test approval, denial and expiration on test resources.",
+    prereq:"Catalogs and owners; compatible resources; request policies; end dates and separation-of-duties rules.",
+    limits:"Some capabilities already exist in P2/E5; E7 adds the extended Governance scope. Do not attribute every access package exclusively to E7. Nonintegrated resources still require handling."
+  },
+  "access-reviews":{
+    feature:"Access Reviews / recertification",title:"Show that sensitive access is still justified",
+    scenario:"Audit asks why former project members still have rights to a confidential site.",
+    action:"Set up recurring reviews with designated owners, recorded decisions and access removal according to policy.",
+    value:"Reduce accumulated permissions and produce control evidence for audits.",
+    kpi:"Reviews completed on time / reviews due × 100; accesses removed after review; retention decisions without justification.",
+    pilot:"Review a sensitive group and a guest group; verify removals and archive the evidence.",
+    prereq:"P2 for covered basic capabilities; owners, review scope and removal policy. Governance for extended capabilities.",
+    limits:"Basic reviews are not new in E7; exact scope depends on resource and feature type. Human decisions can be wrong; review evidence does not guarantee compliance."
+  },
+  "verified-helpdesk":{
+    feature:"Verified ID / Face Check",title:"Strengthen verification during account recovery",
+    scenario:"A caller asks support to reset their MFA methods; an attacker could impersonate the employee.",
+    action:"Integrate Verified ID with Face Check into an approved recovery journey before sensitive support actions.",
+    value:"Add an identity verification signal to the human process to reduce social engineering risk.",
+    kpi:"Sensitive requests following the approved journey / total sensitive requests × 100; legitimate-user failure rate and recovery time.",
+    pilot:"Test with volunteers, establish an alternative procedure and have legal and data protection teams validate data processing.",
+    prereq:"Confirm Verified ID/Face Check rights and quotas; credential issuance, helpdesk integration, compatible device and appropriate legal basis.",
+    limits:"Does not automatically reset the account. Verification does not guarantee absence of fraud. Biometric data and processing require legal validation, consent where applicable, an accessible alternative and local rules."
+  },
+  "identity-risk":{
+    feature:"Identity Protection / risk-based Conditional Access",title:"Respond to a potentially compromised identity",
+    scenario:"A sales account shows suspicious sign-in signals while accessing customer files.",
+    action:"Use Entra ID Protection user/sign-in risks in appropriate Conditional Access blocking or remediation policies.",
+    value:"Reduce a compromised account's exposure time while maintaining a risk-proportionate response.",
+    kpi:"Median signal-to-remediation time; risky sessions handled / sessions requiring handling; false positives affecting users.",
+    pilot:"Evaluate policies in report-only mode, analyze impacts and enable them for a group with controlled emergency exclusions.",
+    prereq:"Entra ID P2; MFA/SSPR configured for chosen remediations; SOC and helpdesk escalation procedure.",
+    limits:"Already included in E5. Signals alone do not prove compromise; some detections depend on Defender services and available context."
+  },
+  "pim":{
+    feature:"Privileged Identity Management (PIM)",title:"Avoid standing administrator privileges",
+    scenario:"An administrator retains an elevated role all year despite needing it for only a few interventions.",
+    action:"Make roles eligible, require time-limited activation with justification and appropriate controls, then review assignments.",
+    value:"Reduce the duration and number of active privileges while preserving a traceable ability to intervene.",
+    kpi:"Accounts with standing privileges; active privileged-role hours per month; policy-compliant activations / total activations.",
+    pilot:"Migrate a test administrative role; verify activation, expiration and emergency access without creating an administrative lockout.",
+    prereq:"Entra ID P2 for covered PIM capabilities; role model, MFA, emergency accounts and logging.",
+    limits:"Basic PIM is already in E5; full scope depends on Governance. Does not remove nonintegrated local or application privileges or replace separation of duties."
+  },
+  "copilot-board":{
+    feature:"Copilot in Word and PowerPoint",title:"Prepare an executive committee briefing",
+    scenario:"A director compiles authorized notes and reports each month to prepare the executive committee summary.",
+    action:"Use Copilot to draft a summary and presentation outline from selected documents, then verify figures, references and recommendations.",
+    value:"Reduce initial preparation time and devote more effort to analysis and decisions.",
+    kpi:"Minutes to produce a validated briefing; factual corrections; draft reuse rate. Compare briefings of equivalent complexity.",
+    pilot:"Measure a preparation cycle without and then with Copilot, using approved nonsensitive documents and the same quality controls.",
+    prereq:"Microsoft 365 Copilot; compatible applications and formats; accessible documents; classification rules and prompt training.",
+    limits:"An answer can be inaccurate or incomplete; human validation is mandatory. Copilot respects existing permissions, including overly broad ones."
+  },
+  "copilot-meeting":{
+    feature:"Copilot in Teams",title:"Turn a project meeting into tracked decisions",
+    scenario:"Site managers spend time reconstructing who decided what after a coordination meeting.",
+    action:"Use Copilot in the Teams meeting to summarize available exchanges, identify decisions and suggest actions for owners to validate.",
+    value:"Reduce minute-taking work and information loss between the meeting and execution.",
+    kpi:"Time to produce approved minutes; actions with owner and due date / validated actions; corrections to reported decisions.",
+    pilot:"Test three consented meetings with appropriate transcription/policies; compare the summary with participant-confirmed decisions.",
+    prereq:"Teams license according to the variant and Microsoft 365 Copilot; meeting/transcription policies; participant information and retention rules.",
+    limits:"Availability depends on meeting mode and transcription. Does not automatically assign or execute every task; verify statements and follow confidentiality rules."
+  },
+  "copilot-sales":{
+    feature:"Copilot in Outlook / contextual search",title:"Take over a customer case without rereading every exchange",
+    scenario:"A salesperson replaces a colleague and needs to understand commitments in emails and documents they can access.",
+    action:"Request a summary of exchanges and open points within authorized Microsoft 365 context, then draft a response and validate every commitment.",
+    value:"Accelerate case handover and improve continuity of the customer relationship.",
+    kpi:"Preparation time before contact; missed or incorrect commitments in drafts; responses validated on first review.",
+    pilot:"Choose five authorized cases; compare summaries to a verified fact list and time the preparation.",
+    prereq:"Copilot, accessible current data; permission governance; supported applications and business validation.",
+    limits:"Does not assume Dynamics/Sales Copilot integration or unconnected CRM data. Missing information and hallucinations are possible; no automatic sending without an approved process."
+  },
+  "copilot-excel":{
+    feature:"Copilot in Excel",title:"Accelerate an initial financial variance analysis",
+    scenario:"A controller prepares a monthly expense variance analysis by cost center.",
+    action:"In a compatible structured workbook, request an initial analysis of trends and formulas, then check calculations and interpretations.",
+    value:"Reduce initial exploration time and leave validation and business explanation to the controller.",
+    kpi:"Time to a validated analysis; calculation or interpretation errors detected; corrections before publication.",
+    pilot:"Replay a historical close with a known result; verify totals, formulas and conclusions before any real use.",
+    prereq:"Copilot and compatible Excel; structured authorized data; quality controls and Finance validation.",
+    limits:"Not an accounting close engine or a guarantee of accurate calculations. Capabilities and format constraints evolve; no quantified benefit without measurement."
+  },
+  "studio-hr":{
+    feature:"HR knowledge agent",title:"Answer HR questions using approved policies",
+    scenario:"The HR helpdesk repeatedly answers the same questions about leave, benefits and internal procedures.",
+    action:"Build an agent grounded in approved accessible HR content, with references, response testing and escalation to a human for individual cases.",
+    value:"Improve access to information and reduce repetitive questions without automating sensitive individual decisions.",
+    kpi:"Questions correctly resolved without intervention / eligible questions × 100; unsourced or incorrect answers; successful legitimate escalations.",
+    pilot:"Create anonymous questions with HR-approved answers; test permissions between populations and out-of-scope questions.",
+    prereq:"Verify Copilot Studio creation/usage rights; authenticated licensed users; current HR sources and content owners.",
+    limits:"Included rights do not cover every use indiscriminately. Fair-use limits and additional consumption depend on identity, channel and execution; no automatic access to HR files."
+  },
+  "agents-registry":{
+    feature:"Agent registry / ownership",title:"Know which agents exist and who is accountable",
+    scenario:"Multiple teams deploy AI agents; IT does not know their owners or their access to tools and data.",
+    action:"Use the Agent 365 registry and connect supported platforms; assign owners and examine usage and risk signals.",
+    value:"Make the agent portfolio governable and avoid orphaned agents in business processes.",
+    kpi:"Inventoried agents with active owners / known agents × 100; orphaned agents; time to take ownership of risky agents.",
+    pilot:"Reconcile the registry with three teams' inventories and one connected platform; address gaps and missing owners.",
+    prereq:"Agent 365, Commercial availability and appropriate roles; connected platforms and registered agents; ownership process.",
+    limits:"The view is not automatically exhaustive of unconnected agents. Verify integrations, coverage and per-user rights; Agent 365 is not a universal runtime for all agents."
+  },
+  "agents-govern":{
+    feature:"Approval / policies / agent access",title:"Approve a purchasing agent with guardrails",
+    scenario:"A team wants to publish an agent that helps buyers consult procedures and prepare requests; its access must be controlled.",
+    action:"Review and approve the agent before publication; restrict users and accessible tools; apply available Entra and Purview policies and retain activity records.",
+    value:"Enable innovation without removing business accountability or access traceability.",
+    kpi:"Agents published after approval / published agents; justified tools and permissions / reviewed permissions; access or sharing incidents detected.",
+    pilot:"Test authorized responses and accesses, out-of-scope requests and blocking the agent during an investigation.",
+    prereq:"Agent 365; covered Entra/Purview/Defender integrations and telemetry; business owner, publication policy and access review.",
+    limits:"Controls depend on integration and agent type. Approval does not validate every future action; retain human validation for financial commitments."
+  },
+  "agents-cost":{
+    feature:"Usage observability / Copilot Credits tracking",title:"Manage the AI portfolio by usage and consumption",
+    scenario:"The CFO wants to know which agents are used and where AI consumption is concentrated.",
+    action:"Use available usage and Copilot Credits consumption views by agent, user or group; set supported limits and review rules.",
+    value:"Inform investment decisions and detect expensive or poorly adopted usage.",
+    kpi:"Copilot Credits consumed / validated business task; active users / target users; agents without usage over a defined period.",
+    pilot:"Track two agents for a month, reconcile consumption with tasks actually completed and decide to maintain, improve or retire them.",
+    prereq:"Agent 365 and access to consumption views; available telemetry; definition of a useful task and financial accountability.",
+    limits:"Execution hours do not mean human hours saved. Agent consumption remains subject to licensing and billing; Agent 365 does not make every execution free."
+  },
+  "endpoint-ransomware":{
+    feature:"EDR / device isolation",title:"Contain a compromised device before propagation",
+    scenario:"An accounting device shows suspicious behavior that could disrupt closing operations.",
+    action:"Deploy Defender for Endpoint P2 and a SOC process to investigate alerts, isolate the device when necessary and apply remediations.",
+    value:"Limit incident scope and protect continuity of critical activities.",
+    kpi:"Alert-to-containment time; healthy onboarded devices / eligible devices × 100; time to validated service restoration.",
+    pilot:"Validate the isolation runbook with an approved simulation on a test device and verify business impact and recovery.",
+    prereq:"Onboarding of compatible devices; active sensors; SOC roles, response and continuity procedures.",
+    limits:"The license does not deploy sensors. Prevention and response do not guarantee absence of ransomware; backups and restore tests remain necessary."
+  },
+  "office-phishing":{
+    feature:"Email protection / investigation / simulations",title:"Reduce phishing risk in Finance",
+    scenario:"Messages impersonating a supplier ask accounting to change bank details.",
+    action:"Configure Defender for Office 365 protections, user reporting and campaign response; combine training with dual business validation of bank detail changes.",
+    value:"Reduce exposure to phishing campaigns without relying solely on employees' attention.",
+    kpi:"Report-to-campaign-treatment time; dangerous messages detected; reporting rate during authorized simulations.",
+    pilot:"Validate policies with a Finance group, check supplier false positives and test the reporting workflow.",
+    prereq:"Email traffic protection; appropriate policies; reporting service; SOC and Finance procedure.",
+    limits:"No protection guarantees detection of every fraud. Payment controls remain essential; simulations must follow internal policies."
+  },
+  "defender-ad":{
+    feature:"Detection across Active Directory identities",title:"Monitor attacks targeting the legacy directory",
+    scenario:"Internal applications still depend on Active Directory; an identity compromise could reach critical resources.",
+    action:"Deploy Defender for Identity sensors in supported locations and integrate their signals into XDR investigations.",
+    value:"Make attacks and risky behavior across the hybrid identity estate visible.",
+    kpi:"Eligible controllers/servers covered by healthy sensors; identity-alert triage time; completed remediations.",
+    pilot:"Deploy according to prerequisites in a test AD scope and run an authorized defensive simulation with the SOC.",
+    prereq:"Compatible AD infrastructure; sensors, permissions and connectivity; operational baseline and SOC runbooks.",
+    limits:"A licensed cloud tenant does not enable AD monitoring without sensors. Detection does not replace hardening, patching and privilege reduction."
+  },
+  "cloudapps-shadow":{
+    feature:"Cloud Discovery / SaaS controls",title:"Identify unmanaged SaaS before prohibiting it",
+    scenario:"Business teams buy and use cloud services outside the catalog; IT does not know where data flows.",
+    action:"Collect available discovery signals in Defender for Cloud Apps, assess applications and decide to approve, govern or block them through appropriate integrated controls.",
+    value:"Turn shadow IT into governance decisions based on actual usage rather than blanket prohibitions.",
+    kpi:"Assessed discovered applications / discovered applications; sensitive services with owners; users migrated to an approved alternative.",
+    pilot:"Analyze a month of available signals, review top applications with business teams and test chosen blocking mechanisms.",
+    prereq:"Data sources/connectors or Endpoint integration; risk criteria; approval process; enforcement integration.",
+    limits:"Discovery depends on collected signals and is not a universal inventory. Marking a service unsanctioned does not by itself guarantee blocking on all paths."
+  },
+  "xdr-response":{
+    feature:"Correlation / Automated Investigation and Response",title:"Handle an incident, not a pile of isolated alerts",
+    scenario:"The SOC receives alerts about an email, device and account for the same attack and wastes time correlating them.",
+    action:"Use Defender XDR correlation and automated investigations; define automatically authorized actions and those requiring approval.",
+    value:"Reduce repetitive triage work and accelerate coordinated response.",
+    kpi:"Median incident triage and resolution time; validated automated actions / proposed actions; incidents reopened after remediation.",
+    pilot:"Replay a test incident across domains, compare the manual runbook with the XDR workflow and validate permissions.",
+    prereq:"Relevant Defender services deployed and connected; RBAC; AIR configuration and approval workflow.",
+    limits:"Coverage depends on active services and data. Automation must not remove oversight of high-impact actions; XDR does not mean free Sentinel."
+  },
+  "iot-inventory":{
+    feature:"Enterprise IoT / device discovery",title:"Make overlooked office equipment visible",
+    scenario:"Printers and other connected equipment are missing from IT's inventory.",
+    action:"Use Enterprise IoT capabilities and integrated device discovery within the supported Defender scope to prioritize inventory and risk treatment.",
+    value:"Reduce blind spots and assign responsibility for unmanaged assets.",
+    kpi:"Discovered devices with owners / discovered devices; corrected inventory gaps; risky assets with treatment plans.",
+    pilot:"Reconcile an office site's discoveries with the network inventory and verify equipment with local owners.",
+    prereq:"Enterprise IoT rights; configured discovery sources and Endpoint; network access and inventory governance.",
+    limits:"Do not confuse Enterprise IoT with unlimited industrial OT coverage. Verify device quotas, collection mode and licensing for separate sensors/scenarios."
+  },
+  "dlp":{
+    feature:"Data Loss Prevention / Endpoint DLP",title:"Limit sensitive data leaving through covered channels",
+    scenario:"A file containing customer information is sent externally or copied from a company device.",
+    action:"Define sensitive data and Purview DLP policies for supported locations and devices; start by observing, then warn or block according to risk.",
+    value:"Reduce handling errors and unauthorized transfers with content-based policies complementing network restrictions.",
+    kpi:"Blocked test leakage scenarios / tested covered scenarios × 100; false positives; justified exceptions and confirmed incidents.",
+    pilot:"Test synthetic data across supported email, sharing and device scenarios; validate rules and impacts with business teams.",
+    prereq:"Information types/labels; licensed locations; device onboarding for Endpoint DLP; exception procedure.",
+    limits:"Does not cover every format, system or channel. Rights vary by feature and population; all Purview capabilities outside Microsoft 365 are not automatically included."
+  },
+  "labels":{
+    feature:"Information Protection / sensitivity labels",title:"Keep a confidential contract protected after sharing",
+    scenario:"A strategic contract must be shared with a limited set of internal or partner recipients.",
+    action:"Apply a sensitivity label with encryption and appropriate rights in compatible applications and formats; train users to choose the correct classification.",
+    value:"Attach protection to the document and reduce the risk of overly broad sharing.",
+    kpi:"Correctly labeled in-scope documents / sampled documents; denied unauthorized opening attempts; partner difficulties.",
+    pilot:"Test a fictitious contract with authorized and unauthorized recipients from different supported clients.",
+    prereq:"Label taxonomy; policy publication; supported clients and formats; recipient identity and rights.",
+    limits:"Protection depends on format and client; it does not prevent every capture or disclosure by an authorized user. Encryption policies must preserve business processes."
+  },
+  "insider":{
+    feature:"Insider Risk Management",title:"Prioritize insider leakage signals responsibly",
+    scenario:"Unusual download or sharing activities need review without treating every employee as a suspect.",
+    action:"Configure insider risk policies with permitted signals, privacy, separated roles and alert handling by an authorized team.",
+    value:"Provide a proportionate investigation process for accidental or malicious leakage risks.",
+    kpi:"Alerts reviewed within agreed time; confirmed incidents / reviewed alerts; reviewed access to investigation cases.",
+    pilot:"Validate the legal and HR framework, test with fictitious accounts and data and verify role separation.",
+    prereq:"Licenses for affected users; enabled signals; legal/HR governance, privacy and investigation procedure.",
+    limits:"A score or alert is not evidence of wrongdoing. No automated disciplinary decisions; validate local rules, employee information and data protection."
+  },
+  "ediscovery":{
+    feature:"eDiscovery (Premium)",title:"Respond to an investigation without improvised collection",
+    scenario:"Legal needs to preserve and analyze Microsoft 365 communications and documents related to litigation.",
+    action:"Create an eDiscovery case with authorized owners, preservation, collection, analysis and review across covered sources.",
+    value:"Structure legal work and make collection more traceable and reproducible.",
+    kpi:"Request-to-usable-collection time; required sources actually covered; collection exceptions and errors.",
+    pilot:"Simulate a request using fictitious accounts and an expected document list; check rights, preservation and exports.",
+    prereq:"Licenses for affected populations; eDiscovery roles; legal scope and procedure; supported sources.",
+    limits:"Not legal advice or a guarantee of admissibility. External sources, volumes and advanced capabilities need separate verification."
+  },
+  "audit":{
+    feature:"Audit (Premium)",title:"Retain records useful for investigations",
+    scenario:"An investigation occurs months after suspicious access and the team needs user and administrator events.",
+    action:"Configure Audit Premium collection and retention policies for covered users and events; regularly check record availability.",
+    value:"Improve the ability to reconstruct facts and prepare for investigations.",
+    kpi:"Expected events found / events generated in tests; search time; gaps against required retention.",
+    pilot:"Generate known test events, find them with investigation roles and verify applicable retention policies.",
+    prereq:"Active audit; licensed users; roles and policies; definition of required investigation events.",
+    limits:"Up to one year of retention for certain covered activities, not unlimited retention of every event. Longer periods or other sources may require add-ons and separate storage."
+  },
+  "communication":{
+    feature:"Communication Compliance",title:"Review risky communications with authorized reviewers",
+    scenario:"A regulated organization needs to detect communications potentially contrary to internal rules or obligations.",
+    action:"Define policies on covered channels, then have authorized reviewers assess alerts while protecting privacy.",
+    value:"Structure detection and handling of deviations without relying only on informal reports.",
+    kpi:"Alerts reviewed on time; false positives after review; cases handled according to the approved procedure.",
+    pilot:"Test expected and out-of-scope synthetic communications; verify reviewer access and escalation procedures.",
+    prereq:"Supported licenses and channels; internal policy; legal and HR validation; trained reviewers and role separation.",
+    limits:"Classifiers can be wrong; an alert does not establish a violation. Monitoring must follow local rules and does not include every third-party channel without integration."
+  },
+  "intune-compliance":{
+    feature:"MDM/MAM management / compliance + Conditional Access",title:"Condition business access on device compliance",
+    scenario:"Employees access sensitive applications from devices with unmanaged encryption or security posture.",
+    action:"Define Intune compliance rules and combine them with Conditional Access; provide clear remediation for noncompliant devices.",
+    value:"Reduce exposure to devices that do not meet the required security level.",
+    kpi:"Compliant devices / managed devices; denied noncompliant accesses to sensitive resources; median remediation time.",
+    pilot:"Test compliant and noncompliant devices, first in controlled evaluation and then by applying the policy to a group.",
+    prereq:"Intune Plan 1; enrollment or application protection depending on scenario; Entra CA; rules and user support.",
+    limits:"Device management and application protection are different scenarios. Compliance is a signal, not proof of absence of compromise; plan for platforms and exceptions."
+  },
+  "intune-epm":{
+    feature:"Endpoint Privilege Management",title:"Allow targeted elevation without standing local admin rights",
+    scenario:"An engineer needs to run a tool requiring elevated privileges but should not freely administer the device.",
+    action:"Use EPM for targeted controlled elevation rules on supported devices rather than maintaining permanent administrator rights.",
+    value:"Balance professional autonomy with reduced endpoint privileges.",
+    kpi:"Users with standing local admin rights; compliant elevations / total elevations; blocking tickets related to elevation.",
+    pilot:"Test a signed tool with elevation rules, denial of an unauthorized tool and log review.",
+    prereq:"Intune and EPM activated; supported devices; rules, application verification and exception support.",
+    limits:"Announced in E5 from July 2026; verify effective activation. Does not govern every privilege on every system; do not confuse it with PIM for cloud roles."
+  },
+  "intune-help":{
+    feature:"Remote Help",title:"Resolve user issues with controlled assistance",
+    scenario:"A remote employee is blocked by a configuration issue that support cannot diagnose from a telephone description.",
+    action:"Use Remote Help on supported platforms with verified identity, appropriate roles and assistance traceability.",
+    value:"Reduce work interruptions and control support access to devices.",
+    kpi:"Median resolution time; first-contact resolution rate; assistance sessions compliant with procedure.",
+    pilot:"Test a consented session, support role boundaries and logs with a pilot group.",
+    prereq:"Intune/Remote Help activated; supported application and platforms; participant licenses according to terms; roles and procedure.",
+    limits:"Announced for E5 from July 2026; verify activation. Not universal, consent-free access to all equipment; capabilities vary by platform."
+  },
+  "intune-analytics":{
+    feature:"Advanced Analytics",title:"Prioritize devices that really hinder employees",
+    scenario:"IT replaces devices without knowing which models or configurations cause the most performance problems.",
+    action:"Use advanced endpoint analytics to identify problematic cohorts and verify remediation effects.",
+    value:"Target improvement efforts and hardware investment at observed pain points.",
+    kpi:"Boot time and incidents by cohort; tickets / 100 devices; change after correction for comparable populations.",
+    pilot:"Compare two cohorts with available telemetry, correct an identified cause and measure results.",
+    prereq:"Intune and Analytics activated; compatible devices; authorized representative signal collection.",
+    limits:"E5 inclusion announced from July 2026; verify activation. Technical telemetry alone does not measure productivity or satisfaction."
+  },
+  "intune-apps":{
+    feature:"Enterprise App Management",title:"Reduce packaging work for supported applications",
+    scenario:"The endpoint team spends time preparing and maintaining recurring application packages.",
+    action:"Use the Enterprise App Management catalog for covered software, then organize deployment, updates and validation.",
+    value:"Reduce some preparation work and standardize application deployments.",
+    kpi:"Packaging hours per deployed release; eligible applications managed through the catalog; successful deployment rate.",
+    pilot:"Choose three catalog applications and compare preparation, validation and deployment with the existing process.",
+    prereq:"Intune/EAM activated; catalog applications; test groups and version management process.",
+    limits:"E5 inclusion announced from July 2026; confirm activation. The catalog does not include every application or provide its commercial license; test updates."
+  },
+  "intune-pki":{
+    feature:"Microsoft Cloud PKI",title:"Simplify certificate issuance for managed devices",
+    scenario:"Secure Wi-Fi access for managed devices depends on certificate infrastructure that needs maintenance.",
+    action:"Evaluate Cloud PKI to issue and manage certificates for supported Intune scenarios and devices.",
+    value:"Reduce operational complexity of the certificate lifecycle within the covered scope.",
+    kpi:"Avoidable PKI maintenance hours; successful issuance/renewal rate; certificate-related access incidents.",
+    pilot:"Configure a test trust chain and verify issuance, renewal and revocation with pilot Wi-Fi.",
+    prereq:"Intune/Cloud PKI activated; supported devices and profiles; validation of trust architecture and security requirements.",
+    limits:"E5 inclusion announced from July 2026; verify activation. Does not replace every enterprise PKI function or automatically remove existing dependencies."
+  },
+  "intune-plan2":{
+    feature:"Intune Plan 2 / Tunnel for MAM",title:"Protect mobile business access without managing the whole phone",
+    scenario:"An employee uses a business mobile app on a personal device that needs to connect to an internal resource.",
+    action:"Evaluate Tunnel for MAM for supported applications, platforms and scenarios with application protection policies.",
+    value:"Enable certain BYOD uses while better separating business scope from the personal device.",
+    kpi:"Validated supported mobile scenarios; successful connection rate; access tickets and protection-policy deviations.",
+    pilot:"Test a compatible application with synthetic data, internal access and removal of business data according to policy.",
+    prereq:"Intune Plan 2 and Plan 1 activated; Tunnel infrastructure; compatible apps; MAM rules and user information.",
+    limits:"E5 inclusion announced from July 2026. Not a tunnel for every mobile app; Plan 2 specialized devices and FOTA updates have their own conditions."
+  },
+  "security-copilot":{
+    feature:"AI assistance for security operations",title:"Accelerate SOC investigation preparation",
+    scenario:"An analyst needs to gather and explain available incident evidence for handover to the next team.",
+    action:"Use Security Copilot with integrated services to assist synthesis and investigation, then have the analyst validate conclusions and actions.",
+    value:"Reduce repetitive analysis preparation time and improve handling continuity.",
+    kpi:"Time to a validated summary; factual corrections; SCUs consumed per useful investigation.",
+    pilot:"Replay closed incidents with known conclusions; measure time, quality and consumption within available capacity.",
+    prereq:"Included benefit activated for the tenant; data/connectors and permissions; SOC roles; capacity monitoring.",
+    limits:"E5/E7: 400 SCUs per month per 1,000 paid user licenses, capped at 10,000 SCUs/month, subject to Microsoft terms and activation. Not unlimited; verify overages and other services. Human validation required."
+  },
+  "apps-coauthor":{
+    feature:"Word / Excel / PowerPoint / coauthoring",title:"Replace document versions sent by email",
+    scenario:"A sales team maintains multiple proposal versions and spends time reconciling corrections.",
+    action:"Use Microsoft 365 apps with a shared SharePoint or OneDrive document, appropriate permissions and an approval process.",
+    value:"Reduce version conflicts and the time spent consolidating contributions.",
+    kpi:"Consolidation time; version conflicts per case; working documents referenced in a single space.",
+    pilot:"Complete a proposal with coauthoring and compare with the previous cycle at a similar team size.",
+    prereq:"Compatible applications; SharePoint/OneDrive; permissions, conventions and enablement.",
+    limits:"Already in the E5 foundation, and available before E5 for several capabilities. Coauthoring and version history do not replace an approval workflow or backup policy."
+  },
+  "collab-project":{
+    feature:"SharePoint / OneDrive / Exchange Online",title:"Create a project workspace and structured communication",
+    scenario:"A project team exchanges files as attachments and lacks a shared reference point with partners.",
+    action:"Organize the project site and SharePoint/OneDrive sharing; use Exchange for communication with external access rules, lifecycle and owners.",
+    value:"Facilitate collaboration and reduce scattered copies of business documents.",
+    kpi:"Centralized reference documents; access requests; obsolete links; time to find validated information.",
+    pilot:"Migrate a project to a controlled site; test internal/external access and project closure.",
+    prereq:"Activated services; sharing configuration; owners; classification and retention rules.",
+    limits:"Storage, quotas, archiving and external rights follow service terms. Centralization does not automatically solve oversharing; Exchange is not a complete antifraud control."
+  },
+  "teams-phone":{
+    feature:"Teams Phone Standard / Audio Conferencing",title:"Evaluate business telephony consolidation",
+    scenario:"The company uses a separate phone system while employees already work in Teams.",
+    action:"Evaluate Teams Phone for compatible uses with appropriate PSTN connectivity, numbering and quality-of-service design.",
+    value:"Simplify some calling journeys and assess avoidable costs of a separate telephony infrastructure.",
+    kpi:"Total cost per telephony user; call quality; tickets; costs of systems retired after migration.",
+    pilot:"Migrate a small group with internal/external calls and continuity, emergency and routing tests.",
+    prereq:"Teams license according to variant; Teams Phone; PSTN connectivity and numbers through an appropriate option; network and local requirements.",
+    limits:"Phone Standard does not mean an unlimited PSTN calling plan. Without-Teams variant: separate Teams license required. Teams Premium and contact center scenarios are not assumed included."
+  },
+  "powerbi":{
+    feature:"Power BI Pro",title:"Establish a shared view of management indicators",
+    scenario:"Finance and Operations report different figures because their reports use separate extracts and definitions.",
+    action:"Create Power BI reports with an approved data model and indicators; publish and share according to Pro rights and access rules.",
+    value:"Reduce reconciliation time and focus discussions on actions rather than definitions of the numbers.",
+    kpi:"Reporting preparation time; report discrepancies; successful refresh frequency; active users.",
+    pilot:"Publish a dashboard with five approved KPIs and reconcile results against a Finance reference.",
+    prereq:"Power BI Pro for authors/consumers depending on sharing mode; data, gateway if needed and model governance.",
+    limits:"Pro is not unlimited Fabric/Premium. Capacity, model limits and viewing licenses vary by architecture; quality depends on source data."
+  },
+  "work-process":{
+    feature:"Forms / Lists / Planner / Loop",title:"Make requests and actions visible",
+    scenario:"An Operations team's requests and meeting actions are scattered across emails and personal notes.",
+    action:"Collect information with Forms, structure tracking with Lists, organize tasks with Planner and collaborate on notes through Loop as needed.",
+    value:"Provide a shared tracking point and reduce manual follow-ups and forgotten tasks.",
+    kpi:"Requests with owner and status; tasks completed on time / tasks due; time spent on follow-ups.",
+    pilot:"Choose a simple process, define fields and responsibilities and track two cycles with the team.",
+    prereq:"Activated services; tracking model; responsibilities and access; necessary integrations configured.",
+    limits:"These tools do not automatically form an integrated workflow: connect steps when needed. Planner Premium and Premium automation/connectors are not assumed included."
+  },
+  "windows":{
+    feature:"Windows Enterprise / management and hardening",title:"Standardize endpoint security",
+    scenario:"The Windows fleet has inconsistent configurations and security gaps that are difficult to correct.",
+    action:"Use applicable Windows Enterprise rights and Intune management to deploy a tested baseline, updates and encryption according to needs.",
+    value:"Reduce configuration gaps and make fleet security more predictable.",
+    kpi:"Baseline-compliant devices; update deployment time; incidents caused by configuration changes.",
+    pilot:"Validate the baseline on a test ring, check application compatibility and deploy in stages with rollback.",
+    prereq:"Windows rights and qualifying OS according to contract; compatible hardware; device management and update policy.",
+    limits:"E7 does not automatically provide a Windows 365 Cloud PC or hardware. Upgrade rights, platforms and prerequisites require contractual confirmation."
+  }
+};
+const state = {language:"fr",suite:"all",outcome:"all",selectionOnly:false,selected:new Set(),activeId:null};
+const $ = id => document.getElementById(id);
+const text = (fr,en,language = state.language) => language === "en" ? en : fr;
+const englishSuites = {all:"All E7",entra:"Entra Suite",copilot:"Microsoft 365 Copilot",agents:"Agent 365",e5:"Microsoft 365 E5 foundation"};
+const englishOutcomes = {all:"All outcomes",risk:"Reduce risk",cost:"Optimize costs",productivity:"Boost productivity",compliance:"Strengthen compliance",experience:"Improve experience"};
+const englishProductNames = {m365copilot:"Copilot in Microsoft 365",intune:"Intune · Endpoint management"};
+const englishSourceLabels = {
+  e7:"Microsoft 365 E7 offering",licenses:"Subscription suites licensing guide",entra:"Microsoft Entra offerings",
+  gsa:"GSA: features and licensing",tr:"Universal Tenant Restrictions",private:"Private Access and per-app access",
+  governance:"Entra ID Governance",xdr:"Defender XDR overview",air:"Automated investigation and response",
+  tenantGovernance:"Tenant Governance documentation",tenantOverview:"Tenant Governance capabilities",
+  tenantLicensing:"Tenant Governance licensing and quotas",tenantFaq:"Tenant Governance FAQ and limitations",
+  tenantConfiguration:"Configuration management and drift",tenantResourcePolicy:"Resource policy (preview)",
+  tenantPolicyQuickstart:"Application naming policy pilot",tenantCreation:"Create a governed Workforce tenant",
+  purview:"Purview service description",intune:"Intune: rights and 2026 changes",securityCopilot:"Security Copilot in E5",
+  agents:"Agent 365: capabilities and availability",studio:"Copilot Studio licensing guide"
+};
+const suiteLabel = (key,language = state.language) => text(suites[key],englishSuites[key],language);
+const outcomeLabel = (key,language = state.language) => text(outcomes[key],englishOutcomes[key],language);
+const productName = (key,language = state.language) => text(products[key].name,englishProductNames[key] || products[key].name,language);
+const sourceLabel = key => text(sources[key].label,englishSourceLabels[key]);
+const dateLabel = () => text(verifiedDate,"November 20, 2026");
+const localizedCase = item => state.language === "en" ? {...item,...(item.custom ? item.en : englishCases[item.id])} : item;
+const staticTranslations = [
+  [".skip","Skip to catalog"],
+  [".sidebar > p","Technology capabilities.<br>Business decisions."],
+  [".sidebar > div:nth-of-type(2) > .eyebrow","Explore the components"],
+  [".sidebar-note .eyebrow","The right perspective"],
+  [".sidebar-note p:not(.eyebrow)","Which problem are we solving?<br>For whom? With what evidence?"],
+  [".sidebar-note a","View the Microsoft E7 offering ↗"],
+  [".live-label",'<span class="dot" aria-hidden="true"></span> MICROSOFT 365 / BUSINESS PERSPECTIVE'],
+  ["#export","Export JSON"],["#print","Print case studies"],
+  ["#add-case","+ Add a case"],["#backup-cases","Back up my cases (JSON)"],["#import-cases","Import cases"],
+  [".hero .eyebrow","From licensing to impact"],
+  ["#hero-title","Your E7 can do more.<br>See the difference it makes."],
+  [".hero > div:first-child > p:last-child","Explore specific use cases, connect each capability to a business outcome and prepare a pilot with measurable indicators."],
+  [".metric:nth-child(1) span","concrete use cases<br>to explore"],
+  [".metric:nth-child(2) span","products or domains<br>covered"],
+  [".metric:nth-child(3) span","E7 components<br>connected to value"],
+  [".notice p","<strong>Included does not mean activated.</strong> Prioritized, non-exhaustive catalog documented on November 20, 2026. Benefits are expected, not guaranteed. Each case specifies prerequisites and limitations; rights also depend on contract, market and Teams variant."],
+  ["#catalogue-title","Which impact are you looking for?"],
+  [".section-head span","Illustrative cases · Microsoft sources"],
+  ['label[for="search"]',"Search for a need or capability"],
+  ['label[for="product"]',"Product / domain"],
+  ['label[for="entitlement"]',"Licensing origin"],
+  ["#reset","Reset filters"],["#empty h3","No cases in this view"],["#empty-reset","View the full catalog"],
+  [".boundary summary","What this license does not promise — important caveats"],
+  [".boundary ul","<li><strong>Tenant Restrictions is not universal DLP.</strong> The GSA Microsoft profile is already available with Entra ID P1/P2. Restrictions target covered external access, not every exfiltration channel or permissions in your own tenant.</li><li><strong>Private Access does not add MFA to application code.</strong> Conditional Access protects the published network path. Direct access and native authentication must also be controlled.</li><li><strong>Teams / Teams Phone:</strong> verify the with-Teams or without-Teams variant. Plan for PSTN connectivity, numbers and calling consumption; Teams Premium is not assumed included.</li><li><strong>Intune:</strong> the advanced capabilities described here were announced for E5 starting July 2026. Verify effective tenant activation and supported platforms.</li><li><strong>Security Copilot:</strong> included monthly capacity is conditional, not unlimited. <strong>Sentinel</strong> remains subject to its own collection, storage and analytics costs.</li><li><strong>Agents / Copilot Studio:</strong> rights are included for certain uses by the licensed user, subject to fair-use limits. External channels, autonomous usage, connectors and uncovered consumption need specific validation.</li><li><strong>Windows 365, Fabric / Power BI Premium, Planner Premium, Visio desktop and Purview Data Governance outside M365:</strong> do not confuse ecosystem integration with automatically included licensing rights.</li><li><strong>Compliance:</strong> a technical control is neither certification nor a compliance guarantee. Retain legal analysis, governance and operational evidence.</li>"],
+  [".foot","Independent decision-support tool · No tenant access · No telemetry · Selection is retained only during this opening of the file."]
+].map(([selector,en]) => {
+  const element = document.querySelector(selector);
+  return {element,fr:element.innerHTML,en};
+});
+const attributeTranslations = [
+  [".sidebar","aria-label","License components"],
+  ["#suite-nav","aria-label","Filter by component"],
+  [".metrics","aria-label","Catalog coverage"],
+  ["#outcome-filters","aria-label","Business outcome"],
+  ["#search","placeholder","Exfiltration, MFA, onboarding, finance…"]
+].map(([selector,attribute,en]) => {
+  const element = document.querySelector(selector);
+  return {element,attribute,fr:element.getAttribute(attribute),en};
+});
+const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
+const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const byId = new Map(cases.map(item => [item.id,item]));
+const entitlementLabel = item => item.entitlement === "extra" ? text("Ajout E7 / vs E5","E7 addition / vs E5") : text("Socle E5","E5 foundation");
+const productPath = (item,language = state.language) => {
+  const product = products[item.product];
+  return `E7 › ${suiteLabel(product.suite,language)} › ${productName(item.product,language)}`;
+};
+const searchText = item => normalize([
+  productPath(item,"fr"),productPath(item,"en"),outcomes[item.outcome],englishOutcomes[item.outcome],
+  ...Object.values(item).filter(value => typeof value === "string"),...Object.values(item.custom ? item.en : englishCases[item.id] || {})
+].join(" "));
+const searchIndex = new Map(cases.map(item => [item.id,searchText(item)]));
+const requiredFields = ["id","product","entitlement","outcome","feature","title","scenario","action","value","kpi","pilot","prereq","limits"];
+const invalidCase = cases.find(item => requiredFields.some(key => typeof item[key] !== "string" || !item[key].trim()) || !products[item.product] || !["base","extra"].includes(item.entitlement) || !outcomes[item.outcome] || !Array.isArray(item.sources) || !item.sources.length || item.sources.some(key => !sources[key]));
+if (invalidCase || byId.size !== cases.length) {
+  $("error").hidden = false;
+  $("error").textContent = "Le catalogue contient une fiche invalide ou un identifiant en double. Corrigez les données avant de présenter ce support.";
+  throw new Error(`Catalogue E7 invalide : ${invalidCase ? invalidCase.id : "identifiant en double"}`);
+}
+const translatedFields = ["feature","title","scenario","action","value","kpi","pilot","prereq","limits"];
+const invalidTranslation = cases.find(item => !englishCases[item.id] || translatedFields.some(key => typeof englishCases[item.id][key] !== "string" || !englishCases[item.id][key].trim()));
+if (invalidTranslation || Object.keys(englishCases).length !== cases.length) {
+  $("error").hidden = false;
+  $("error").textContent = "La traduction anglaise du catalogue est incomplète. / The English catalog translation is incomplete.";
+  throw new Error(`Incomplete English translation: ${invalidTranslation ? invalidTranslation.id : "case count mismatch"}`);
+}
+
+const customRecords = [];
+const storageKey = "e7-custom-cases-v1";
+const canonicalProduct = key => key === "tenantGovernance" ? "governance" : key;
+let unreadableStorage = false;
+let sourceRowId = 0;
+const formFields = {
+  title:["Titre","Title"],feature:["Fonctionnalité","Capability"],scenario:["Scénario concret","Concrete scenario"],
+  action:["Ce que la fonctionnalité permet","What the capability enables"],value:["Valeur business","Business value"],
+  kpi:["KPI et méthode de mesure","KPI and measurement method"],pilot:["Pilote concret","Concrete pilot"],
+  prereq:["Prérequis et activation","Prerequisites and activation"],limits:["Limites et conditions de licence","Limitations and licensing conditions"]
+};
+
+function showCaseError(message,target = "custom-error") {
+  $(target).textContent = message;
+  $(target).hidden = false;
+}
+
+function validateCustomRecord(record) {
+  const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const filled = value => typeof value === "string" && value.trim().length > 0;
+  if (!object(record) || typeof record.id !== "string" || !/^custom-[a-z0-9-]{1,80}$/.test(record.id)) return "Identifiant de cas personnel invalide. / Invalid personal case ID.";
+  if (typeof record.product !== "string" || !Object.hasOwn(products,canonicalProduct(record.product)) || !["base","extra"].includes(record.entitlement) || typeof record.outcome !== "string" || !Object.hasOwn(outcomes,record.outcome) || record.outcome === "all") return "Produit, origine des droits ou enjeu invalide. / Invalid product, licensing origin or business outcome.";
+  for (const language of ["fr","en"]) {
+    if (!object(record[language]) || translatedFields.some(field => !filled(record[language][field]))) return "Tous les champs français et anglais sont obligatoires, sans texte vide. / All French and English fields are required and cannot be blank.";
+  }
+  if (typeof record.sourcesConsultedOn !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(record.sourcesConsultedOn)) return "Date des sources invalide. / Invalid source date.";
+  const date = new Date(`${record.sourcesConsultedOn}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== record.sourcesConsultedOn) return "Date des sources invalide. / Invalid source date.";
+  if (!Array.isArray(record.sources) || record.sources.length === 0) return "Au moins une source est obligatoire. / At least one source is required.";
+  for (const source of record.sources) {
+    if (!object(source) || !filled(source.labelFr) || !filled(source.labelEn) || !filled(source.url)) return "Chaque source exige un libellé FR, un libellé EN et une URL. / Each source requires FR and EN labels and a URL.";
+    let url;
+    try {
+      url = new URL(source.url);
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      return "URL de source invalide. / Invalid source URL.";
+    }
+    if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return "Les sources doivent utiliser une URL HTTPS sans identifiants. / Sources must use an HTTPS URL without credentials.";
+  }
+  return null;
+}
+
+function canonicalRecord(record) {
+  return {
+    id:record.id,product:canonicalProduct(record.product),entitlement:record.entitlement,outcome:record.outcome,
+    sourcesConsultedOn:record.sourcesConsultedOn,
+    fr:Object.fromEntries(translatedFields.map(field => [field,record.fr[field].trim()])),
+    en:Object.fromEntries(translatedFields.map(field => [field,record.en[field].trim()])),
+    sources:record.sources.map(source => ({labelFr:source.labelFr.trim(),labelEn:source.labelEn.trim(),url:new URL(source.url.trim()).href}))
+  };
+}
+
+function validateBackup(payload) {
+  if (!payload || payload.schemaVersion !== 1 || !Array.isArray(payload.cases)) return "Format attendu : sauvegarde de cas personnels, schemaVersion 1. L'export de sélection est un autre format. / Expected a personal-case backup with schemaVersion 1. Selection exports use a different format.";
+  const ids = new Set();
+  for (const record of payload.cases) {
+    const error = validateCustomRecord(record);
+    if (error) return error;
+    if (ids.has(record.id)) return "La sauvegarde contient des identifiants en double. / The backup contains duplicate IDs.";
+    ids.add(record.id);
+  }
+  return null;
+}
+
+function addRecordsToCatalog(records) {
+  for (const record of records) {
+    customRecords.push(record);
+    const item = {
+      id:record.id,product:record.product,entitlement:record.entitlement,outcome:record.outcome,
+      ...record.fr,en:record.en,sources:record.sources,sourcesConsultedOn:record.sourcesConsultedOn,custom:true
+    };
+    cases.push(item);
+    byId.set(item.id,item);
+    searchIndex.set(item.id,searchText(item));
+  }
+}
+
+function restoreCustomCases() {
+  let stored;
+  try {
+    stored = localStorage.getItem(storageKey);
+  } catch (error) {
+    if (!(error instanceof DOMException)) throw error;
+    showCaseError("Le stockage du navigateur est inaccessible ; aucun cas personnel n'a pu être chargé. / Browser storage is unavailable; personal cases could not be loaded.");
+    return;
+  }
+  if (stored === null) return;
+  let payload;
+  try {
+    payload = JSON.parse(stored);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    unreadableStorage = true;
+    showCaseError("Sauvegarde locale illisible, conservée sans modification. Corrigez la clé e7-custom-cases-v1 dans les outils du navigateur ou utilisez une autre copie du HTML avant d'importer une sauvegarde. / Local backup is unreadable and was left unchanged. Repair the e7-custom-cases-v1 browser storage key or use another HTML copy before importing a backup.");
+    return;
+  }
+  const error = validateBackup(payload);
+  if (error) {
+    unreadableStorage = true;
+    showCaseError(`${error} Stockage existant conservé ; corrigez la clé e7-custom-cases-v1 ou utilisez une autre copie du HTML. / Existing storage preserved; repair the e7-custom-cases-v1 key or use another HTML copy.`);
+    return;
+  }
+  addRecordsToCatalog(payload.cases.map(canonicalRecord));
+}
+
+function saveRecords(records,errorTarget = "custom-error") {
+  if (unreadableStorage) {
+    showCaseError("Enregistrement bloqué pour ne pas écraser une sauvegarde locale illisible. Corrigez le stockage ou utilisez une autre copie du HTML. / Saving is blocked to avoid overwriting an unreadable local backup. Repair storage or use another HTML copy.",errorTarget);
+    return false;
+  }
+  try {
+    localStorage.setItem(storageKey,JSON.stringify({schemaVersion:1,cases:records}));
+  } catch (error) {
+    if (!(error instanceof DOMException)) throw error;
+    showCaseError("Enregistrement impossible : stockage bloqué ou quota dépassé. Aucun cas n'a été ajouté ; vos champs sont conservés. Autorisez le stockage ou libérez de l'espace puis réessayez. / Cannot save: storage blocked or quota exceeded. No case was added; form fields are retained. Allow storage or free space and retry.",errorTarget);
+    return false;
+  }
+  $("custom-error").hidden = true;
+  return true;
+}
+
+function downloadJson(payload,filename) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"}));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function editorProductOptions() {
+  const suite = $("case-suite").value;
+  $("case-product").innerHTML = `<option value="">${text("Choisir un produit","Choose a product")}</option>` +
+    Object.entries(products).filter(([,product]) => product.suite === suite).map(([key]) => `<option value="${key}">${escapeHtml(productName(key))}</option>`).join("");
+}
+
+function addSourceRow() {
+  const id = ++sourceRowId;
+  $("editor-sources").insertAdjacentHTML("beforeend",`<div class="source-row">
+    <div class="source-labels"><div class="field"><label for="source-fr-${id}">${text("Libellé français","French label")} *</label><input id="source-fr-${id}" data-source="labelFr" lang="fr" required></div>
+    <div class="field"><label for="source-en-${id}">${text("Libellé anglais","English label")} *</label><input id="source-en-${id}" data-source="labelEn" lang="en" required></div></div>
+    <div class="field"><label for="source-url-${id}">URL HTTPS *</label><input id="source-url-${id}" data-source="url" type="url" placeholder="https://learn.microsoft.com/…" required></div>
+    <button type="button" class="reset" data-remove-source>${text("Retirer cette source","Remove this source")}</button></div>`);
+  updateSourceButtons();
+}
+
+function updateSourceButtons() {
+  const rows = $("editor-sources").querySelectorAll(".source-row");
+  for (const button of $("editor-sources").querySelectorAll("[data-remove-source]")) button.disabled = rows.length === 1;
+}
+
+function openCaseEditor() {
+  const options = (dictionary,label) => `<option value="">${label}</option>` + Object.keys(dictionary).filter(key => key !== "all").map(key => `<option value="${key}">${escapeHtml(dictionary === suites ? suiteLabel(key) : outcomeLabel(key))}</option>`).join("");
+  $("editor-content").innerHTML = `<header class="dialog-header"><button type="button" class="close" id="close-editor" aria-label="${text("Fermer le formulaire","Close the form")}">×</button><h2 id="editor-title">${text("Ajouter un cas d'usage","Add a use case")}</h2><p class="form-help">${text("Tous les champs sont obligatoires. Français et anglais doivent être complets. N'entrez pas d'informations confidentielles.","All fields are required. French and English must be complete. Do not enter confidential information.")}</p></header>
+    <form id="case-form" class="case-form">
+    <p class="form-help">${text("Les cas sont conservés dans ce navigateur, pas dans le fichier HTML. Exportez une sauvegarde JSON pour les partager ou éviter leur perte. Le contenu et les sources restent sous votre responsabilité.","Cases are stored in this browser, not in the HTML file. Export a JSON backup to share them or avoid data loss. You are responsible for the content and sources.")}</p>
+    <div class="case-meta">
+      <div><label for="case-suite">${text("Composant E7","E7 component")} *</label><select id="case-suite" required>${options(suites,text("Choisir un composant","Choose a component"))}</select></div>
+      <div><label for="case-product">${text("Produit / domaine","Product / domain")} *</label><select id="case-product" required><option value="">${text("Choisir un produit","Choose a product")}</option></select></div>
+      <div><label for="case-outcome">${text("Enjeu business","Business outcome")} *</label><select id="case-outcome" required>${options(outcomes,text("Choisir un enjeu","Choose an outcome"))}</select></div>
+      <div><label for="case-entitlement">${text("Origine des droits","Licensing origin")} *</label><select id="case-entitlement" required><option value="">${text("Choisir une origine","Choose an origin")}</option><option value="base">${text("Déjà dans le socle E5","Already in the E5 foundation")}</option><option value="extra">${text("Ajout E7 par rapport à E5","E7 addition compared with E5")}</option></select></div>
+    </div>
+    <div class="case-languages">${["fr","en"].map(language => `<fieldset><legend lang="${language}">${language === "fr" ? "Français" : "English"}</legend>${Object.entries(formFields).map(([key,labels]) => `<div class="field"><label for="case-${language}-${key}">${escapeHtml(text(...labels))} *</label><textarea id="case-${language}-${key}" name="${language}-${key}" lang="${language}" rows="${["title","feature"].includes(key) ? 2 : 3}" required></textarea></div>`).join("")}</fieldset>`).join("")}</div>
+    <fieldset><legend>${text("Sources et date de consultation","Sources and consultation date")}</legend><div class="field"><label for="case-date">${text("Date de consultation des sources","Source consultation date")} *</label><input id="case-date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div><div id="editor-sources"></div><button type="button" class="btn" id="add-source">${text("+ Ajouter une source","+ Add a source")}</button></fieldset>
+    <div class="error" id="form-error" role="alert" hidden></div><div class="form-actions"><button type="button" class="btn" id="cancel-editor">${text("Annuler","Cancel")}</button><button type="submit" class="btn btn-primary" id="save-case">${text("Enregistrer le cas","Save the case")}</button></div></form>`;
+  addSourceRow();
+  $("case-suite").addEventListener("change",editorProductOptions);
+  $("case-form").addEventListener("submit",event => {
+    event.preventDefault();
+    if (!$("case-form").reportValidity()) return;
+    const record = {
+      id:`custom-${crypto.randomUUID()}`,product:$("case-product").value,outcome:$("case-outcome").value,
+      entitlement:$("case-entitlement").value,sourcesConsultedOn:$("case-date").value,
+      fr:Object.fromEntries(translatedFields.map(field => [field,$(`case-fr-${field}`).value.trim()])),
+      en:Object.fromEntries(translatedFields.map(field => [field,$(`case-en-${field}`).value.trim()])),
+      sources:Array.from($("editor-sources").querySelectorAll(".source-row"),row => Object.fromEntries(Array.from(row.querySelectorAll("[data-source]"),input => [input.dataset.source,input.value.trim()])))
+    };
+    const error = validateCustomRecord(record);
+    if (error) {
+      showCaseError(error,"form-error");
+      return;
+    }
+    const canonical = canonicalRecord(record);
+    if (!saveRecords([...customRecords,canonical],"form-error")) return;
+    addRecordsToCatalog([canonical]);
+    $("case-editor").close();
+    resetFilters();
+    renderLanguage();
+    $("action-status").textContent = text(`Cas enregistré dans ce navigateur : ${canonical.fr.title}. Pensez à sauvegarder vos cas en JSON.`,`Case saved in this browser: ${canonical.en.title}. Remember to back up your cases as JSON.`);
+  });
+  $("case-editor").showModal();
+  $("case-editor").scrollTop = 0;
+  $("case-suite").focus();
+}
+
+async function importCustomCases(file) {
+  let contents;
+  try {
+    contents = await file.text();
+  } catch (error) {
+    if (!(error instanceof DOMException)) throw error;
+    showCaseError("Lecture du fichier impossible. Aucun cas modifié. / Cannot read the file. No cases changed.");
+    return;
+  }
+  let payload;
+  try {
+    payload = JSON.parse(contents);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    showCaseError("Fichier JSON invalide. Aucun cas modifié. / Invalid JSON file. No cases changed.");
+    return;
+  }
+  const error = validateBackup(payload);
+  if (error) {
+    showCaseError(error);
+    return;
+  }
+  const incoming = payload.cases.map(canonicalRecord);
+  const additions = [];
+  for (const record of incoming) {
+    const existing = customRecords.find(item => item.id === record.id);
+    if (existing && JSON.stringify(existing) !== JSON.stringify(record)) {
+      showCaseError("Un identifiant existe avec un contenu différent. Import annulé sans modification ; aucun cas existant n'est écrasé. / An ID exists with different content. Import cancelled without changes; no existing case is overwritten.");
+      return;
+    }
+    if (!existing) additions.push(record);
+  }
+  if (!saveRecords([...customRecords,...additions])) return;
+  addRecordsToCatalog(additions);
+  resetFilters();
+  renderLanguage();
+  $("action-status").textContent = text(`${additions.length} cas importé(s) ; ${incoming.length - additions.length} doublon(s) identique(s) ignoré(s). Sauvegarde locale enregistrée.`,`${additions.length} case(s) imported; ${incoming.length - additions.length} identical duplicate(s) skipped. Local backup saved.`);
+}
+
+function filteredCases() {
+  const words = normalize($("search").value.trim()).split(/\s+/).filter(Boolean);
+  return cases.filter(item => {
+    const product = products[item.product];
+    return (state.suite === "all" || product.suite === state.suite) &&
+      (state.outcome === "all" || item.outcome === state.outcome) &&
+      ($("product").value === "all" || item.product === $("product").value) &&
+      ($("entitlement").value === "all" || item.entitlement === $("entitlement").value) &&
+      (!state.selectionOnly || state.selected.has(item.id)) &&
+      words.every(word => searchIndex.get(item.id).includes(word));
+  }).map(localizedCase);
+}
+
+function caseSources(item) {
+  return item.custom ? item.sources.map(source => ({url:source.url,label:text(source.labelFr,source.labelEn)})) : item.sources.map(key => ({...sources[key],label:sourceLabel(key)}));
+}
+
+function sourceLinks(item) {
+  return `<ul class="source-list">${caseSources(item).map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a></li>`).join("")}</ul>`;
+}
+
+function caseDate(item) {
+  return item.custom ? new Intl.DateTimeFormat(state.language === "en" ? "en-US" : "fr-FR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(`${item.sourcesConsultedOn}T00:00:00Z`)) : dateLabel();
+}
+
+function detailSections(item) {
+  return `<div class="exec"><p class="eyebrow">${text("Valeur pour le décideur","Value for decision-makers")}</p><p>${escapeHtml(item.value)}</p></div>
+  <div class="detail-grid">
+    <section class="detail-section"><h3>01 / ${text("Le cas concret","The concrete scenario")}</h3><p>${escapeHtml(item.scenario)}</p></section>
+    <section class="detail-section"><h3>02 / ${text("Ce que la fonctionnalité permet","What the capability enables")}</h3><p>${escapeHtml(item.action)}</p></section>
+    <section class="detail-section detail-full kpi"><h3>03 / ${text("Mesurer la valeur, pas la supposer","Measure value, do not assume it")}</h3><p>${escapeHtml(item.kpi)}</p><p style="margin-top:9px;font-size:12px;color:var(--muted)">${text("Fixer une baseline et une cible avant le pilote. Comparer un périmètre et une période équivalents. Aucun gain ni ROI garanti.","Set a baseline and target before the pilot. Compare equivalent scope and periods. No guaranteed savings or ROI.")}</p></section>
+    <section class="detail-section"><h3>04 / ${text("Un pilote concret","A concrete pilot")}</h3><p>${escapeHtml(item.pilot)}</p></section>
+    <section class="detail-section"><h3>05 / ${text("Prérequis et activation","Prerequisites and activation")}</h3><p>${escapeHtml(item.prereq)}</p></section>
+    <section class="detail-section detail-full limits"><h3>06 / ${text("Limites à dire explicitement","Limitations to state explicitly")}</h3><p>${escapeHtml(item.limits)}</p></section>
+    <section class="detail-section detail-full"><h3>07 / ${item.custom ? text("Sources fournies par l'utilisateur · consultées le","User-provided sources · consulted on") : text("Sources officielles · consultées le","Official sources · consulted on")} ${caseDate(item)}</h3>${sourceLinks(item)}</section>
+  </div>`;
+}
+
+function render() {
+  const visible = filteredCases();
+  $("cards").innerHTML = visible.map(item => {
+    const selected = state.selected.has(item.id);
+    return `<article class="card${selected ? " selected" : ""}">
+      <div class="card-top"><span class="tag tag-${item.entitlement}">${entitlementLabel(item)}</span><span class="card-number">${escapeHtml(item.id)}</span></div>
+      <p class="path">${escapeHtml(productPath(item))}${item.custom ? ` · <span class="personal-label">${text("Cas personnel","Personal case")}</span>` : ""}</p>
+      <h3>${escapeHtml(item.title)}</h3><p class="value">${escapeHtml(item.value)}</p>
+      <p class="outcome">${escapeHtml(outcomeLabel(item.outcome))} · ${escapeHtml(item.feature)}</p>
+      <div class="card-actions"><button class="btn" data-open="${item.id}" aria-label="${text("Explorer","Explore")} : ${escapeHtml(item.title)}">${text("Explorer le cas","Explore the case")} ↗</button>
+      <button class="select-btn" data-select="${item.id}" aria-pressed="${selected}" aria-label="${selected ? text("Retirer","Remove") : text("Sélectionner","Select")} : ${escapeHtml(item.title)}">${selected ? `✓ ${text("Retirer","Remove")}` : `+ ${text("Sélectionner","Select")}`}</button></div>
+    </article>`;
+  }).join("");
+  $("result-count").textContent = text(
+    `${visible.length} cas affiché${visible.length === 1 ? "" : "s"} sur ${cases.length}${state.selectionOnly ? " · vue sélection (filtres conservés)" : ""}`,
+    `${visible.length} case${visible.length === 1 ? "" : "s"} shown out of ${cases.length}${state.selectionOnly ? " · selection view (filters retained)" : ""}`);
+  $("empty").hidden = visible.length > 0;
+  $("empty-message").textContent = state.selectionOnly && !state.selected.size ? text("Votre sélection est vide. Explorez le catalogue et ajoutez des cas à présenter.","Your selection is empty. Explore the catalog and add cases to present.") : text("Élargissez vos filtres ou essayez un autre mot-clé. Les filtres s'appliquent aussi à votre sélection.","Broaden your filters or try another keyword. Filters also apply to your selection.");
+  $("selection-toggle").textContent = `${text("Ma sélection","My selection")} (${state.selected.size})`;
+  $("selection-toggle").setAttribute("aria-pressed",String(state.selectionOnly));
+  $("export").disabled = state.selected.size === 0;
+  $("print").disabled = state.selected.size === 0 && visible.length === 0;
+  $("total-cases").textContent = String(cases.length);
+  $("total-products").textContent = String(new Set(cases.map(item => item.product)).size);
+  $("backup-cases").disabled = customRecords.length === 0;
+  $("custom-count").textContent = text(`${customRecords.length} cas personnel${customRecords.length === 1 ? "" : "s"} · stockage dans ce navigateur`,`${customRecords.length} personal case${customRecords.length === 1 ? "" : "s"} · stored in this browser`);
+  for (const button of $("suite-nav").querySelectorAll("button")) button.setAttribute("aria-pressed",String(button.dataset.suite === state.suite));
+  for (const button of $("outcome-filters").querySelectorAll("button")) button.setAttribute("aria-pressed",String(button.dataset.outcome === state.outcome));
+}
+
+function resetFilters() {
+  state.suite = "all";
+  state.outcome = "all";
+  state.selectionOnly = false;
+  $("search").value = "";
+  $("product").value = "all";
+  $("entitlement").value = "all";
+  render();
+}
+
+function openDetail(id) {
+  const item = localizedCase(byId.get(id));
+  state.activeId = id;
+  $("detail-content").innerHTML = `<header class="dialog-header"><button class="close" id="close-detail" aria-label="${text("Fermer la fiche","Close the case")}" autofocus>×</button>
+    <span class="tag tag-${item.entitlement}">${entitlementLabel(item)}</span><h2 id="detail-title">${escapeHtml(item.title)}</h2>
+    <p class="path">${escapeHtml(productPath(item))} › ${escapeHtml(item.feature)}${item.custom ? ` · ${text("Cas personnel — contenu non vérifié par Microsoft","Personal case — content not verified by Microsoft")}` : ""}</p></header>
+    <div class="detail-body">${detailSections(item)}<div class="dialog-footer"><button class="btn btn-primary" id="detail-select" aria-pressed="${state.selected.has(id)}">${state.selected.has(id) ? text("Retirer de ma sélection","Remove from my selection") : text("Ajouter à ma sélection","Add to my selection")}</button><small>${text("Scénario illustratif","Illustrative scenario")} · ${escapeHtml(outcomeLabel(item.outcome))}</small></div></div>`;
+  if (!$("detail").open) $("detail").showModal();
+  $("detail").scrollTop = 0;
+}
+
+function toggleSelection(id) {
+  const focused = document.activeElement;
+  const returnToCard = focused instanceof HTMLElement && focused.dataset.select === id;
+  if (state.selected.has(id)) state.selected.delete(id);
+  else state.selected.add(id);
+  render();
+  if (returnToCard) {
+    const replacement = $("cards").querySelector(`[data-select="${id}"]`);
+    (replacement || $("selection-toggle")).focus();
+  }
+  if ($("detail").open && state.activeId === id) {
+    $("detail-select").textContent = state.selected.has(id) ? text("Retirer de ma sélection","Remove from my selection") : text("Ajouter à ma sélection","Add to my selection");
+    $("detail-select").setAttribute("aria-pressed",String(state.selected.has(id)));
+  }
+  $("action-status").textContent = `${state.selected.has(id) ? text("Ajouté","Added") : text("Retiré","Removed")} : ${localizedCase(byId.get(id)).title}. ${text("Sélection conservée jusqu'au rechargement.","Selection retained until reload.")}`;
+}
+
+function preparePrint() {
+  const items = state.selected.size ? cases.filter(item => state.selected.has(item.id)).map(localizedCase) : filteredCases();
+  $("print-area").innerHTML = `<h1>${text("Microsoft 365 E7 — dossier de valeur","Microsoft 365 E7 — value briefing")}</h1><p class="print-meta">${items.length} ${text("cas","cases")} · ${state.selected.size ? text("Sélection complète (indépendante des filtres)","Full selection (independent of filters)") : text("Résultats filtrés","Filtered results")} · ${text("Sources du catalogue de référence consultées le","Reference catalog sources consulted on")} ${dateLabel()}</p>
+    <p>${text("Catalogue non exhaustif. Scénarios illustratifs, bénéfices attendus et non garantis. Confirmer droits contractuels, disponibilités, quotas et activation avant déploiement.","Non-exhaustive catalog. Illustrative scenarios and expected, not guaranteed, benefits. Confirm contractual rights, availability, quotas and activation before deployment.")}</p>
+    ${items.map(item => `<article><p class="print-meta">${escapeHtml(productPath(item))} › ${escapeHtml(item.feature)} · ${entitlementLabel(item)}${item.custom ? ` · ${text("Cas personnel, date des sources précisée dans la fiche","Personal case, source date stated in the case")}` : ""}</p><h2>${escapeHtml(item.title)}</h2>${detailSections(item)}</article>`).join("")}`;
+}
+
+function renderLanguage() {
+  document.documentElement.lang = state.language;
+  document.title = text("E7 | Explorateur de valeur business","E7 | Business Value Explorer");
+  document.querySelector('meta[name="description"]').content = text("Découvrir la valeur business de Microsoft 365 E7 : cas d'usage, KPI, prérequis et sources Microsoft.","Discover Microsoft 365 E7 business value: use cases, KPIs, prerequisites and Microsoft sources.");
+  for (const entry of staticTranslations) entry.element.innerHTML = text(entry.fr,entry.en);
+  for (const entry of attributeTranslations) entry.element.setAttribute(entry.attribute,text(entry.fr,entry.en));
+  $("entitlement").options[0].textContent = text("Tout E7","All E7");
+  $("entitlement").options[1].textContent = text("Ajouts E7 par rapport à E5","E7 additions compared with E5");
+  $("entitlement").options[2].textContent = text("Déjà dans le socle E5","Already in the E5 foundation");
+  $("suite-nav").innerHTML = Object.keys(suites).map(key => `<button data-suite="${key}" aria-pressed="${key === state.suite}">${escapeHtml(suiteLabel(key))}<span class="nav-count">${cases.filter(item => key === "all" || products[item.product].suite === key).length}</span></button>`).join("");
+  $("outcome-filters").innerHTML = Object.keys(outcomes).map(key => `<button class="chip" data-outcome="${key}" aria-pressed="${key === state.outcome}">${escapeHtml(outcomeLabel(key))}</button>`).join("");
+  const selectedProduct = $("product").value;
+  $("product").innerHTML = `<option value="all">${text("Tous les produits","All products")}</option>`;
+  for (const suiteKey of Object.keys(suites).filter(key => key !== "all")) {
+    const group = document.createElement("optgroup");
+    group.label = suiteLabel(suiteKey);
+    for (const [key,product] of Object.entries(products).filter(([,product]) => product.suite === suiteKey)) {
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = productName(key);
+      group.append(option);
+    }
+    $("product").append(group);
+  }
+  $("product").value = selectedProduct;
+  $("action-status").textContent = "";
+  $("print-area").innerHTML = "";
+  render();
+  if ($("detail").open) openDetail(state.activeId);
+}
+$("total-cases").textContent = String(cases.length);
+$("total-products").textContent = String(new Set(cases.map(item => item.product)).size);
+$("suite-nav").addEventListener("click",event => {
+  const button = event.target.closest("button[data-suite]");
+  if (!button) return;
+  state.suite = button.dataset.suite;
+  $("product").value = "all";
+  render();
+});
+$("outcome-filters").addEventListener("click",event => {
+  const button = event.target.closest("button[data-outcome]");
+  if (!button) return;
+  state.outcome = button.dataset.outcome;
+  render();
+});
+$("cards").addEventListener("click",event => {
+  const open = event.target.closest("button[data-open]");
+  const select = event.target.closest("button[data-select]");
+  if (open) openDetail(open.dataset.open);
+  if (select) toggleSelection(select.dataset.select);
+});
+$("detail").addEventListener("click",event => {
+  if (event.target.closest("#close-detail")) $("detail").close();
+  if (event.target.closest("#detail-select")) toggleSelection(state.activeId);
+});
+$("detail").addEventListener("keydown",event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    $("detail").close();
+  }
+});
+$("detail").addEventListener("close",() => {
+  const opener = $("cards").querySelector(`[data-open="${state.activeId}"]`);
+  (opener || $("selection-toggle")).focus();
+  state.activeId = null;
+});
+$("search").addEventListener("input",render);
+$("product").addEventListener("change",render);
+$("entitlement").addEventListener("change",render);
+$("reset").addEventListener("click",resetFilters);
+$("empty-reset").addEventListener("click",resetFilters);
+$("selection-toggle").addEventListener("click",() => {state.selectionOnly = !state.selectionOnly;render();});
+$("language").addEventListener("change",() => {
+  state.language = $("language").value;
+  renderLanguage();
+});
+$("add-case").addEventListener("click",openCaseEditor);
+$("case-editor").addEventListener("click",event => {
+  if (event.target.closest("#close-editor, #cancel-editor")) $("case-editor").close();
+  if (event.target.closest("#add-source")) addSourceRow();
+  const remove = event.target.closest("[data-remove-source]");
+  if (remove && $("editor-sources").querySelectorAll(".source-row").length > 1) {
+    remove.closest(".source-row").remove();
+    updateSourceButtons();
+  }
+});
+$("case-editor").addEventListener("keydown",event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    $("case-editor").close();
+  }
+});
+$("case-editor").addEventListener("close",() => $("add-case").focus());
+$("backup-cases").addEventListener("click",() => {
+  downloadJson({schemaVersion:1,cases:customRecords},"e7-custom-cases.json");
+  $("action-status").textContent = text("Sauvegarde bilingue de vos cas personnels demandée au navigateur.","Bilingual backup of your personal cases requested from the browser.");
+});
+$("import-cases").addEventListener("click",() => $("import-file").click());
+$("import-file").addEventListener("change",async () => {
+  const file = $("import-file").files[0];
+  $("import-file").value = "";
+  if (file) await importCustomCases(file);
+});
+$("export").addEventListener("click",() => {
+  const items = cases.filter(item => state.selected.has(item.id)).map(localizedCase);
+  const payload = {title:text("Microsoft 365 E7 — sélection business","Microsoft 365 E7 — business selection"),language:state.language,sourcesConsultedOn:"2026-11-20",scope:text("Catalogue prioritaire non exhaustif ; scénarios illustratifs ; droits et activation à confirmer. Les sources des cas personnels ont leur propre date de consultation.","Prioritized non-exhaustive catalog; illustrative scenarios; confirm licensing rights and activation. Personal-case sources have their own consultation date."),cases:items.map(item => ({...item,path:productPath(item),entitlementLabel:entitlementLabel(item),businessOutcome:outcomeLabel(item.outcome),sources:caseSources(item)}))};
+  downloadJson(payload,"e7-selection-business.json");
+  $("action-status").textContent = text(`Export de ${items.length} cas demandé au navigateur. Les filtres ne limitent pas l'export de la sélection.`,`Export of ${items.length} cases requested from the browser. Filters do not limit selection exports.`);
+});
+$("print").addEventListener("click",() => {preparePrint();window.print();});
+window.addEventListener("beforeprint",preparePrint);
+restoreCustomCases();
+renderLanguage();
+</script>
+</body>
+</html>
