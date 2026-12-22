@@ -22,7 +22,7 @@ Les résultats par stratégie dans les journaux de connexion, et l’onglet *Cou
 
 <div class="grid cards" markdown>
 
-- **[Protéger les comptes d’administration](protect-admins.md)**
+- **[Protéger les comptes d’administration](conditional-access/protect-admins.md)**
 
     ---
 

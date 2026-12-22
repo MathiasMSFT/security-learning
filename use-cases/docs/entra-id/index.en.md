@@ -22,7 +22,7 @@ Per-policy results in the sign-in logs, and the *Coverage* tab of Conditional Ac
 
 <div class="grid cards" markdown>
 
-- **[Protect administrator accounts](protect-admins.md)**
+- **[Protect administrator accounts](conditional-access/protect-admins.md)**
 
     ---
 

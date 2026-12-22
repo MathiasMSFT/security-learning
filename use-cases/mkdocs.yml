@@ -59,7 +59,9 @@ nav:
   - index.md
   - Microsoft Entra ID:
       - entra-id/index.md
-      - entra-id/protect-admins.md
+      - Conditional Access:
+          - entra-id/conditional-access/index.md
+          - entra-id/conditional-access/protect-admins.md
       - entra-id/report-only.md
       - entra-id/coverage-gaps.md
       - entra-id/emergency-access.md
