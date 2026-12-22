@@ -18,8 +18,17 @@ No human, neither at the helpdesk nor among the managers, has the privilege requ
 
 ## Solution implementation
 
+### Prerequisites
+
+- A **Microsoft Entra ID group**.
+- Assign this group to the **Temporary Access Pass (TAP) authentication method**.
+- An **ID Governance license**.
+- An **Azure subscription**.
+
+### Steps
+
 !!! note "Coming soon"
-    This section is being written.
+    The steps are being written.
 
 ## Result
 

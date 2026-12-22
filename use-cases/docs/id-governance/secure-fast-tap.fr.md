@@ -18,8 +18,17 @@ Aucun humain, ni au helpdesk ni parmi les managers, n’a le privilège requis p
 
 ## Implémentation de la solution
 
+### Prérequis
+
+- Un **groupe Entra ID**.
+- Assigner ce groupe à la **méthode d’authentification Temporary Access Pass (TAP)**.
+- Une **licence ID Governance**.
+- Une **souscription Azure**.
+
+### Étapes
+
 !!! note "À venir"
-    Cette section est en cours de rédaction.
+    Les étapes sont en cours de rédaction.
 
 ## Résultat
 
