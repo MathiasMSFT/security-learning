@@ -53,12 +53,17 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+# Page reachable from the home page cards, but not listed in the side menu.
+not_in_nav: |
+  /entra-id/index.md
+  /entra-id/index.fr.md
+  /entra-id/index.en.md
+
 # One section per solution: an overview, then one page per use case.
 # Page titles come from each page's front matter, so they follow the language.
 nav:
   - index.md
   - Microsoft Entra ID:
-      - entra-id/index.md
       - Conditional Access:
           - entra-id/conditional-access/index.md
           - entra-id/conditional-access/protect-admins.md

@@ -12,7 +12,14 @@ Les comptes dotés de rôles d’administration sont les plus sensibles, et les 
 
 ## Ce que fait la solution
 
-Microsoft recommande d’exiger une **authentification multifacteur résistante à l’hameçonnage** pour les rôles d’administration privilégiés. L’accès conditionnel l’applique après l’authentification de premier facteur, au moyen d’une stratégie qui cible des rôles d’annuaire et exige une force d’authentification.
+Microsoft recommande d’exiger une **authentification multifacteur résistante à l’hameçonnage** pour les rôles d’administration privilégiés. L’accès conditionnel l’applique après l’authentification de premier facteur, au moyen d’une stratégie qui cible les administrateurs et exige une force d’authentification.
+
+!!! tip "Bonne pratique : cibler un groupe d’administrateurs plutôt que les rôles"
+    Il est préférable de cibler **tous les comptes d’administration** au moyen d’un **groupe de persona** (par exemple, un groupe qui rassemble tous les comptes d’administration) plutôt que de lister des rôles d’annuaire dans la stratégie. Microsoft peut ajouter de nouveaux rôles, et on peut oublier de les ajouter à la règle d’accès conditionnel : ces administrateurs ne seraient alors pas protégés. Avec un groupe, c’est l’appartenance au groupe qui décide de la protection, quel que soit le rôle attribué.
+
+    Ce groupe devrait être alimenté par un **package d’accès (Access Package) à affectation automatique**, selon un ou plusieurs attributs de l’identité (*auto assignment*) : l’appartenance au groupe est alors attribuée, et retirée, sans intervention manuelle quand les attributs changent. Cela évite d’oublier d’ajouter un nouvel administrateur. Choisissez des attributs fiables, renseignés sur les identités et que les utilisateurs ne peuvent pas modifier eux-mêmes. Cette fonctionnalité de gestion des droits d’accès (ID Governance) exige une licence adaptée.
+
+    Il s’agit d’une recommandation de conception de ce site, pas d’une instruction de Microsoft Learn, qui décrit la stratégie avec des rôles d’annuaire. Le groupe doit rester à jour : tout compte d’administration doit y être ajouté, et son appartenance doit être contrôlée.
 
 ## Implémentation de la solution
 
@@ -21,7 +28,7 @@ Microsoft recommande d’exiger une **authentification multifacteur résistante 
 
 1. Connectez-vous au [centre d’administration Microsoft Entra](https://entra.microsoft.com) avec au moins le rôle **Administrateur de l’accès conditionnel**.
 2. Allez dans **Entra ID > Accès conditionnel > Stratégies**, puis sélectionnez **Nouvelle stratégie** et donnez-lui un nom explicite.
-3. Sous **Affectations > Utilisateurs ou identités de charge de travail > Inclure**, sélectionnez **Rôles d’annuaire** et choisissez au moins les rôles recommandés par Microsoft (liste ci-dessous). Sous **Exclure**, sélectionnez **Utilisateurs et groupes** et choisissez vos comptes d’accès d’urgence (break-glass).
+3. Sous **Affectations > Utilisateurs ou identités de charge de travail > Inclure**, sélectionnez de préférence **Utilisateurs et groupes** et choisissez votre groupe de persona qui rassemble tous les comptes d’administration. Si vous ciblez des rôles à la place, sélectionnez **Rôles d’annuaire** et choisissez au moins les rôles recommandés par Microsoft (liste ci-dessous). Sous **Exclure**, sélectionnez **Utilisateurs et groupes** et choisissez vos comptes d’accès d’urgence (break-glass).
 4. Sous **Ressources cibles > Ressources (anciennement applications cloud) > Inclure**, sélectionnez **Toutes les ressources**.
 5. Sous **Contrôles d’accès > Octroi**, sélectionnez **Accorder l’accès**, puis **Exiger la force d’authentification** et la force intégrée **Authentification multifacteur résistante à l’hameçonnage**.
 6. Réglez **Activer la stratégie** sur **Rapport seul** et sélectionnez **Créer**.
@@ -39,7 +46,7 @@ Microsoft recommande d’exiger une **authentification multifacteur résistante 
 
 - Les connexions aux rôles d’administration ciblés ne sont accordées qu’une fois la force d’authentification exigée satisfaite.
 - Vous pouvez le montrer : le résultat de la stratégie pour chaque connexion apparaît dans les onglets *Accès conditionnel* et *Rapport seul* des détails du journal de connexion.
-- Le périmètre est explicite et limité : rôles intégrés uniquement, comptes d’accès d’urgence exclus. Validez-le dans un tenant de laboratoire avant de l’appliquer en production.
+- Le périmètre est explicite : le groupe ciblé, avec les comptes d’accès d’urgence exclus. Si vous ciblez des rôles plutôt qu’un groupe, seuls les rôles intégrés sont pris en charge. Validez-le dans un tenant de laboratoire avant de l’appliquer en production.
 
 ## En savoir plus
 
@@ -48,3 +55,4 @@ Microsoft recommande d’exiger une **authentification multifacteur résistante 
 - [Forces d’authentification](https://learn.microsoft.com/fr-fr/entra/identity/authentication/concept-authentication-strengths)
 - [Temporary Access Pass](https://learn.microsoft.com/fr-fr/entra/identity/authentication/howto-authentication-temporary-access-pass) · [Inscrire une clé d’accès (FIDO2)](https://learn.microsoft.com/fr-fr/entra/identity/authentication/how-to-register-passkey-with-security-key)
 - [Mode rapport seul et insights](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/concept-conditional-access-report-only)
+- [Stratégie d’affectation automatique d’un package d’accès](https://learn.microsoft.com/fr-fr/entra/id-governance/entitlement-management-access-package-auto-assignment-policy)
