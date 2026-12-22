@@ -1,6 +1,6 @@
 # Use Cases
 
-Une page (en français et en anglais) qui montre la valeur de Microsoft Entra ID, ID Governance, Global Secure Access et Microsoft Entra Agent ID. Elle suit le modèle [Microsoft Security Workshop](https://indra-pr.github.io/learning/msft-security-workshop/) : un sous-site [MkDocs](https://www.mkdocs.org/) avec le thème [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), publié sur GitHub Pages sous `/security-learning/use-cases/`.
+Un site (en français et en anglais) qui montre la valeur de Microsoft Entra ID, ID Governance, Global Secure Access et Microsoft Entra Agent ID. Elle suit le modèle [Microsoft Security Workshop](https://indra-pr.github.io/learning/msft-security-workshop/) : un sous-site [MkDocs](https://www.mkdocs.org/) avec le thème [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), publié sur GitHub Pages sous `/security-learning/use-cases/`.
 
 ## Ce qu'il faut installer
 
@@ -48,13 +48,19 @@ use-cases/
 ├── mkdocs.yml                   configuration : thème, plugins, langues
 ├── requirements.txt             dépendances épinglées
 └── docs/
-    ├── index.fr.md              page en français (langue par défaut)
-    ├── index.en.md              page en anglais (publiée sous /en/)
+    ├── index.fr.md              accueil en français (langue par défaut)
+    ├── index.en.md              accueil en anglais (publié sous /en/)
+    ├── entra-id/                une section par solution (entra-id, id-governance,
+    ├── id-governance/           global-secure-access, agents) :
+    ├── global-secure-access/    index.{fr,en}.md = vue d'ensemble,
+    ├── agents/                  puis une page {fr,en} par cas d'usage
     └── stylesheets/extra.css    mise en forme
 ```
+
+La navigation (menu de gauche : Accueil, puis une section repliable par solution avec « Vue d'ensemble » et ses cas) est déclarée dans `nav` de [mkdocs.yml](./mkdocs.yml). Le titre de chaque entrée vient du `title` du front matter de la page, donc il suit la langue.
 
 Le déploiement est assuré par le [workflow du dépôt](../.github/workflows/pages.yml), qui exécute `mkdocs build --strict` puis publie le résultat dans `/use-cases/`.
 
 ## Modifier le contenu
 
-Chaque cas suit le même gabarit : **défi → ce que fait la solution → preuve à montrer → en savoir plus**. Toute affirmation sur un produit doit venir d'une page Microsoft Learn citée dans la section Sources ; une composition de plusieurs solutions non décrite comme procédure unique est signalée par **⚠️ Non vérifié comme procédure unique sur Microsoft Learn**. Garde les deux pages synchronisées.
+Chaque cas suit le même gabarit : **défi → ce que fait la solution → preuve à montrer → en savoir plus**. Toute affirmation sur un produit doit venir d'une page Microsoft Learn citée dans la section *En savoir plus* de la page du cas ; une composition de plusieurs solutions non décrite comme procédure unique est signalée par **⚠️ Non vérifié comme procédure unique sur Microsoft Learn**. Garde les deux langues synchronisées. Pour ajouter un cas : crée `<solution>/<cas>.fr.md` et `<solution>/<cas>.en.md` (avec un `title` en front matter), déclare la page dans `nav` de `mkdocs.yml` et ajoute une carte dans la vue d'ensemble de la solution.

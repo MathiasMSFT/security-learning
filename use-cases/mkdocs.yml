@@ -27,6 +27,7 @@ theme:
     logo: material/shield-lock
     repo: fontawesome/brands/github
   features:
+    - navigation.footer      # previous / next page links under each page
     - navigation.tracking    # URL anchor tracking while scrolling
     - navigation.top         # back-to-top button
     - toc.follow             # the page outline follows the reading position
@@ -51,6 +52,35 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+
+# One section per solution: an overview, then one page per use case.
+# Page titles come from each page's front matter, so they follow the language.
+nav:
+  - index.md
+  - Microsoft Entra ID:
+      - entra-id/index.md
+      - entra-id/protect-admins.md
+      - entra-id/report-only.md
+      - entra-id/coverage-gaps.md
+      - entra-id/emergency-access.md
+  - ID Governance:
+      - id-governance/index.md
+      - id-governance/time-limited-access.md
+      - id-governance/delegate-to-business.md
+      - id-governance/attribute-based-access.md
+      - id-governance/approval-traceability.md
+  - Global Secure Access:
+      - global-secure-access/index.md
+      - global-secure-access/no-legacy-vpn.md
+      - global-secure-access/per-app-policy.md
+      - global-secure-access/gradual-deployment.md
+      - global-secure-access/resilient-path.md
+  - Agents:
+      - agents/index.md
+      - agents/accountability.md
+      - agents/temporary-access.md
+      - agents/zero-trust-agents.md
+      - agents/agent-logs.md
 
 plugins:
   - search

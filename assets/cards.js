@@ -1,11 +1,16 @@
 'use strict';
 
 // Fills a grid with cards; `cta` is the label shown at the bottom of each card.
-function fillGrid(grid, items, cta, idPrefix) {
+// `newTab` opens the cards in a new window (used for applications, which are standalone pages).
+function fillGrid(grid, items, cta, idPrefix, newTab = false) {
   grid.replaceChildren();
   items.forEach((item, index) => {
     const listItem = element('li');
     const card = link('', item.href, 'card');
+    if (newTab) {
+      card.target = '_blank';
+      card.rel = 'noopener';
+    }
     const title = element('h3', item.titles?.[language] ?? item.title);
     title.id = `${idPrefix}-${index}`;
     card.setAttribute('aria-labelledby', title.id);
@@ -44,7 +49,7 @@ function renderPage(copy) {
   const appsGrid = document.querySelector('#apps-grid');
   if (appsGrid) {
     document.querySelector('#apps-title').textContent = copy.apps;
-    fillGrid(appsGrid, apps.map(app => ({ ...app, href: `${base}apps/${app.id}/index.html` })), copy.openApp, 'app');
+    fillGrid(appsGrid, apps.map(app => ({ ...app, href: `${base}apps/${app.id}/index.html` })), copy.openApp, 'app', true);
   }
   document.querySelectorAll('.catalog').forEach(section => { section.hidden = false; });
 }
