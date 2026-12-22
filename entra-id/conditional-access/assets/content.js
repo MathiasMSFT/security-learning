@@ -166,6 +166,76 @@ const guideContent = {
       intro: 'Six étapes pour déployer une stratégie en limitant les risques. Cochez-les au fur et à mesure ; votre progression est enregistrée localement dans ce navigateur lorsque c’est possible.',
       progress: '{done} / {total} étapes cochées',
       note: 'Adaptez ces étapes à votre processus de changement et validez-les avec la documentation Microsoft Learn à jour avant tout déploiement en production.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'Connectez-vous au centre d’administration Microsoft Entra avec au moins le rôle Security Reader.',
+            'Allez dans **Entra ID** > **Conditional Access**.',
+            'Dans la page **Overview**, lisez le résumé de l’activité récente : stratégies activées ou en rapport seul, activité des agents et des utilisateurs, applications, appareils et alertes.',
+            'Ouvrez l’onglet **Coverage** : il résume les applications avec et sans stratégie sur les sept derniers jours.',
+            'Pour chaque application sans stratégie, décidez si une stratégie est nécessaire.',
+          ],
+          links: [['identity/conditional-access/overview', 'Qu’est-ce que l’accès conditionnel ?']],
+        },
+        {
+          steps: [
+            'Créez au moins deux comptes d’accès d’urgence cloud uniquement, avec le domaine `*.onmicrosoft.com`, non fédérés et non synchronisés depuis un environnement local, et attribuez-leur le rôle Global Administrator.',
+            'Choisissez une méthode sans mot de passe : clé d’accès (FIDO2), recommandée, ou authentification par certificat si vous avez déjà une infrastructure à clé publique (PKI).',
+            'Inscrivez les informations d’identification de la méthode choisie.',
+            'Vérifiez que ces comptes sont exclus de toute stratégie d’accès conditionnel qui bloque ou restreint la connexion. Les stratégies en rapport seul ne bloquent pas l’accès et n’exigent pas cette exclusion.',
+            'Stockez les informations d’identification en lieu sûr, surveillez les journaux de connexion et d’audit, et validez les comptes régulièrement.',
+          ],
+          links: [['identity/role-based-access-control/security-emergency-access', 'Gérer les comptes d’accès d’urgence']],
+        },
+        {
+          steps: [
+            'Allez dans **Entra ID** > **Conditional Access** > **Policies**, puis créez une stratégie : de zéro, ou à partir d’un modèle dans le portail ou avec Microsoft Graph.',
+            'Pour une première stratégie, partez d’une stratégie courante décrite par Microsoft : exiger l’authentification multifacteur pour les rôles d’administration ou pour les tâches de gestion Azure, bloquer l’authentification héritée, exiger des emplacements approuvés pour l’inscription des informations de sécurité, ou exiger des appareils gérés pour certaines applications.',
+            'Une stratégie contient au minimum un nom, des utilisateurs et/ou des groupes, des ressources cibles, et un contrôle d’octroi ou de blocage.',
+            'Créez-la d’abord en mode rapport seul (étape suivante).',
+          ],
+          links: [
+            ['identity/conditional-access/concept-conditional-access-policy-common', 'Stratégies d’accès conditionnel courantes'],
+            ['identity/conditional-access/concept-conditional-access-policies', 'Créer une stratégie d’accès conditionnel'],
+          ],
+        },
+        {
+          steps: [
+            'Créez la stratégie en laissant son état sur **Report-only**.',
+            'À chaque connexion, le système évalue la stratégie sans l’appliquer et consigne le résultat.',
+            'Examinez les résultats : onglets **Conditional Access** et **Report-only** des détails du journal de connexion ; vue **Policy impact** (préversion) sur 24 heures, 7 jours ou 1 mois, avec au moins le rôle Security Reader ; classeur d’insights, si vous avez un abonnement Azure Monitor.',
+            'Résultats possibles : réussite, échec, action de l’utilisateur requise, non appliquée.',
+            'Quand les résultats vous conviennent, faites passer le bouton **Enable policy** de **Report-only** à **On**.',
+          ],
+          note: 'Le mode rapport seul ne permet pas d’évaluer les éléments de la portée « User Actions ». Une stratégie en rapport seul qui exige un appareil conforme peut inviter les utilisateurs de macOS, iOS et Android à choisir un certificat d’appareil, même si la conformité n’est pas appliquée : excluez ces plateformes de ces stratégies.',
+          links: [
+            ['identity/conditional-access/concept-conditional-access-report-only', 'Insights de stratégie et mode rapport seul'],
+            ['identity/conditional-access/howto-conditional-access-insights-reporting', 'Classeur d’insights et de rapports'],
+          ],
+        },
+        {
+          steps: [
+            'Allez dans **Entra ID** > **Conditional Access** > **Policies** > **What If**.',
+            'Renseignez les conditions obligatoires : l’identité (utilisateur, agent en préversion ou principal de service à locataire unique), la ressource cible, la plateforme d’appareil et l’application cliente. Les autres conditions sont facultatives et considérées comme « aucune » par défaut.',
+            'Lancez l’évaluation avec **What If**.',
+            'Lisez le rapport : les stratégies qui s’appliquent (avec les contrôles d’octroi et de session à satisfaire) et celles qui ne s’appliquent pas (avec la première condition non satisfaite).',
+          ],
+          note: 'Seules les stratégies activées ou en rapport seul sont évaluées, et l’outil ne teste pas les dépendances de service : tester une stratégie pour Teams ne tient pas compte d’une stratégie appliquée à Exchange Online.',
+          links: [['identity/conditional-access/what-if-tool', 'L’outil What If de l’accès conditionnel']],
+        },
+        {
+          steps: [
+            'Repérez les stratégies qui ciblent des rôles ou des groupes : elles ne sont évaluées qu’à l’émission d’un jeton.',
+            'Conséquence : un utilisateur ajouté à un rôle ou à un groupe n’est soumis à la stratégie qu’après avoir obtenu un nouveau jeton, et un jeton déjà émis n’est pas affecté rétroactivement.',
+            'Bonne pratique documentée : déclenchez l’évaluation à l’activation du rôle ou de l’appartenance avec Microsoft Entra Privileged Identity Management, en exigeant l’authentification multifacteur à l’activation (paramètre **On activation, require multifactor authentication**).',
+          ],
+          links: [
+            ['identity/conditional-access/concept-conditional-access-policies', 'Créer une stratégie d’accès conditionnel'],
+            ['id-governance/privileged-identity-management/pim-how-to-change-default-settings', 'Modifier les paramètres par défaut de Privileged Identity Management'],
+          ],
+        },
+      ],
       items: [
         ['Regardez votre couverture', 'Ouvrez l’accès conditionnel dans le centre d’administration Microsoft Entra et consultez la vue d’ensemble et l’onglet Couverture pour repérer les applications sans stratégie.'],
         ['Sécurisez vos accès d’urgence', 'Créez au moins deux comptes d’accès d’urgence cloud uniquement, protégez-les avec une clé d’accès (FIDO2) ou l’authentification par certificat, et excluez-les des stratégies qui bloquent ou restreignent la connexion.'],
@@ -309,6 +379,76 @@ const guideContent = {
       intro: 'Six steps to roll out a policy while limiting risk. Check them off as you go; your progress is saved locally in this browser when possible.',
       progress: '{done} / {total} steps checked',
       note: 'Adapt these steps to your change process, and validate them against the current Microsoft Learn documentation before any production rollout.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'Sign in to the Microsoft Entra admin center as at least a Security Reader.',
+            'Go to **Entra ID** > **Conditional Access**.',
+            'On the **Overview** page, read the summary of recent activity: enabled and report-only policies, agent and user activity, applications, devices, and alerts.',
+            'Open the **Coverage** tab: it summarizes applications with and without policy coverage over the past seven days.',
+            'For each application without a policy, decide whether a policy is needed.',
+          ],
+          links: [['identity/conditional-access/overview', 'What is Conditional Access?']],
+        },
+        {
+          steps: [
+            'Create at least two cloud-only emergency access accounts that use the `*.onmicrosoft.com` domain and aren’t federated or synchronized from on-premises, and assign them the Global Administrator role.',
+            'Choose a passwordless method: passkey (FIDO2), which is recommended, or certificate-based authentication if you already have a public key infrastructure (PKI).',
+            'Register the credentials for the method you chose.',
+            'Verify that these accounts are excluded from every Conditional Access policy that blocks or restricts sign-in. Report-only policies don’t block access and don’t need that exclusion.',
+            'Store the credentials safely, monitor sign-in and audit logs, and validate the accounts regularly.',
+          ],
+          links: [['identity/role-based-access-control/security-emergency-access', 'Manage emergency access admin accounts']],
+        },
+        {
+          steps: [
+            'Go to **Entra ID** > **Conditional Access** > **Policies**, then create a policy: from scratch, or from a template in the portal or with Microsoft Graph.',
+            'For a first policy, start from a common policy Microsoft describes: require multifactor authentication for administrative roles or for Azure management tasks, block legacy authentication, require trusted locations for security information registration, or require managed devices for certain applications.',
+            'A policy needs at least a name, users and/or groups, target resources, and a grant or block control.',
+            'Create it in report-only mode first (next step).',
+          ],
+          links: [
+            ['identity/conditional-access/concept-conditional-access-policy-common', 'Common Conditional Access policies'],
+            ['identity/conditional-access/concept-conditional-access-policies', 'Build a Conditional Access policy'],
+          ],
+        },
+        {
+          steps: [
+            'Create the policy and leave its state on **Report-only**.',
+            'At each sign-in, the system evaluates the policy without enforcing it and logs the result.',
+            'Review the results: the **Conditional Access** and **Report-only** tabs of the sign-in log details; the **Policy impact** view (preview) over 24 hours, 7 days, or 1 month, with at least the Security Reader role; the insights workbook, if you have an Azure Monitor subscription.',
+            'Possible results: success, failure, user action required, not applied.',
+            'When the results look right, move the **Enable policy** toggle from **Report-only** to **On**.',
+          ],
+          note: 'Report-only mode can’t evaluate items in the “User Actions” scope. A report-only policy that requires a compliant device can prompt users on macOS, iOS, and Android to select a device certificate even though compliance isn’t enforced: exclude those platforms from such policies.',
+          links: [
+            ['identity/conditional-access/concept-conditional-access-report-only', 'Policy insights and report-only mode'],
+            ['identity/conditional-access/howto-conditional-access-insights-reporting', 'Insights and reporting workbook'],
+          ],
+        },
+        {
+          steps: [
+            'Go to **Entra ID** > **Conditional Access** > **Policies** > **What If**.',
+            'Provide the required conditions: the identity (user, agent in preview, or single-tenant service principal), the target resource, the device platform, and the client app. All other conditions are optional and assumed to be “none” by default.',
+            'Start the evaluation with **What If**.',
+            'Read the report: the policies that apply (with the grant and session controls to satisfy) and those that don’t (with the first condition that wasn’t met).',
+          ],
+          note: 'Only enabled and report-only policies are evaluated, and the tool doesn’t test service dependencies: testing a Teams policy doesn’t account for a policy applied to Exchange Online.',
+          links: [['identity/conditional-access/what-if-tool', 'The Conditional Access What If tool']],
+        },
+        {
+          steps: [
+            'Identify the policies that target roles or groups: they’re evaluated only when a token is issued.',
+            'Consequence: a user added to a role or group isn’t subject to the policy until they get a new token, and a token already issued isn’t affected retroactively.',
+            'Documented best practice: trigger evaluation at role or group activation with Microsoft Entra Privileged Identity Management, by requiring multifactor authentication on activation (the **On activation, require multifactor authentication** setting).',
+          ],
+          links: [
+            ['identity/conditional-access/concept-conditional-access-policies', 'Build a Conditional Access policy'],
+            ['id-governance/privileged-identity-management/pim-how-to-change-default-settings', 'Change Privileged Identity Management default settings'],
+          ],
+        },
+      ],
       items: [
         ['Look at your coverage', 'Open Conditional Access in the Microsoft Entra admin center and review the Overview and Coverage tabs to find applications with no policy.'],
         ['Secure your emergency access', 'Create two or more cloud-only emergency access accounts, protect them with a passkey (FIDO2) or certificate-based authentication, and exclude them from policies that block or restrict sign-in.'],

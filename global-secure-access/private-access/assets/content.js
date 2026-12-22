@@ -150,6 +150,77 @@ const guideContent = {
       intro: 'Six étapes pour déployer Private Access en limitant les risques. Cochez-les au fur et à mesure ; votre progression est enregistrée localement dans ce navigateur lorsque c’est possible.',
       progress: '{done} / {total} étapes cochées',
       note: 'Adaptez ces étapes à votre processus de changement et validez-les avec la documentation Microsoft Learn à jour avant tout déploiement en production.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'Recensez les noms de domaine complets (FQDN, jokers possibles), adresses IP, plages CIDR ou plages d’IP à IP, et les ports des ressources privées (par exemple 22 pour SSH, 80 et 443 pour HTTP et HTTPS, 445 pour SMB, 3389 pour RDP).',
+            'Décidez de ce qui doit toujours passer par le service : c’est le groupe principal de FQDN et d’adresses IP de **Quick Access**.',
+            'Réservez l’accès par application aux cas qui l’exigent : appliquer d’autres stratégies d’accès conditionnel à un sous-ensemble d’utilisateurs, sécuriser quelques ressources avec des stratégies différentes, ou les sécuriser pour une période donnée.',
+          ],
+          note: 'Une application peut avoir jusqu’à 500 segments, et aucun segment ne peut chevaucher un autre entre applications Private Access (seule exception : le chevauchement avec Quick Access, où le segment de l’application est prioritaire). NetBIOS n’est pas pris en charge : utilisez `contoso.local/app1`, pas `contoso/app1`.',
+          links: [
+            ['global-secure-access/concept-private-access', 'Microsoft Entra Private Access'],
+            ['global-secure-access/how-to-configure-per-app-access', 'Configurer l’accès par application'],
+          ],
+        },
+        {
+          steps: [
+            'Ouvrez les ports sortants 80 et 443 et autorisez l’accès aux URL requises du service et de Microsoft Entra ID.',
+            'Connectez-vous au centre d’administration Microsoft Entra et exécutez l’installateur du connecteur sur un Windows Server de votre réseau.',
+            'Utilisez la version 1.5.3417.0 ou plus récente. Pour mettre à jour un ancien connecteur, désinstallez-le et supprimez ses dossiers avant de le réinstaller.',
+            'Créez un groupe de connecteurs (rôle Application Administrator et licence Microsoft Entra ID P1 ou P2) et utilisez au moins deux connecteurs par groupe pour la haute disponibilité.',
+            'Vérifiez l’état dans **Global Secure Access** > **Connect** > **Connectors** et assurez-vous que les deux services Windows (le connecteur et le programme de mise à jour) s’exécutent.',
+          ],
+          links: [
+            ['global-secure-access/how-to-configure-connectors', 'Configurer les connecteurs de réseau privé'],
+            ['global-secure-access/concept-connectors', 'Connecteurs de réseau privé Microsoft Entra'],
+          ],
+        },
+        {
+          steps: [
+            'Connectez-vous avec les rôles Global Secure Access Administrator et Application Administrator.',
+            'Allez dans **Global Secure Access** > **Applications** > **Enterprise applications** > **New application**.',
+            'Saisissez un nom et choisissez un groupe de connecteurs (il faut au moins un connecteur actif).',
+            'Sélectionnez **Add application segment**, choisissez le type de destination (**IP address**, **Fully qualified domain name**, **IP address range (CIDR)** ou **IP address range (IP to IP)**), renseignez les détails et les ports, puis **Apply**. Séparez les ports par des virgules et indiquez les plages avec un trait d’union, par exemple `400-500, 80, 443`.',
+            'Sélectionnez **Save**. Vous pouvez ajouter ou modifier des segments plus tard, dans **Network access properties**.',
+          ],
+          links: [['global-secure-access/how-to-configure-per-app-access', 'Configurer l’accès par application']],
+        },
+        {
+          steps: [
+            'Dans **Global Secure Access** > **Applications** > **Enterprise applications**, ouvrez votre application, puis **Users and groups**, et ajoutez des utilisateurs et des groupes. Les groupes imbriqués ne sont pas pris en charge.',
+            'Créez les stratégies d’accès conditionnel de l’application : depuis l’application, menu **Conditional Access**, ou depuis **Microsoft Entra ID** > **Conditional Access** > **Policies** > **Create new policy**.',
+            'Prévoyez 15 minutes pour que la configuration soit synchronisée avec les clients Global Secure Access.',
+          ],
+          note: 'Les affectations ne sont pas transférées automatiquement à une nouvelle application d’entreprise, même si un segment qui se chevauche existe dans Quick Access : des utilisateurs qui atteignaient la ressource via Quick Access peuvent être bloqués tant qu’ils ne sont pas affectés à l’application.',
+          links: [
+            ['global-secure-access/how-to-configure-per-app-access', 'Configurer l’accès par application'],
+            ['global-secure-access/how-to-target-resource-private-access-apps', 'Appliquer l’accès conditionnel aux applications Private Access'],
+          ],
+        },
+        {
+          steps: [
+            'Quand l’application, les ressources et les utilisateurs sont configurés, allez dans **Global Secure Access** > **Connect** > **Traffic forwarding** et activez le **Private access profile**.',
+            'Installez le client Global Secure Access sur les appareils des utilisateurs.',
+            'Les requêtes réseau envoyées par un appareil avec le client vers un segment de l’application sont captées et acheminées vers l’application interne, sans accès aux autres ressources de votre réseau.',
+            'Dans le client, la case d’accès à l’application est cochée par défaut ; si on la décoche, les FQDN et adresses IP de ses segments ne passent plus par le service.',
+          ],
+          links: [
+            ['global-secure-access/concept-traffic-forwarding', 'Profils de transfert du trafic'],
+            ['global-secure-access/how-to-install-windows-client', 'Installer le client Global Secure Access pour Windows'],
+          ],
+        },
+        {
+          steps: [
+            'Sur l’appareil de l’utilisateur, ouvrez le client Global Secure Access.',
+            'Allez dans **Advanced Diagnostics** > **Forwarding profile**.',
+            'Lisez les règles actives dans l’onglet : la colonne **Priority** indique la priorité, et la plus petite valeur l’emporte.',
+            'Pour savoir quelle règle s’applique à une destination précise, utilisez **Policy tester**.',
+          ],
+          links: [['global-secure-access/how-to-configure-per-app-access', 'Configurer l’accès par application']],
+        },
+      ],
       items: [
         ['Listez vos destinations privées', 'Recensez les FQDN, adresses IP, plages et ports dont vos utilisateurs ont besoin, puis décidez ce qui doit toujours passer par le service (Quick Access) et ce qui mérite un accès par application.'],
         ['Préparez les connecteurs', 'Installez les connecteurs de réseau privé sur Windows Server dans votre réseau, avec les ports sortants 80 et 443 ouverts et les URL requises accessibles ; utilisez au moins deux connecteurs par groupe, en version 1.5.3417.0 ou plus récente.'],
@@ -276,6 +347,77 @@ const guideContent = {
       intro: 'Six steps to roll out Private Access while limiting risk. Check them off as you go; your progress is saved locally in this browser when possible.',
       progress: '{done} / {total} steps checked',
       note: 'Adapt these steps to your change process, and validate them against the current Microsoft Learn documentation before any production rollout.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'List the fully qualified domain names (FQDNs, wildcards allowed), IP addresses, CIDR ranges or IP-to-IP ranges, and the ports of the private resources (for example 22 for SSH, 80 and 443 for HTTP and HTTPS, 445 for SMB, 3389 for RDP).',
+            'Decide what should always go through the service: that’s the primary group of FQDNs and IP addresses in **Quick Access**.',
+            'Keep per-app access for cases that call for it: applying different Conditional Access policies to a subset of users, securing a few resources with different policies, or securing them for a specific time frame.',
+          ],
+          note: 'An app can have up to 500 segments, and no segment can overlap another across Private Access apps (the one exception is overlap with Quick Access, where the app’s segment takes priority). NetBIOS isn’t supported: use `contoso.local/app1`, not `contoso/app1`.',
+          links: [
+            ['global-secure-access/concept-private-access', 'Microsoft Entra Private Access'],
+            ['global-secure-access/how-to-configure-per-app-access', 'Configure per-app access'],
+          ],
+        },
+        {
+          steps: [
+            'Open outbound ports 80 and 443 and allow access to the required service and Microsoft Entra ID URLs.',
+            'Sign in to the Microsoft Entra admin center and run the connector installer on a Windows Server inside your network.',
+            'Use version 1.5.3417.0 or later. To update an older connector, uninstall it and delete its folders before reinstalling.',
+            'Create a connector group (Application Administrator role and a Microsoft Entra ID P1 or P2 license) and use at least two connectors per group for high availability.',
+            'Check the status under **Global Secure Access** > **Connect** > **Connectors**, and make sure both Windows services (the connector and the updater) are running.',
+          ],
+          links: [
+            ['global-secure-access/how-to-configure-connectors', 'Configure private network connectors'],
+            ['global-secure-access/concept-connectors', 'Microsoft Entra private network connectors'],
+          ],
+        },
+        {
+          steps: [
+            'Sign in with the Global Secure Access Administrator and Application Administrator roles.',
+            'Go to **Global Secure Access** > **Applications** > **Enterprise applications** > **New application**.',
+            'Enter a name and select a connector group (you need at least one active connector).',
+            'Select **Add application segment**, choose the destination type (**IP address**, **Fully qualified domain name**, **IP address range (CIDR)**, or **IP address range (IP to IP)**), fill in the details and ports, then **Apply**. Separate ports with commas and write ranges with a hyphen, for example `400-500, 80, 443`.',
+            'Select **Save**. You can add or edit segments later, under **Network access properties**.',
+          ],
+          links: [['global-secure-access/how-to-configure-per-app-access', 'Configure per-app access']],
+        },
+        {
+          steps: [
+            'In **Global Secure Access** > **Applications** > **Enterprise applications**, open your application, then **Users and groups**, and add users and groups. Nested groups aren’t supported.',
+            'Create the app’s Conditional Access policies: from the app, the **Conditional Access** menu, or from **Microsoft Entra ID** > **Conditional Access** > **Policies** > **Create new policy**.',
+            'Allow 15 minutes for the configuration to sync to Global Secure Access clients.',
+          ],
+          note: 'Assignments aren’t automatically transferred to a new enterprise app, even when an overlapping segment exists in Quick Access: users who reached the resource through Quick Access can be blocked until they’re assigned to the app.',
+          links: [
+            ['global-secure-access/how-to-configure-per-app-access', 'Configure per-app access'],
+            ['global-secure-access/how-to-target-resource-private-access-apps', 'Apply Conditional Access policies to Private Access apps'],
+          ],
+        },
+        {
+          steps: [
+            'Once the app, the resources, and the users are configured, go to **Global Secure Access** > **Connect** > **Traffic forwarding** and turn on the **Private access profile**.',
+            'Install the Global Secure Access client on users’ devices.',
+            'Network requests sent from a device with the client to an app segment are acquired and routed to the internal app, with no ability to connect to other resources on your network.',
+            'In the client, the access checkbox for the app is selected by default; if it’s cleared, the FQDNs and IP addresses in its segments aren’t tunneled through the service.',
+          ],
+          links: [
+            ['global-secure-access/concept-traffic-forwarding', 'Traffic forwarding profiles'],
+            ['global-secure-access/how-to-install-windows-client', 'Install the Global Secure Access client for Windows'],
+          ],
+        },
+        {
+          steps: [
+            'On the user’s device, open the Global Secure Access client.',
+            'Go to **Advanced Diagnostics** > **Forwarding profile**.',
+            'Read the active rules on the tab: the **Priority** column shows the priority, and the smaller value wins.',
+            'To find out which rule applies to a specific destination, use **Policy tester**.',
+          ],
+          links: [['global-secure-access/how-to-configure-per-app-access', 'Configure per-app access']],
+        },
+      ],
       items: [
         ['List your private destinations', 'Inventory the FQDNs, IP addresses, ranges, and ports your users need, then decide what should always go through the service (Quick Access) and what deserves per-app access.'],
         ['Prepare the connectors', 'Install private network connectors on Windows Server inside your network, with outbound ports 80 and 443 open and the required URLs reachable; use at least two connectors per group, at version 1.5.3417.0 or later.'],

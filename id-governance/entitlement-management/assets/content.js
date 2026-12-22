@@ -149,6 +149,80 @@ const guideContent = {
       intro: 'Six étapes pour déployer un package d’accès en limitant les risques. Cochez-les au fur et à mesure ; votre progression est enregistrée localement dans ce navigateur lorsque c’est possible.',
       progress: '{done} / {total} étapes cochées',
       note: 'Adaptez ces étapes à votre processus de changement et validez-les avec la documentation Microsoft Learn à jour avant tout déploiement en production.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'Listez les ressources dont l’équipe ou le projet a besoin. Un package d’accès peut contenir : des groupes de sécurité Microsoft Entra, des groupes Microsoft 365 et Teams, des applications d’entreprise Microsoft Entra, des sites SharePoint Online, des autorisations d’API (pour les agents ou les principaux de service), des rôles métier SAP IAG et, en préversion, des rôles Snowflake.',
+            'Décidez qui doit pouvoir demander l’accès. Dans la stratégie, sous **Users who can request access**, choisissez **For users, service principals, and agent identities in your directory** (utilisateurs et groupes précis, tous les membres hors invités, tous les utilisateurs invités compris, tous les principaux de service, tous les agents), **For users not in your directory** (organisations connectées), ou **None (administrator direct assignments only)**.',
+            'Gardez à l’esprit que **All members (excluding guests)** n’inclut pas les invités de votre annuaire.',
+          ],
+          links: [['id-governance/entitlement-management-overview', 'Qu’est-ce que la gestion des droits d’accès ?']],
+        },
+        {
+          steps: [
+            'Les packages d’accès sont définis dans des catalogues. Vous pouvez avoir un seul catalogue pour tous, ou désigner des personnes qui créent et possèdent leurs propres catalogues.',
+            'Un administrateur peut ajouter des ressources à n’importe quel catalogue ; un non-administrateur ne peut ajouter à un catalogue que les ressources dont il est propriétaire.',
+            'Un propriétaire de catalogue peut ajouter d’autres personnes comme copropriétaires ou comme gestionnaires de packages d’accès.',
+            'Les gestionnaires de packages définissent les stratégies : qui peut demander, qui approuve et quand l’accès expire.',
+          ],
+          links: [
+            ['id-governance/entitlement-management-delegate', 'Délégation et rôles dans la gestion des droits d’accès'],
+            ['id-governance/entitlement-management-overview', 'Qu’est-ce que la gestion des droits d’accès ?'],
+          ],
+        },
+        {
+          steps: [
+            'Connectez-vous au centre d’administration Microsoft Entra avec au moins le rôle Identity Governance Administrator (Catalog owner ou Access package manager conviennent aussi).',
+            'Allez dans **ID Governance** > **Entitlement management** > **Access packages**, ouvrez le package, puis **Policies** > **Add policy**.',
+            'Onglet **Basics** : nom et description. **Next**, puis onglet **Requests** : réglez **Users who can request access**.',
+            'Combien de stratégies ? Une seule si tous les demandeurs ont les mêmes paramètres ; deux pour des identités internes et externes, ou pour des demandeurs et des identités affectées par un administrateur ; une par groupe d’identités qui ont des approbations ou des expirations différentes ; trois pour de l’affectation automatique, de la demande et de l’affectation directe.',
+          ],
+          note: 'Une même stratégie ne peut pas affecter des identités internes et externes au même package. Si plusieurs stratégies s’appliquent à un demandeur, il choisit celle à utiliser au moment de sa demande.',
+          links: [['id-governance/entitlement-management-access-package-request-policy', 'Modifier les paramètres de demande d’un package d’accès']],
+        },
+        {
+          steps: [
+            'Dans la stratégie, onglet **Requests**, mettez **Require requestor justification** sur **Yes** si les approbateurs ont besoin de contexte.',
+            'Réglez **How many stages** sur le nombre d’étapes d’approbation.',
+            'Ajoutez le premier approbateur : **Manager as approver** (pour les utilisateurs de l’annuaire) ou **Choose specific approvers** > **Add approvers**. Ajoutez aussi des approbateurs de secours.',
+            'Retenez les règles : en une étape, un seul approbateur suffit ; en plusieurs étapes, un seul approbateur par étape fait passer à la suivante ; si un approbateur refuse avant qu’un autre approuve, ou si personne n’approuve, la demande prend fin ; un approbateur ne peut pas approuver sa propre demande.',
+            'Choisissez un délai d’expiration de la demande que les approbateurs peuvent tenir : sans réponse, la demande expire et le demandeur doit la soumettre à nouveau.',
+          ],
+          links: [
+            ['id-governance/entitlement-management-access-package-approval-policy', 'Modifier les paramètres d’approbation d’un package d’accès'],
+            ['id-governance/entitlement-management-process', 'Processus de demande et notifications'],
+          ],
+        },
+        {
+          steps: [
+            'Ouvrez le package, **Policies**, sélectionnez la stratégie puis **Edit**, et ouvrez l’onglet **Lifecycle**.',
+            'Sous **Expiration**, réglez **Access package assignments expire** sur **On date**, **Number of days** (de 0 à 3660), **Number of hours** ou **Never**.',
+            'Activez **Users can request specific timeline** si l’utilisateur doit pouvoir demander des dates de début et de fin.',
+            'Avec **Show advanced expiration settings**, mettez **Allow users to extend access** sur **Yes** : l’utilisateur reçoit un e-mail 14 jours puis 1 jour avant l’expiration, doit toujours être dans le périmètre de la stratégie, et ne peut pas demander une prolongation au-delà de la date de fin de la stratégie.',
+            'Si nécessaire, activez **Require approval to grant extension** et **Require an access review**.',
+          ],
+          note: 'Modifier la date d’expiration d’une stratégie ne change pas celle des demandes déjà en attente d’approbation ou approuvées.',
+          links: [
+            ['id-governance/entitlement-management-access-package-lifecycle-policy', 'Modifier les paramètres de cycle de vie d’un package d’accès'],
+            ['id-governance/entitlement-management-access-reviews-create', 'Créer une révision d’accès pour un package'],
+          ],
+        },
+        {
+          steps: [
+            'Avec un compte de test qui est dans le périmètre de la stratégie, demandez le package dans **My access**.',
+            'Faites approuver la demande par l’approbateur désigné. Des e-mails de notification sont envoyés aux approbateurs et au demandeur.',
+            'Suivez l’état de la demande : **Submitted**, **Pending approval**, **Approved**, **Delivering**, puis **Delivered**. Les autres états possibles sont **Expired**, **Denied** et **Partially delivered**.',
+            'Vérifiez que l’accès fonctionne sur chaque ressource du package.',
+            'À l’expiration, vérifiez que l’état passe à **Access expired** et que l’accès est retiré.',
+          ],
+          note: 'Si un administrateur affecte directement un utilisateur à un package, celui-ci ne reçoit pas d’e-mail : les notifications ne sont envoyées que lorsqu’un utilisateur fait une demande.',
+          links: [
+            ['id-governance/entitlement-management-process', 'Processus de demande et notifications'],
+            ['id-governance/entitlement-management-access-package-first', 'Tutoriel : créer votre premier package d’accès'],
+          ],
+        },
+      ],
       items: [
         ['Définissez les ressources et le public', 'Listez les groupes, applications et sites dont une équipe ou un projet a besoin, puis décidez qui doit pouvoir les demander : utilisateurs et groupes précis, tous les membres ou utilisateurs d’une autre organisation.'],
         ['Choisissez un catalogue et déléguez avec soin', 'Les packages d’accès vivent dans des catalogues. Un propriétaire de catalogue peut ajouter d’autres propriétaires ou des gestionnaires de packages ; un non-administrateur ne peut ajouter à un catalogue que les ressources dont il est propriétaire.'],
@@ -276,6 +350,80 @@ const guideContent = {
       intro: 'Six steps to roll out an access package while limiting risk. Check them off as you go; your progress is saved locally in this browser when possible.',
       progress: '{done} / {total} steps checked',
       note: 'Adapt these steps to your change process, and validate them against the current Microsoft Learn documentation before any production rollout.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'List the resources the team or project needs. An access package can contain: Microsoft Entra security groups, Microsoft 365 groups and Teams, Microsoft Entra enterprise applications, SharePoint Online sites, API permissions (for agents or service principals), SAP IAG business roles and, in preview, Snowflake roles.',
+            'Decide who should be able to request access. In the policy, under **Users who can request access**, choose **For users, service principals, and agent identities in your directory** (specific users and groups, all members excluding guests, all users including guests, all service principals, all agents), **For users not in your directory** (connected organizations), or **None (administrator direct assignments only)**.',
+            'Keep in mind that **All members (excluding guests)** doesn’t include the guests in your directory.',
+          ],
+          links: [['id-governance/entitlement-management-overview', 'What is entitlement management?']],
+        },
+        {
+          steps: [
+            'Access packages are defined in catalogs. You can have one catalog for everything, or designate people to create and own their own catalogs.',
+            'An administrator can add resources to any catalog; a nonadministrator can only add the resources they own to a catalog.',
+            'A catalog owner can add other people as co-owners or as access package managers.',
+            'Access package managers define the policies: who can request, who approves, and when access expires.',
+          ],
+          links: [
+            ['id-governance/entitlement-management-delegate', 'Delegation and roles in entitlement management'],
+            ['id-governance/entitlement-management-overview', 'What is entitlement management?'],
+          ],
+        },
+        {
+          steps: [
+            'Sign in to the Microsoft Entra admin center as at least an Identity Governance Administrator (Catalog owner or Access package manager also work).',
+            'Go to **ID Governance** > **Entitlement management** > **Access packages**, open the package, then **Policies** > **Add policy**.',
+            '**Basics** tab: name and description. **Next**, then the **Requests** tab: set **Users who can request access**.',
+            'How many policies? One if all requestors share the same settings; two for internal and external identities, or for requestors and identities assigned by an administrator; one per group of identities that need different approvals or expirations; three for automatic assignment, requests, and direct assignment.',
+          ],
+          note: 'A single policy can’t assign internal and external identities to the same package. If several policies apply to a requestor, they choose the policy to use at request time.',
+          links: [['id-governance/entitlement-management-access-package-request-policy', 'Change request settings for an access package']],
+        },
+        {
+          steps: [
+            'In the policy, on the **Requests** tab, set **Require requestor justification** to **Yes** if approvers need context.',
+            'Set **How many stages** to the number of approval stages.',
+            'Add the first approver: **Manager as approver** (for users in the directory) or **Choose specific approvers** > **Add approvers**. Add fallback approvers too.',
+            'Remember the rules: with single-stage approval, one approver is enough; with multiple stages, one approver per stage moves the request to the next; if an approver denies before another approves, or nobody approves, the request ends; an approver can’t approve their own request.',
+            'Choose an approval request timeout that approvers can meet: with no response, the request expires and the requestor must resubmit.',
+          ],
+          links: [
+            ['id-governance/entitlement-management-access-package-approval-policy', 'Change approval settings for an access package'],
+            ['id-governance/entitlement-management-process', 'Request process and notifications'],
+          ],
+        },
+        {
+          steps: [
+            'Open the package, **Policies**, select the policy then **Edit**, and open the **Lifecycle** tab.',
+            'Under **Expiration**, set **Access package assignments expire** to **On date**, **Number of days** (0 to 3660), **Number of hours**, or **Never**.',
+            'Turn on **Users can request specific timeline** if the user should be able to request start and end dates.',
+            'With **Show advanced expiration settings**, set **Allow users to extend access** to **Yes**: the user gets an email 14 days and then 1 day before expiration, must still be in the policy’s scope, and can’t request an extension beyond the policy’s end date.',
+            'If needed, turn on **Require approval to grant extension** and **Require an access review**.',
+          ],
+          note: 'Changing a policy’s expiration date doesn’t change the date for requests already pending approval or approved.',
+          links: [
+            ['id-governance/entitlement-management-access-package-lifecycle-policy', 'Change lifecycle settings for an access package'],
+            ['id-governance/entitlement-management-access-reviews-create', 'Create an access review of an access package'],
+          ],
+        },
+        {
+          steps: [
+            'With a test account that’s in the policy’s scope, request the package in **My access**.',
+            'Have the designated approver approve the request. Notification emails are sent to approvers and to the requestor.',
+            'Follow the request status: **Submitted**, **Pending approval**, **Approved**, **Delivering**, then **Delivered**. Other possible states are **Expired**, **Denied**, and **Partially delivered**.',
+            'Check that access works on every resource in the package.',
+            'At expiration, check that the status moves to **Access expired** and that access is removed.',
+          ],
+          note: 'If an administrator directly assigns a user to a package, that user gets no email: notifications are sent only when a user makes a request.',
+          links: [
+            ['id-governance/entitlement-management-process', 'Request process and notifications'],
+            ['id-governance/entitlement-management-access-package-first', 'Tutorial: create your first access package'],
+          ],
+        },
+      ],
       items: [
         ['Define the resources and the audience', 'List the groups, applications, and sites a team or project needs, then decide who should be able to request them: specific users and groups, all members, or users from another organization.'],
         ['Choose a catalog and delegate carefully', 'Access packages live in catalogs. A catalog owner can add other owners or access package managers; a nonadministrator can only add resources they own to a catalog.'],

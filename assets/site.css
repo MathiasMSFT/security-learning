@@ -38,10 +38,15 @@
 [hidden] { display: none !important; }
 
 body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   margin: 0;
   background: var(--background);
   color: var(--text);
 }
+
+main { flex: 1 0 auto; }
 
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.2; }
@@ -232,10 +237,22 @@ h1 {
   padding-inline-start: 1.25rem;
 }
 
+.site-bar {
+  margin-block-start: 2.5rem;
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+
 .site-footer {
   justify-content: space-between;
-  padding-block: 1rem 2rem;
+  padding-block: 0.75rem;
   font-size: 0.9rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
 }
 
 @media (max-width: 56rem) {
@@ -362,6 +379,95 @@ h1 {
   border-color: var(--accent);
   background: var(--selected);
 }
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+}
+
+button.primary:hover { filter: brightness(1.08); }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Step-by-step flow simulator (OAuth 2.0 page) */
+.flow-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-steps button {
+  width: 100%;
+  text-align: start;
+}
+
+.flow-steps button[data-state="done"] { border-color: var(--ok); }
+
+.sim-results { min-width: 0; }
+
+.flow-log {
+  display: grid;
+  gap: 0.9rem;
+  margin-block: 1rem;
+}
+
+.flow-step {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start-width: 5px;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  scroll-margin-block-start: 6rem;
+}
+
+.flow-step[data-tone="ok"] { border-inline-start-color: var(--ok); }
+.flow-step[data-tone="error"] { border-inline-start-color: var(--danger); }
+.flow-step h3 { margin-block-end: 0.4rem; font-size: 1.05rem; }
+
+.tone-badge {
+  margin-inline-start: 0.4rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  vertical-align: middle;
+}
+
+.flow-label {
+  margin-block: 0.8rem 0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+pre.code {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background: #14181f;
+  color: #e6edf3;
+  font: 0.82rem/1.5 ui-monospace, Consolas, monospace;
+  tab-size: 2;
+}
+
+pre.code.raw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.flow-step details { margin-block-start: 0.4rem; }
+.flow-step summary { min-height: 1.5rem; cursor: pointer; }
 
 .button.primary {
   border-color: var(--accent);
@@ -508,11 +614,101 @@ h1 {
   background: var(--selected);
 }
 
-.check { align-items: flex-start; }
-.check input { margin-block-start: 0.15rem; }
+.check { align-items: flex-start; cursor: default; }
+.check input { margin-block-start: 0.15rem; cursor: pointer; }
 .check:has(input:checked) { border-color: var(--accent); }
 .check-body, .source-list .muted { display: block; }
 .check-body { color: var(--muted); }
+.check-content { min-width: 0; }
+
+/* Action titles open a "how to" box */
+.how-to-trigger {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--text);
+  text-align: start;
+}
+
+.how-to-trigger:hover { background: none; }
+.how-to-trigger:hover strong, .how-to-trigger:focus-visible strong { text-decoration: underline; }
+
+.how-to-cta {
+  display: block;
+  margin-block: 0.15rem 0.2rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+dialog.how-to {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog.how-to[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.how-to::backdrop { background: rgb(0 0 0 / 0.6); }
+html:has(dialog.how-to[open]) { overflow: hidden; }
+
+.how-to-head, .how-to-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+}
+
+.how-to-head { border-block-end: 1px solid var(--line); }
+.how-to-head h3 { font-size: 1.2rem; }
+.how-to-foot { justify-content: flex-end; border-block-start: 1px solid var(--line); }
+
+.how-to-close {
+  width: 2.75rem;
+  flex: none;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.how-to-body {
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+}
+
+.how-to-body h4 {
+  margin-block: 1.1rem 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.how-to-body h4:first-child { margin-block-start: 0; }
+.how-to-body ol, .how-to-body ul { margin: 0; padding-inline-start: 1.3rem; }
+.how-to-body li + li { margin-block-start: 0.45rem; }
+.how-to-note { margin-block-start: 1rem; }
+
+code {
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--selected);
+  font: 0.88em ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
 
 @media (max-width: 48rem) {
   .sim-layout { grid-template-columns: minmax(0, 1fr); }

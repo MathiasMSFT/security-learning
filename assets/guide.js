@@ -241,6 +241,9 @@ function showResults(verdictBox, policyList, c) {
 }
 
 function buildSimulation(c, copy) {
+  // A page can replace the decision simulator with its own (for example, a step-by-step flow).
+  if (typeof buildCustomSimulation === 'function') return buildCustomSimulation(c, copy);
+
   const sim = guideContent.simulation;
   const text = c.simulation;
   const node = sectionShell('simulation', copy, text.heading, text.intro);
@@ -285,9 +288,105 @@ function buildSimulation(c, copy) {
   return node;
 }
 
+// Renders `inline code` and **bold** (portal labels) in step text; everything else stays plain text.
+function richText(value) {
+  const fragment = document.createDocumentFragment();
+  for (const part of value.split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
+    if (!part) continue;
+    if (part.startsWith('`')) fragment.append(element('code', part.slice(1, -1)));
+    else if (part.startsWith('**')) fragment.append(element('strong', part.slice(2, -2)));
+    else fragment.append(part);
+  }
+  return fragment;
+}
+
+// Opens a modal box explaining how to carry out an action. `detail` is { steps, factsTitle?, facts?, note?, links? }.
+function openHowTo(title, detail, copy, trigger) {
+  const dialog = element('dialog', '', 'how-to');
+  dialog.setAttribute('aria-labelledby', 'how-to-title');
+
+  const head = element('header', '', 'how-to-head');
+  const heading = element('h3', title);
+  heading.id = 'how-to-title';
+  const closeTop = element('button', '×', 'how-to-close');
+  closeTop.type = 'button';
+  closeTop.setAttribute('aria-label', copy.close);
+  closeTop.addEventListener('click', () => dialog.close());
+  head.append(heading, closeTop);
+
+  const body = element('div', '', 'how-to-body');
+  body.append(element('h4', copy.stepsHeading));
+  const steps = element('ol');
+  for (const step of detail.steps) {
+    const item = element('li');
+    item.append(richText(step));
+    steps.append(item);
+  }
+  body.append(steps);
+
+  if (detail.facts) {
+    body.append(element('h4', detail.factsTitle));
+    const facts = element('ul');
+    for (const fact of detail.facts) {
+      const item = element('li');
+      item.append(richText(fact));
+      facts.append(item);
+    }
+    body.append(facts);
+  }
+
+  if (detail.note) {
+    const note = element('p', '', 'callout how-to-note');
+    note.append(richText(detail.note));
+    body.append(note);
+  }
+
+  if (detail.links?.length) {
+    body.append(element('h4', copy.docsHeading));
+    const locale = language === 'fr' ? 'fr-fr' : 'en-us';
+    const docs = element('ul');
+    for (const [path, label] of detail.links) {
+      const item = element('li');
+      const anchor = link(label, `https://learn.microsoft.com/${locale}/entra/${path}`);
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      item.append(anchor);
+      docs.append(item);
+    }
+    body.append(docs);
+  }
+
+  const foot = element('footer', '', 'how-to-foot');
+  const closeBottom = element('button', copy.close, 'primary');
+  closeBottom.type = 'button';
+  closeBottom.addEventListener('click', () => dialog.close());
+  foot.append(closeBottom);
+
+  dialog.append(head, body, foot);
+  // A click on the backdrop lands on the dialog element itself, not on its content.
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    trigger.focus();
+  });
+  document.body.append(dialog);
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+  closeBottom.focus();
+}
+
 function buildAction(c, copy) {
   const text = c.action;
   const node = sectionShell('action', copy, text.heading, text.intro);
+  if (text.details) node.querySelector('.section-head').append(element('p', copy.actionHint, 'muted'));
   const progress = element('p', '', 'muted');
   progress.setAttribute('role', 'status');
   const updateProgress = () => {
@@ -297,10 +396,13 @@ function buildAction(c, copy) {
   const list = element('ul', '', 'checklist');
   list.setAttribute('role', 'list');
   text.items.forEach(([title, body], index) => {
-    const item = element('li');
-    const label = element('label', '', 'check');
+    const item = element('li', '', 'check');
+    const heading = element('strong', title);
+    heading.id = `${page}-action-${index}`;
+
     const input = element('input');
     input.type = 'checkbox';
+    input.setAttribute('aria-labelledby', heading.id);
     input.checked = completedActions.has(index);
     input.addEventListener('change', () => {
       if (input.checked) completedActions.add(index);
@@ -308,10 +410,21 @@ function buildAction(c, copy) {
       savePreference(`${page}:actions`, [...completedActions].join(','));
       updateProgress();
     });
-    const content = element('span');
-    content.append(element('strong', title), element('span', body, 'check-body'));
-    label.append(input, content);
-    item.append(label);
+
+    const content = element('div', '', 'check-content');
+    const detail = text.details?.[index];
+    if (detail) {
+      const trigger = element('button', '', 'how-to-trigger');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.append(heading, element('span', `${copy.howTo} →`, 'how-to-cta'));
+      trigger.addEventListener('click', () => openHowTo(title, detail, copy, trigger));
+      content.append(trigger);
+    } else {
+      content.append(heading);
+    }
+    content.append(element('span', body, 'check-body'));
+    item.append(input, content);
     list.append(item);
   });
 

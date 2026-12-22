@@ -13,6 +13,8 @@ assets/                    CSS et JavaScript partagés
   guide.js                 Pages guides : menu de sections, simulateur, plan d'action
 entra-id/                  Index Microsoft Entra ID
   conditional-access/      Page guide
+  oauth2-obo/            Page guide avec simulateur pas à pas (assets/simulator.js)
+  oauth2-pkce/             Page guide avec simulateur pas à pas (assets/simulator.js)
 id-governance/             Index ID Governance
   entitlement-management/  Page guide
 global-secure-access/      Index Global Secure Access
@@ -29,7 +31,9 @@ Chaque sujet est un dossier avec une page d'index (ses cartes sont dans `assets/
 
 ## Pages guides
 
-Le menu en haut regroupe six sections : Vue d'ensemble, Comment ça marche, Risques, Simulation, Votre action et Sources. Le simulateur évalue des stratégies fictives définies dans `content.js` (conditions, exclusions, blocage, exigences) ; il est signalé comme une simulation et ne reproduit pas le comportement du produit. Les affirmations sur le produit proviennent des pages Microsoft Learn listées dans les sources.
+Le menu en haut regroupe six sections : Vue d'ensemble, Comment ça marche, Risques, Simulation, Votre action et Sources. Le simulateur évalue des stratégies fictives définies dans `content.js` (conditions, exclusions, blocage, exigences) ; il est signalé comme une simulation et ne reproduit pas le comportement du produit. Chaque élément de « Votre plan d'action » ouvre une boîte « Comment faire » : elle est décrite par `action.details[i]` (même index que `action.items[i]`) avec `steps`, `links` (chemins relatifs à `learn.microsoft.com/{fr-fr|en-us}/entra/`) et, en option, `facts`/`factsTitle` et `note`. `` `code` `` et `**gras**` sont pris en charge dans les textes. Les affirmations sur le produit proviennent des pages Microsoft Learn listées dans les sources.
+
+Une page peut remplacer le simulateur par le sien : si elle définit la fonction `buildCustomSimulation(c, copy)` dans un script chargé avant `guide.js`, le moteur l'appelle à la place du simulateur de décision. C'est le cas de `oauth2-obo/` et `oauth2-pkce/`, qui déroulent un flux OAuth 2.0 pas à pas avec des jetons fictifs non signés. Elles partagent le moteur `assets/flow.js` (boutons d'étapes, journal, jetons) ; chaque page n'écrit que ses étapes (`stepIds`, `outputFor`) et ses options. Dans `oauth2-pkce/`, seules les valeurs PKCE (`code_verifier`, `code_challenge`, `state`, `nonce`) sont réellement calculées dans le navigateur, avec un SHA-256 écrit à la main pour fonctionner aussi hors contexte sécurisé.
 
 ## Ajouter une page guide
 

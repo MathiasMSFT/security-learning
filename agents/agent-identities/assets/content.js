@@ -146,6 +146,103 @@ const guideContent = {
       intro: 'Six étapes pour démarrer avec les identités d’agent en limitant les risques. Cochez-les au fur et à mesure ; votre progression est enregistrée localement dans ce navigateur lorsque c’est possible.',
       progress: '{done} / {total} étapes cochées',
       note: 'Adaptez ces étapes à votre processus de changement et validez-les avec la documentation Microsoft Learn à jour avant tout déploiement en production.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'Partez de votre scénario dans la page **Choose an integration path** : un agent sur une plateforme prise en charge (Foundry, Copilot Studio…) utilise l’intégration de la plateforme ; sinon, choisissez agent cloud, flotte d’agents ou agent local sur un appareil.',
+            'Pour un agent que vous provisionnez vous-même, le tutoriel précise les approbations d’administrateur et les valeurs d’inscription à noter : organisez cette passation avant de coder.',
+            'Les canaux de création possibles sont le centre d’administration Microsoft Entra ou le portail Azure, Microsoft Graph, la CLI, PowerShell et l’infrastructure as code, les intégrations de produits Microsoft et l’expérience de consentement de Microsoft Entra ID. On les contrôle par les attributions de rôles et d’autorisations.',
+            'Rôles nécessaires : pour un blueprint via le portail ou la CLI, Agent ID Developer ou Agent ID Administrator ; pour une identité d’agent, Agent ID Developer, Agent ID Administrator ou AI Administrator ; pour un compte utilisateur d’agent, Agent ID Administrator ou User Administrator.',
+          ],
+          note: 'Ne créez pas un agent comme une simple inscription d’application ou un principal de service : passez par les canaux de création pris en charge pour qu’il soit suivi comme une identité d’agent.',
+          links: [
+            ['agent-id/choose-agent-integration-path', 'Choisir un parcours d’intégration pour un agent'],
+            ['agent-id/agent-id-creation-channels', 'Comment les identités d’agent sont-elles créées ?'],
+          ],
+        },
+        {
+          steps: [
+            'Définissez dans le blueprint les paramètres, les autorisations et les métadonnées avant de déployer, plutôt que de créer des principaux de service au coup par coup.',
+            'Choisissez le mode d’instance à la création (préversion) : mono-instance, une identité d’agent par blueprint et par tenant (obligatoire pour les clients publics sur appareil), ou multi-instance, plusieurs identités avec des autorisations et des cycles de vie séparés, comme une flotte. Le mode ne peut pas être modifié ensuite.',
+            'Donnez des identités distinctes aux agents gérés séparément. Plusieurs réplicas, processus ou sessions d’un même agent logique n’exigent pas à eux seuls de nouvelles identités.',
+            'Renseignez la description, les balises et l’éditeur vérifié du blueprint.',
+            'Les autorisations d’API déclarées sur un blueprint ne sont pas héritées automatiquement : l’héritage pour une flotte exige le consentement et la configuration des autorisations héritables.',
+          ],
+          links: [
+            ['agent-id/best-practices-agent-id', 'Bonnes pratiques pour Microsoft Entra Agent ID'],
+            ['agent-id/agent-blueprint', 'Modèles d’identité d’agent (blueprints)'],
+            ['agent-id/how-to-plan-agent-identity-architecture', 'Planifier votre architecture d’identités d’agent'],
+          ],
+        },
+        {
+          steps: [
+            'Chaque blueprint et chaque identité d’agent doit avoir au moins un sponsor ; les propriétaires (owners) sont facultatifs.',
+            'Un sponsor peut être un utilisateur (invités compris) ou un groupe à appartenance dynamique (sécurité ou Microsoft 365), ou un groupe Microsoft 365 à appartenance attribuée. Les groupes affectables à des rôles et les groupes de sécurité à appartenance attribuée ne sont pas autorisés.',
+            'Un propriétaire peut être un utilisateur (invités compris) ou un principal de service ; les groupes ne sont pas pris en charge.',
+            'Le sponsor est responsable de l’objectif et du cycle de vie de l’agent (revues d’accès, conservation) sans accès administratif technique ; le propriétaire gère la configuration et les informations d’identification.',
+            'Vérifiez régulièrement ces attributions, surtout quand une personne change de poste ou quitte l’organisation, pour assurer la succession.',
+          ],
+          links: [
+            ['agent-id/agent-owners-sponsors-managers', 'Propriétaires, sponsors et responsables'],
+            ['id-governance/agent-sponsor-tasks', 'Tâches des sponsors d’agents'],
+          ],
+        },
+        {
+          steps: [
+            'Vérifiez les prérequis : vos agents utilisent des identités d’agent (ou des principaux de service), et vous avez ou pouvez créer un catalogue pour contenir les ressources.',
+            'Connectez-vous au centre d’administration Microsoft Entra avec au moins le rôle Identity Governance Administrator (Global Administrator pour ajouter des autorisations d’API ou des rôles d’annuaire).',
+            'Allez dans **ID Governance** > **Entitlement management** > **Access packages** > **New access package**.',
+            'Onglet **Basics** : nom, description et catalogue. Onglet **Resource roles** : groupes de sécurité, rôles d’annuaire ou autorisations d’API. N’ajoutez ni rôles d’application, ni rôles SAP, ni rôles de site SharePoint Online.',
+            'Onglet **Requests** : choisissez **For users, service principals, and agent identities in your directory** puis **All agents**, et réglez les étapes d’approbation.',
+            'Onglet **Lifecycle** : indiquez la durée avant expiration de l’affectation, puis **Review + create**.',
+          ],
+          note: 'Ces fonctionnalités exigent une licence adaptée (Microsoft 365 E7, ou Microsoft Agent 365 avec au moins Microsoft Entra P1 ou Microsoft 365 E3). Ajouter des autorisations d’API ou des rôles d’annuaire marque le catalogue comme privilégié.',
+          links: [
+            ['agent-id/agent-access-packages', 'Packages d’accès pour les identités d’agent'],
+            ['id-governance/agent-id-governance-overview', 'Gouverner les identités et accès des agents'],
+          ],
+        },
+        {
+          steps: [
+            'Identifiez le modèle d’accès de l’agent : délégué (stratégie sur les utilisateurs et groupes), autonome (identité d’agent ou blueprint) ou compte utilisateur d’agent. Créez une stratégie par sujet de jeton utilisé.',
+            'Prérequis : une licence adaptée (Microsoft 365 E7, ou Microsoft Agent 365 avec au moins Microsoft Entra P1 ou Microsoft 365 E3), le rôle Conditional Access Administrator et au moins une identité d’agent dans le tenant.',
+            'Allez dans **Entra ID** > **Conditional Access** > **Policies** > **New policy** et nommez la stratégie.',
+            'Sous **Assignments**, sélectionnez **Users, agents (Preview) or workload identities**, puis **Agents**, et choisissez **All agent identities**, **All agent users (Preview)**, **Select agent identities** ou **Select agent users (Preview)**.',
+            'Sous **Target resources**, choisissez **All agent resources**, **All resources** ou **Select resources** (la ressource doit avoir une application d’entreprise dans votre tenant).',
+            'Configurez les conditions et les contrôles d’accès pris en charge pour ce sujet de jeton.',
+          ],
+          note: 'Cibler un blueprint couvre automatiquement toutes les identités d’agent qui en dérivent, y compris celles ajoutées plus tard. Les stratégies qui ciblent tous les utilisateurs n’incluent pas les comptes utilisateurs d’agent.',
+          links: [
+            ['identity/conditional-access/howto-target-agent-identities', 'Cibler des agents dans les stratégies d’accès conditionnel'],
+            ['identity/conditional-access/policy-autonomous-agents', 'Sécuriser les agents autonomes'],
+            ['identity/conditional-access/policy-agent-user', 'Sécuriser les agents qui agissent comme des utilisateurs'],
+          ],
+        },
+        {
+          steps: [
+            'Toutes les créations d’identités d’agent sont enregistrées dans les journaux d’audit Microsoft Entra : ils permettent de savoir par quel canal un blueprint, un principal de blueprint, une identité d’agent ou un compte utilisateur d’agent a été créé.',
+            'Pour détecter les nouvelles créations, abonnez-vous aux événements d’audit en filtrant sur le type d’objet d’identité d’agent et les opérations de création.',
+            'Reconnaissez un événement d’agent avec la propriété `agentType`, présente sur `initiatedBy`, `performedBy` et `targetResources` : une valeur autre que `notAgentic` indique qu’un agent est concerné.',
+            'Reliez une identité d’agent à son blueprint avec la propriété `blueprintId`, l’ID d’objet du blueprint.',
+            'Pour les connexions, allez dans **Entra ID** > **Monitoring & health** > **Sign-in logs** (au moins le rôle Reports Reader) et filtrez avec **Agent type** (**Agent ID user**, **Agent Identity**, **Agent Identity Blueprint**, **Not Agentic**) ou **Is Agent**.',
+            'Pour faire l’inventaire de toutes les identités d’agent, interrogez les API Microsoft Graph par type d’objet.',
+          ],
+          factsTitle: 'Comment une action apparaît dans les journaux d’audit',
+          facts: [
+            'Création d’un compte utilisateur d’agent : activité « Add user » (`agentIDuser`).',
+            'Création d’une identité d’agent : activité « Add service principal » (`agenticAppInstance`).',
+            'Ajout d’un blueprint : activité « Add application » (`agenticApp`).',
+            'Suppression d’un blueprint : « Delete application » (`agenticApp`) ; suppression d’une identité d’agent : « Delete service principal » (`agenticAppInstance`).',
+            'Mise à jour : « Update application » pour un blueprint, « Update service principal » pour une identité d’agent.',
+          ],
+          note: 'Les authentifications des agents sont journalisées dans Microsoft Entra ID comme émanant d’agents IA, et les identités d’agent apparaissent dans l’onglet Agent identities du centre d’administration Microsoft Entra. Pour recevoir les valeurs `agentIdentityBlueprintPrincipal` et `agentIDuser` dans les réponses Microsoft Graph, ajoutez l’en-tête `Prefer: include-unknown-enum-members`.',
+          links: [
+            ['agent-id/agent-id-creation-channels', 'Comment les identités d’agent sont-elles créées ? (audit et surveillance)'],
+            ['agent-id/sign-in-audit-logs-agents', 'Journaux Microsoft Entra Agent ID'],
+          ],
+        },
+      ],
       items: [
         ['Choisissez le canal de création et le parcours d’intégration', 'Décidez comment l’agent est créé (canaux de création pris en charge) et suivez le parcours d’intégration adapté à sa plateforme et à son hébergement.'],
         ['Planifiez les modèles d’abord', 'Définissez les paramètres, autorisations et métadonnées dans le modèle dès le départ. Donnez des identités distinctes aux agents gérés séparément ; plusieurs réplicas ou sessions du même agent logique n’exigent pas à eux seuls de nouvelles identités.'],
@@ -272,6 +369,103 @@ const guideContent = {
       intro: 'Six steps to get started with agent identities while limiting risk. Check them off as you go; your progress is saved locally in this browser when possible.',
       progress: '{done} / {total} steps checked',
       note: 'Adapt these steps to your change process, and validate them against the current Microsoft Learn documentation before any production rollout.',
+      // Same order as `items`: what the "How to" box shows for each action.
+      details: [
+        {
+          steps: [
+            'Start from your scenario on the **Choose an integration path** page: an agent on a supported platform (Foundry, Copilot Studio…) uses the platform’s integration; otherwise choose cloud agent, agent fleet, or local agent on a device.',
+            'For an agent you provision yourself, the tutorial states the administrator approvals and registration values to record: arrange that handoff before coding.',
+            'The possible creation channels are the Microsoft Entra admin center or Azure portal, Microsoft Graph, CLI, PowerShell and infrastructure as code, Microsoft product integrations, and the Microsoft Entra ID consent experience. You control them through role and permission assignments.',
+            'Roles needed: for a blueprint through the portal or CLI, Agent ID Developer or Agent ID Administrator; for an agent identity, Agent ID Developer, Agent ID Administrator, or AI Administrator; for an agent’s user account, Agent ID Administrator or User Administrator.',
+          ],
+          note: 'Don’t create an agent as a plain app registration or service principal: use the supported creation channels so it’s tracked as an agent identity.',
+          links: [
+            ['agent-id/choose-agent-integration-path', 'Choose an integration path for an agent'],
+            ['agent-id/agent-id-creation-channels', 'How are agent identities created?'],
+          ],
+        },
+        {
+          steps: [
+            'Define settings, permissions, and metadata in the blueprint before deploying, rather than creating ad-hoc service principals.',
+            'Choose the instance mode at creation (preview): single-instance, one agent identity per blueprint per tenant (required for public clients on devices), or multi-instance, several identities with separate permissions and lifecycles, like a fleet. The mode can’t be changed afterwards.',
+            'Give separately managed agents distinct identities. Multiple replicas, processes, or sessions of the same logical agent don’t by themselves require new identities.',
+            'Fill in the blueprint’s description, tags, and verified publisher.',
+            'API permissions declared on a blueprint aren’t automatically inherited: fleet inheritance requires consent and configuration of inheritable permissions.',
+          ],
+          links: [
+            ['agent-id/best-practices-agent-id', 'Best practices for Microsoft Entra Agent ID'],
+            ['agent-id/agent-blueprint', 'Agent identity blueprints'],
+            ['agent-id/how-to-plan-agent-identity-architecture', 'Plan your agent identity architecture'],
+          ],
+        },
+        {
+          steps: [
+            'Every blueprint and agent identity must have at least one sponsor; owners are optional.',
+            'A sponsor can be a user (guests included) or a dynamic membership group (security or Microsoft 365), or an assigned membership Microsoft 365 group. Role-assignable groups and assigned membership security groups aren’t allowed.',
+            'An owner can be a user (guests included) or a service principal; groups aren’t supported.',
+            'The sponsor is accountable for the agent’s purpose and lifecycle (access reviews, retention) without technical administrative access; the owner handles configuration and credentials.',
+            'Check these assignments regularly, especially when someone moves or leaves the organization, to ensure succession.',
+          ],
+          links: [
+            ['agent-id/agent-owners-sponsors-managers', 'Owners, sponsors, and managers'],
+            ['id-governance/agent-sponsor-tasks', 'Agent sponsor tasks'],
+          ],
+        },
+        {
+          steps: [
+            'Check the prerequisites: your agents use agent identities (or service principals), and you have or can create a catalog to hold the resources.',
+            'Sign in to the Microsoft Entra admin center as at least an Identity Governance Administrator (Global Administrator to add API permissions or directory roles).',
+            'Go to **ID Governance** > **Entitlement management** > **Access packages** > **New access package**.',
+            '**Basics** tab: name, description, and catalog. **Resource roles** tab: security groups, directory roles, or API permissions. Don’t add application roles, SAP roles, or SharePoint Online site roles.',
+            '**Requests** tab: choose **For users, service principals, and agent identities in your directory** then **All agents**, and set the approval stages.',
+            '**Lifecycle** tab: set how long the assignment lasts before it expires, then **Review + create**.',
+          ],
+          note: 'These capabilities require a suitable license (Microsoft 365 E7, or Microsoft Agent 365 with at least Microsoft Entra P1 or Microsoft 365 E3). Adding API permissions or directory roles marks the catalog as privileged.',
+          links: [
+            ['agent-id/agent-access-packages', 'Access packages for agent identities'],
+            ['id-governance/agent-id-governance-overview', 'Governing agent identities and access'],
+          ],
+        },
+        {
+          steps: [
+            'Identify the agent’s access pattern: delegated (policy on users and groups), autonomous (agent identity or blueprint), or agent’s user account. Create one policy per token subject it uses.',
+            'Prerequisites: a suitable license (Microsoft 365 E7, or Microsoft Agent 365 with at least Microsoft Entra P1 or Microsoft 365 E3), the Conditional Access Administrator role, and at least one agent identity in the tenant.',
+            'Go to **Entra ID** > **Conditional Access** > **Policies** > **New policy** and name the policy.',
+            'Under **Assignments**, select **Users, agents (Preview) or workload identities**, then **Agents**, and choose **All agent identities**, **All agent users (Preview)**, **Select agent identities**, or **Select agent users (Preview)**.',
+            'Under **Target resources**, choose **All agent resources**, **All resources**, or **Select resources** (the resource must have an enterprise application in your tenant).',
+            'Configure the conditions and access controls supported for that token subject.',
+          ],
+          note: 'Targeting a blueprint automatically covers all agent identities derived from it, including ones added later. Policies that target all users don’t include agent’s user accounts.',
+          links: [
+            ['identity/conditional-access/howto-target-agent-identities', 'Target agents in Conditional Access policies'],
+            ['identity/conditional-access/policy-autonomous-agents', 'Secure autonomous agents'],
+            ['identity/conditional-access/policy-agent-user', 'Secure agents that act as users'],
+          ],
+        },
+        {
+          steps: [
+            'All agent identity creations are recorded in Microsoft Entra audit logs: they let you determine which channel was used to create a blueprint, blueprint principal, agent identity, or agent’s user account.',
+            'To detect new creations, subscribe to audit events, filtering on the agent identity object type and creation operations.',
+            'Recognize an agent event with the `agentType` property, present on `initiatedBy`, `performedBy`, and `targetResources`: a value other than `notAgentic` indicates agent involvement.',
+            'Correlate an agent identity back to its blueprint with the `blueprintId` property, the blueprint’s object ID.',
+            'For sign-ins, go to **Entra ID** > **Monitoring & health** > **Sign-in logs** (at least the Reports Reader role) and filter with **Agent type** (**Agent ID user**, **Agent Identity**, **Agent Identity Blueprint**, **Not Agentic**) or **Is Agent**.',
+            'To inventory all agent identities, query the Microsoft Graph APIs by object type.',
+          ],
+          factsTitle: 'How an action appears in the audit logs',
+          facts: [
+            'Creating an agent’s user account: “Add user” activity (`agentIDuser`).',
+            'Creating an agent identity: “Add service principal” activity (`agenticAppInstance`).',
+            'Adding a blueprint: “Add application” activity (`agenticApp`).',
+            'Deleting a blueprint: “Delete application” (`agenticApp`); deleting an agent identity: “Delete service principal” (`agenticAppInstance`).',
+            'Updating: “Update application” for a blueprint, “Update service principal” for an agent identity.',
+          ],
+          note: 'Agent authentications are logged in Microsoft Entra ID as AI agents, and agent identities appear in the Agent identities tab of the Microsoft Entra admin center. To receive the `agentIdentityBlueprintPrincipal` and `agentIDuser` values in Microsoft Graph responses, add the `Prefer: include-unknown-enum-members` header.',
+          links: [
+            ['agent-id/agent-id-creation-channels', 'How are agent identities created? (auditing and monitoring)'],
+            ['agent-id/sign-in-audit-logs-agents', 'Microsoft Entra Agent ID logs'],
+          ],
+        },
+      ],
       items: [
         ['Choose the creation channel and integration path', 'Decide how the agent is created (supported creation channels) and follow the integration path that matches its platform and hosting.'],
         ['Plan blueprints first', 'Define settings, permissions, and metadata in the blueprint up front. Give separately managed agents distinct identities; multiple replicas or sessions of the same logical agent don’t by themselves require new identities.'],

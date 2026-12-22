@@ -24,6 +24,11 @@ const ui = {
     runSimulation: 'Lancer la simulation',
     seeHow: 'Voir comment ça marche',
     startAction: 'Passer à l’action',
+    howTo: 'Comment faire',
+    close: 'Fermer',
+    stepsHeading: 'Étapes',
+    docsHeading: 'Documentation Microsoft Learn',
+    actionHint: 'Sélectionnez le titre d’une étape pour voir comment la réaliser.',
   },
   en: {
     skip: 'Skip to content',
@@ -48,6 +53,11 @@ const ui = {
     runSimulation: 'Run the simulation',
     seeHow: 'See how it works',
     startAction: 'Take action',
+    howTo: 'How to',
+    close: 'Close',
+    stepsHeading: 'Steps',
+    docsHeading: 'Microsoft Learn documentation',
+    actionHint: 'Select a step’s title to see how to carry it out.',
   },
 };
 

@@ -24,7 +24,7 @@ function renderPage(copy) {
   items.forEach((item, index) => {
     const listItem = element('li');
     const card = link('', item.href, 'card');
-    const title = element('h3', item.title);
+    const title = element('h3', item.titles?.[language] ?? item.title);
     title.id = `card-${index}`;
     card.setAttribute('aria-labelledby', title.id);
     card.append(
