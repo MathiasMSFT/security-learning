@@ -10,6 +10,8 @@ const ui = {
     description: 'Notes et décryptages sur les identités, l’accès réseau et les agents IA dans l’écosystème Microsoft Security.',
     topics: 'Sujets',
     explore: 'Ouvrir le dossier',
+    apps: 'Applications',
+    openApp: 'Ouvrir l’application',
     footer: 'Notes techniques indépendantes, fondées sur la documentation publique de Microsoft.',
     back: 'Retour en haut',
     sectionsNav: 'Sections de la page',
@@ -39,6 +41,8 @@ const ui = {
     description: 'Technical notes on identity, network access, and AI agents in the Microsoft Security ecosystem.',
     topics: 'Topics',
     explore: 'Open the folder',
+    apps: 'Applications',
+    openApp: 'Open the app',
     footer: 'Independent technical notes based on public Microsoft documentation.',
     back: 'Back to top',
     sectionsNav: 'Page sections',
@@ -97,5 +101,16 @@ const topics = [
     tags: 'Value / Scenarios',
     fr: 'Des scénarios concrets qui montrent la valeur de chaque solution, avec les preuves à présenter.',
     en: 'Concrete scenarios that show the value of each solution, with the evidence to present.',
+  },
+];
+
+// Each application is a standalone page in apps/<id>/index.html, opened from the home page.
+const apps = [
+  {
+    id: 'secure-workforce-tenant',
+    title: 'Secure Workforce tenant',
+    tags: 'Tracker / Entra Workforce',
+    fr: 'Suivi interactif de 154 contrôles pour sécuriser un tenant Microsoft Entra Workforce, avec statuts, tags, export JSON/CSV et liens Microsoft Learn.',
+    en: 'Interactive tracker of 154 controls to secure a Microsoft Entra Workforce tenant, with statuses, tags, JSON/CSV export, and Microsoft Learn links.',
   },
 ];

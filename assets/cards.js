@@ -1,6 +1,26 @@
 'use strict';
 
-// Renders a grid of cards: the topics on the home page, or `pageCards` on a hub page.
+// Fills a grid with cards; `cta` is the label shown at the bottom of each card.
+function fillGrid(grid, items, cta, idPrefix) {
+  grid.replaceChildren();
+  items.forEach((item, index) => {
+    const listItem = element('li');
+    const card = link('', item.href, 'card');
+    const title = element('h3', item.titles?.[language] ?? item.title);
+    title.id = `${idPrefix}-${index}`;
+    card.setAttribute('aria-labelledby', title.id);
+    card.append(
+      element('p', item.tags, 'eyebrow'),
+      title,
+      element('p', item[language], 'muted'),
+      element('p', `${cta} →`, 'card-cta'),
+    );
+    listItem.append(card);
+    grid.append(listItem);
+  });
+}
+
+// Renders a grid of cards: the topics (and applications) on the home page, or `pageCards` on a hub page.
 function renderPage(copy) {
   const hub = typeof pageCopy === 'undefined' ? null : pageCopy[language];
   const items = typeof pageCards === 'undefined'
@@ -19,22 +39,12 @@ function renderPage(copy) {
     metaDescription.content = copy.description;
   }
 
-  const grid = document.querySelector('.topic-grid');
-  grid.replaceChildren();
-  items.forEach((item, index) => {
-    const listItem = element('li');
-    const card = link('', item.href, 'card');
-    const title = element('h3', item.titles?.[language] ?? item.title);
-    title.id = `card-${index}`;
-    card.setAttribute('aria-labelledby', title.id);
-    card.append(
-      element('p', item.tags, 'eyebrow'),
-      title,
-      element('p', item[language], 'muted'),
-      element('p', `${hub ? hub.cta : copy.explore} →`, 'card-cta'),
-    );
-    listItem.append(card);
-    grid.append(listItem);
-  });
-  document.querySelector('.catalog').hidden = false;
+  fillGrid(document.querySelector('.topic-grid'), items, hub ? hub.cta : copy.explore, 'card');
+
+  const appsGrid = document.querySelector('#apps-grid');
+  if (appsGrid) {
+    document.querySelector('#apps-title').textContent = copy.apps;
+    fillGrid(appsGrid, apps.map(app => ({ ...app, href: `${base}apps/${app.id}/index.html` })), copy.openApp, 'app');
+  }
+  document.querySelectorAll('.catalog').forEach(section => { section.hidden = false; });
 }

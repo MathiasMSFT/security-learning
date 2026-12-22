@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html 404.html _site/
-          cp -R assets entra-id id-governance global-secure-access agents _site/
+          cp -R assets entra-id id-governance global-secure-access agents apps _site/
       - name: Build Use Cases (mkdocs build --strict)
         run: mkdocs build --strict -f use-cases/mkdocs.yml -d "$GITHUB_WORKSPACE/_site/use-cases"
       - name: Upload Pages artifact

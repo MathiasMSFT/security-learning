@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Workforce | Suivi de s&eacute;curisation</title>
+  <style>
+    :root { --ink: #202720; --muted: #59645c; --paper: #fff; --ground: #f3f5f3; --line: #d7dfd8; --green: #146341; --tint: #e8f3ec; --accent: #bc4335; --amber: #8a570b; --radius: 6px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--ground); font-family: "Bahnschrift", "Aptos", sans-serif; font-size: 15px; line-height: 1.55; letter-spacing: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, select, input, textarea { border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    button { cursor: pointer; min-height: 40px; padding: 8px 14px; font-weight: 600; }
+    button:hover { border-color: var(--green); background: var(--tint); }
+    button.primary { background: var(--green); border-color: var(--green); color: white; }
+    button.primary:hover { background: #0d4c30; }
+    button.danger { color: var(--accent); }
+    a { color: var(--green); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #bf571c; outline-offset: 3px; }
+    input:not([type="checkbox"]), select, textarea { padding: 9px 11px; width: 100%; min-width: 0; }
+    input[type="checkbox"] { accent-color: var(--green); width: 21px; height: 21px; margin: 3px 0; flex: 0 0 21px; cursor: pointer; }
+    textarea { resize: vertical; min-height: 90px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-family: "Bahnschrift", "Aptos", sans-serif; font-size: 32px; line-height: 1.2; font-weight: 650; }
+    h2 { font-size: 21px; line-height: 1.35; }
+    h3 { font-size: 16px; }
+    label.field { display: grid; gap: 5px; font-size: 13px; color: var(--muted); min-width: 0; }
+    .skip { position: absolute; top: -70px; left: 12px; z-index: 10; padding: 12px; background: white; }
+    .skip:focus { top: 8px; }
+    .masthead { border-bottom: 1px solid var(--line); background: white; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .language-picker { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+    .language-picker select { width: auto; min-width: 125px; padding: 7px 30px 7px 10px; }
+    .version-badge { color: var(--muted); font-size: 12px; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .version-badge:hover { color: var(--ink); border-color: var(--ink); }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 650; font-size: 16px; }
+    .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; background: var(--green); color: white; border-radius: 4px; font-size: 18px; }
+    .masthead small { color: var(--muted); }
+    .workspace { display: grid; grid-template-columns: 238px minmax(0, 1fr); max-width: 1640px; margin: auto; }
+    aside { border-right: 1px solid var(--line); padding: 27px 18px; }
+    .sidebar-inner { position: sticky; top: 24px; }
+    .eyebrow { font-size: 12px; font-weight: 650; text-transform: uppercase; color: var(--muted); }
+    nav { display: grid; gap: 4px; margin: 13px 0 25px; }
+    nav button { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; border: 0; border-radius: 4px; background: transparent; font-size: 14px; font-weight: 400; padding: 10px; width: 100%; }
+    nav button[aria-current="true"] { background: #dfece3; color: #0d5131; font-weight: 650; }
+    .nav-count { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sidebar-footer { border-top: 1px solid var(--line); padding: 20px 10px; display: grid; gap: 12px; font-size: 13px; }
+    .sidebar-footer p { color: var(--muted); font-size: 12px; }
+    main { min-width: 0; padding: 30px 38px 60px; }
+    .intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .intro .eyebrow { margin-bottom: 8px; color: var(--green); }
+    .subtitle { color: var(--muted); margin-top: 9px; }
+    .actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .summary { display: grid; grid-template-columns: 136px 1fr 1fr 1fr; gap: 25px; align-items: center; border-block: 1px solid var(--line); padding: 22px 0; margin: 25px 0 20px; background-image: linear-gradient(90deg, transparent 99%, #dde5de66 99%); background-size: 24px 100%; }
+    .ring { position: relative; width: 120px; height: 120px; }
+    canvas { width: 120px; height: 120px; display: block; }
+    .ring-number { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; pointer-events: none; }
+    .ring-number strong { font-size: 27px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .ring-number span { font-size: 11px; color: var(--muted); }
+    .stat strong { display: block; font-size: 28px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .stat.done strong { color: var(--green); }
+    .stat.ongoing strong { color: var(--amber); }
+    .project { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .save-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    #save-status[data-error="true"] { color: #a32b21; font-weight: 650; }
+    .toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) repeat(4, minmax(125px, 160px)) auto; align-items: end; gap: 12px; margin: 28px 0 20px; }
+    .toolbar button { min-height: 43px; }
+    .results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    #result-count { font-size: 13px; color: var(--muted); }
+    .phase { border-top: 2px solid var(--line); background: white; margin-bottom: 18px; }
+    .phase > summary { display: flex; align-items: center; gap: 13px; padding: 18px 16px; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .phase > summary::before { content: "+"; font-size: 24px; width: 18px; flex: 0 0 18px; line-height: 1; color: var(--green); }
+    .phase[open] > summary::before { content: "\2212"; }
+    .phase-title { flex: 1; min-width: 0; }
+    .phase-title span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .phase-progress { width: 104px; flex-shrink: 0; text-align: right; font-size: 12px; color: var(--muted); }
+    progress { display: block; width: 100%; height: 5px; margin-top: 7px; border: 0; border-radius: 0; accent-color: var(--green); background: var(--line); }
+    progress::-webkit-progress-bar { background: var(--line); }
+    progress::-webkit-progress-value { background: var(--green); }
+    progress::-moz-progress-bar { background: var(--green); }
+    .phase-note { margin: 0 16px 12px 47px; padding-left: 11px; border-left: 3px solid #b8cdbc; color: var(--muted); font-size: 13px; }
+    .task { border-top: 1px solid #e7ece8; padding: 16px; break-inside: avoid; }
+    .task-line { display: flex; align-items: flex-start; gap: 13px; }
+    .task-label { flex: 1; min-width: 0; cursor: pointer; font-size: 14px; overflow-wrap: anywhere; }
+    .task-id { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+    .task-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; max-width: 310px; }
+    .tag { padding: 2px 7px; border: 1px solid var(--line); border-radius: 3px; font-size: 10px; line-height: 1.4; white-space: nowrap; }
+    .tag-priority { color: #7a2e26; border-color: #d7a49d; background: #fff2f0; }
+    .tag-criticity { color: #6c4c0d; border-color: #ddc58f; background: #fff8e5; }
+    .tag-impact { color: #20527a; border-color: #a9c5dc; background: #eef7fd; }
+    .task[data-status="done"] .task-label { color: #345b40; }
+    .task[data-status="na"] { background: #f8f9f8; }
+    .badge { flex-shrink: 0; padding: 2px 7px; border-radius: 3px; background: #eef1ee; color: #576058; font-size: 11px; margin-top: 4px; }
+    .task[data-status="done"] .badge { background: var(--tint); color: var(--green); }
+    .task[data-status="doing"] .badge { background: #fff0cf; color: #775009; }
+    .task-details { margin: 8px 0 0 34px; }
+    .task-details > summary { cursor: pointer; color: var(--muted); font-size: 12px; width: fit-content; }
+    .detail-content { padding: 13px 0 2px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .tag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .detail-content .hint { font-size: 13px; margin-bottom: 13px; color: var(--muted); }
+    .learn-references { border-left: 3px solid var(--green); padding-left: 11px; margin-bottom: 16px; font-size: 13px; overflow-wrap: anywhere; }
+    .learn-references strong { display: block; margin-bottom: 4px; }
+    .learn-references ul { margin: 0; padding-left: 18px; }
+    .learn-references li + li { margin-top: 4px; }
+    .completed-at { color: var(--green); font-size: 12px; margin-top: 8px; }
+    .empty { padding: 45px 15px; border-block: 1px solid var(--line); text-align: center; color: var(--muted); }
+    .empty strong { display: block; color: var(--ink); margin-bottom: 6px; }
+    .footnote { margin-top: 23px; color: var(--muted); font-size: 12px; }
+    dialog { border: 1px solid var(--line); border-radius: 8px; padding: 26px; width: min(460px, calc(100% - 32px)); color: var(--ink); }
+    dialog::backdrop { background: #18271c66; }
+    dialog p { margin: 12px 0 22px; color: var(--muted); }
+    dialog .actions { justify-content: flex-end; }
+    .custom-task-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+    #notice { margin-top: 14px; color: var(--green); font-size: 13px; }
+    #notice.error { color: #a32b21; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) { main { animation: arrive .3s ease-out; } @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } } }
+    @media (max-width: 1050px) { main { padding: 26px 22px; } .workspace { grid-template-columns: 210px minmax(0, 1fr); } .summary { gap: 15px; } .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .toolbar .search-field, .toolbar button { grid-column: 1 / -1; } .toolbar button { justify-self: start; } }
+    @media (max-width: 760px) {
+      .masthead { padding: 12px 18px; } .workspace { display: block; } aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 18px; }
+        .language-picker { margin-left: auto; }
+      .sidebar-inner { position: static; } aside .eyebrow, .sidebar-footer { display: none; } nav { display: flex; overflow-x: auto; margin: 0; gap: 6px; padding-bottom: 5px; } nav button { width: auto; flex-shrink: 0; padding: 8px 11px; }
+      main { padding: 23px 18px 40px; } h1 { font-size: 28px; } .intro { gap: 18px; } .summary { grid-template-columns: 116px 1fr; gap: 18px; } .ring { grid-row: span 2; } .summary .stat:last-child { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; display: flex; align-items: baseline; gap: 9px; }
+      .project { grid-template-columns: 1fr; } .toolbar { grid-template-columns: 1fr; } .toolbar .search-field, .toolbar button { grid-column: auto; } .detail-grid, .tag-grid { grid-template-columns: 1fr; }
+      .phase > summary { padding: 15px 10px; gap: 10px; } .phase-progress { width: 65px; } .phase-title h3 { font-size: 15px; } .phase-note { margin-left: 38px; }
+      .task { padding: 14px 10px; } .task-line { flex-wrap: wrap; gap: 10px; } .task-label { flex-basis: calc(100% - 32px); } .task-tags { justify-content: flex-start; max-width: none; margin-left: 31px; } .badge { margin-left: 31px; } .task-details { margin-left: 31px; } .results-heading { flex-wrap: wrap; } .actions button { font-size: 13px; }
+    }
+    @media print {
+      body { background: white; font-size: 11px; } .masthead { padding: 0 0 12px; } .workspace { display: block; } aside, .actions, .toolbar, .save-line, #notice, .skip, dialog, .task-details > summary, .footnote a { display: none !important; }
+      main { padding: 15px 0; } h1 { font-size: 24px; } .summary { margin: 15px 0; padding: 12px 0; background: none; } .project { margin-bottom: 20px; }
+      .phase { border-top: 2px solid #777; } .phase > summary { break-after: avoid; padding: 12px 0; } .phase > summary::before { display: none; } .task { padding: 10px 0; } .phase-note { margin-left: 0; }
+      input, textarea, select { border: 0 !important; padding: 0 !important; appearance: none; } textarea { resize: none; min-height: 30px; } .detail-content { padding-top: 5px; } .detail-grid { margin-bottom: 5px; } .badge { border: 1px solid #aaa; } .footnote { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au suivi</a>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">W</span> Workforce <span style="color:var(--muted);font-weight:400">/ S&eacute;curit&eacute; identit&eacute;</span></div>
+    <div class="language-picker"><label id="language-label" for="language-selector">Langue / Language</label><select id="language-selector" aria-label="Langue / Language"><option value="fr">Français</option><option value="en">English</option></select></div>
+    <small id="masthead-caption">Plan de sécurisation · 30 jours</small>
+    <a id="plan-version" class="version-badge" href="README.md#historique-des-versions" target="_blank" rel="noopener">Version 2026.10.1</a>
+  </header>
+  <div class="workspace">
+    <aside id="sidebar" aria-label="Phases du plan">
+      <div class="sidebar-inner">
+        <div id="roadmap-title" class="eyebrow">Feuille de route</div>
+        <nav id="navigation" aria-label="Sujets"></nav>
+        <div class="sidebar-footer">
+          <a id="reference-plan" href="README.md" target="_blank" rel="noopener">Plan de référence</a>
+          <button id="reset" class="danger" type="button">R&eacute;initialiser le suivi</button>
+          <p id="declarative-note">Suivi déclaratif. Aucune modification du tenant.</p>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <section aria-labelledby="page-title">
+        <div class="intro">
+          <div><p class="eyebrow">Microsoft Entra</p><h1 id="page-title">Sécurisation Workforce</h1><p id="page-subtitle" class="subtitle">Revue des contrôles et plan d’action client.</p></div>
+          <div id="top-actions" class="actions" aria-label="Gestion du suivi">
+            <button id="import" type="button">Importer</button>
+            <button id="export" class="primary" type="button">Exporter</button>
+            <button id="export-csv" type="button">Exporter CSV</button>
+            <button id="print" type="button">Imprimer</button>
+          </div>
+        </div>
+        <div id="summary" class="summary" aria-label="Avancement global">
+          <div class="ring"><canvas id="chart" width="240" height="240" role="img" aria-label="Avancement"></canvas><div class="ring-number"><strong id="percentage">0 %</strong><span id="applicable-label">des sujets applicables</span></div></div>
+          <div class="stat done"><strong id="done-count">0</strong><span id="done-label">Sujets traités</span></div>
+          <div class="stat ongoing"><strong id="doing-count">0</strong><span id="doing-label">En cours</span></div>
+          <div class="stat"><strong id="remaining-count">0</strong><span id="todo-label">À traiter</span></div>
+        </div>
+        <div class="project">
+          <label class="field" for="organization"><span id="organization-label">Organisation / tenant</span><input id="organization" maxlength="200" autocomplete="off" placeholder="Nom de l’organisation"></label>
+          <label class="field" for="coordinator"><span id="coordinator-label">Responsable du suivi</span><input id="coordinator" maxlength="200" autocomplete="off" placeholder="Nom ou équipe"></label>
+        </div>
+        <div class="save-line"><span id="save-status" role="status" aria-live="polite">Sauvegarde locale</span><span id="na-count">0 non applicable</span></div>
+        <p id="notice" role="status" aria-live="polite" hidden></p>
+      </section>
+      <section aria-labelledby="list-title">
+        <div class="toolbar">
+          <label class="field search-field" for="search"><span id="search-label">Rechercher</span><input id="search" type="search" placeholder="Sujet, responsable, note, CA-001…" autocomplete="off"></label>
+          <label class="field" for="status-filter"><span id="status-label">Statut</span><select id="status-filter"><option value="all">Tous les statuts</option><option value="todo">À traiter</option><option value="doing">En cours</option><option value="done">Traité</option><option value="na">Non applicable</option></select></label>
+          <label class="field" for="priority-filter"><span id="priority-filter-label">Priorité</span><select id="priority-filter"></select></label>
+          <label class="field" for="criticity-filter"><span id="criticity-filter-label">Criticité</span><select id="criticity-filter"></select></label>
+          <label class="field" for="impact-filter"><span id="impact-filter-label">Impact</span><select id="impact-filter"></select></label>
+          <button id="expand" type="button" aria-expanded="false">D&eacute;plier les phases</button>
+        </div>
+        <div class="results-heading"><h2 id="list-title">Tous les sujets</h2><span id="result-count" aria-live="polite"></span></div>
+        <div id="checklist"></div>
+        <div id="empty" class="empty" hidden><strong id="empty-title">Aucun sujet ne correspond.</strong><button id="clear-filters" type="button">Effacer les filtres</button></div>
+      </section>
+      <p class="footnote"><span id="footnote-copy">Avancement déclaré, hors sujets non applicables. Ce suivi ne constitue pas une certification de sécurité. Les sources Microsoft Learn documentent les recommandations et les fonctionnalités ; les choix de périmètre, les exceptions et les échéances restent à adapter à votre contexte.</span> <a id="full-plan" href="README.md" target="_blank" rel="noopener">Consulter le plan complet</a>.</p>
+      <div class="actions" style="margin-top:16px"><button id="reset-mobile" class="danger" type="button">Réinitialiser le suivi</button></div>
+      <noscript id="noscript-note">JavaScript doit être activé pour utiliser le suivi. Le plan complet reste disponible dans le README.</noscript>
+    </main>
+  </div>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <h2 id="confirm-title">Remplacer le suivi ?</h2>
+    <p id="confirm-description"></p>
+    <form method="dialog" class="actions"><button value="cancel" autofocus>Annuler</button><button value="confirm" class="primary">Confirmer</button></form>
+  </dialog>
+  <script>
+    "use strict";
+
+    const phases = [
+      { id: "scope", short: "Cadrage", title: "Décisions et prérequis", timing: "Avant le déploiement", owner: "Identité + sécurité", note: "Le modèle Workforce reste distinct du CIAM External. Les restrictions des invités ne réduisent pas automatiquement les droits des membres.", tasks: [
+        ["scope-01", "Confirmer les populations, applications critiques, partenaires autorisés et dépendances hybrides."],
+        ["scope-02", "Valider les licences et le budget : Entra P1/P2, Governance, Intune, Workload ID et collecte des journaux.", "Vérifier les droits pour tous les utilisateurs concernés et les conditions applicables aux externes ; une licence administrateur seule ne suffit pas."],
+        ["scope-03", "Choisir Security defaults sans P1, ou une trajectoire d’accès conditionnel avec P1/P2.", "Security defaults ne permet pas les exclusions personnalisées. Organiser la migration sans période de production non protégée ; ne pas le combiner aux politiques qui le remplacent."],
+        ["scope-04", "Identifier les contrôles non disponibles et faire accepter les risques résiduels."],
+        ["scope-05", "Confirmer pourquoi les clients sont des membres Workforce plutôt que des invités B2B ou des identités d’un tenant External.", "Pour le CIAM pur, privilégier un tenant External dédié. Le compte membre Workforce conserve des permissions par défaut plus larges ; le durcissement ne le rend pas équivalent à une identité client External."]
+      ] },
+      { id: "admins", short: "1. Administration", title: "Administration et accès d’urgence", timing: "J1-J5", owner: "Équipe identité", note: "Valider les deux accès d’urgence et leurs alertes avant de durcir les connexions. Ne pas confondre exclusion d’accès conditionnel et exemption de MFA imposée par Microsoft.", tasks: [
+        ["admins-01", "Créer deux comptes d’urgence cloud-only sur *.onmicrosoft.com, indépendants de la fédération et de la synchronisation."],
+        ["admins-02", "Attribuer aux comptes d’urgence le rôle Global Administrator de façon permanente, selon les recommandations Microsoft."],
+        ["admins-03", "Protéger ces comptes avec des moyens forts et résilients, par exemple des clés FIDO2 dans des emplacements sécurisés distincts."],
+        ["admins-04", "Exclure explicitement les comptes d’urgence des politiques pouvant verrouiller le tenant, selon le modèle retenu.", "Trajectoire accès conditionnel seulement : Security defaults ne permet pas ces exclusions personnalisées."],
+        ["admins-05", "Vérifier les exigences MFA des services d’administration Microsoft, même pour les comptes exclus d’accès conditionnel."],
+        ["admins-06", "Alerter sur toute connexion ou modification des comptes d’urgence et les tester tous les 90 jours et après un changement majeur."],
+        ["admins-07", "Séparer les comptes d’administration des comptes de messagerie et de travail quotidien."],
+        ["admins-08", "Exiger une MFA résistante à l’hameçonnage pour les administrateurs et utiliser des postes d’administration gérés."],
+        ["admins-09", "Remplacer les privilèges permanents ordinaires par PIM : activation courte, justification et approbation pour les rôles critiques.", "Nécessite P2 ou Governance selon les fonctions."],
+        ["admins-10", "Revoir aussi Azure RBAC, Exchange, SharePoint et les privilèges locaux ; PIM pour Entra ne couvre pas automatiquement ces accès."],
+        ["admins-11", "Vérifier que les administrateurs généraux ont désactivé Access management for Azure resources lorsqu’il n’est pas nécessaire.", "Cette option élève l’accès à la racine de la hiérarchie Azure. Ne l’activer que temporairement pour une tâche justifiée, puis retirer les attributions créées et la désactiver."],
+        ["admins-12", "Protéger les groupes d’administration sensibles et les administrateurs appropriés avec des unités administratives à gestion restreinte.", "Définir explicitement les administrateurs autorisés au périmètre de l’unité et tester les procédures d’urgence. Vérifier les limites avec les groupes assignables à un rôle et les fonctions Identity Governance avant le déploiement."],
+        ["auth-17", "Créer un contexte d’authentification exigeant au minimum une MFA résistante à l’hameçonnage.", "Associer le contexte à une politique d’accès conditionnel dont le contrôle d’octroi exige la force d’authentification Phishing-resistant MFA, puis publier et tester le contexte avec les applications ou actions ciblées."],
+        ["admins-14", "Exclure les comptes d’urgence et d’administration des méthodes MFA non approuvées dans Authentication methods policy.", "Pour chaque méthode faible maintenue temporairement, cibler uniquement les groupes autorisés ou exclure explicitement les comptes privilégiés. Vérifier qu’une méthode forte et résiliente reste disponible pour les comptes d’urgence."],
+        ["admins-15", "Exiger le contexte d’authentification renforcé pour tous les rôles PIM applicables.", "Configurer chaque rôle Microsoft Entra et chaque rôle de ressource Azure concerné : les paramètres PIM sont définis par rôle et par ressource. Tester l’activation et conserver un chemin d’urgence."],
+        ["admins-16", "Utiliser le contexte d’authentification renforcé pour les Protected Actions.", "Associer le contexte aux permissions sensibles prises en charge, puis tester les actions protégées et les outils d’administration utilisés. Exclure un compte d’urgence de la politique pour éviter un verrouillage."],
+        ["admins-17", "Activer Notify users on password resets dans les paramètres SSPR.", "Vérifier que les adresses principales ou alternatives permettent aux utilisateurs de recevoir et reconnaître la notification de réinitialisation."],
+        ["admins-18", "Activer Notify all admins when other admins reset their password dans les paramètres SSPR.", "Les administrateurs généraux reçoivent la notification lorsqu’un autre administrateur réinitialise son mot de passe avec SSPR. Vérifier la distribution et le traitement de ces alertes."],
+        ["admins-19", "Désactiver la réinitialisation de mot de passe pour les administrateurs entièrement protégés par une authentification sans mot de passe résistante à l’hameçonnage.", "Appliquer uniquement après validation de tous les scénarios, applications, procédures de récupération et comptes d’urgence. Désactiver aussi le writeback si le périmètre hybride n’en a plus besoin."],
+        ["admins-20", "Brouiller régulièrement le mot de passe des administrateurs entièrement migrés vers une authentification sans mot de passe résistante à l’hameçonnage.", "Utiliser une valeur aléatoire inconnue des utilisateurs, depuis un poste privilégié sans journaliser le secret. Traiter séparément les comptes cloud et hybrides et tester la récupération avant déploiement."],
+        ["admins-21", "Bloquer pour les administrateurs les plateformes d’appareils non utilisées, par exemple toutes sauf Windows.", "Déployer une politique d’accès conditionnel en Report-only, exclure les comptes d’urgence et combiner ce signal avec la conformité ou d’autres contrôles, car la plateforme déclarée peut être usurpée."]
+      ] },
+      { id: "defaults", short: "2. Droits par défaut", title: "Permissions par défaut", timing: "J4-J10", owner: "Identité + responsables métier", note: "Restreindre le portail Entra n’est pas une frontière de sécurité contre Microsoft Graph ou PowerShell. Tester avec un compte sans rôle privilégié.", tasks: [
+        ["defaults-01", "Désactiver la création libre d’inscriptions d’applications : Users can register applications = No.", "Déléguer les besoins légitimes et revoir les applications déjà existantes."],
+        ["defaults-02", "Restreindre la création de tenants aux rôles autorisés.", "Restrict non-admin users from creating tenants = Yes. Ne constitue pas une interdiction universelle de créer un tenant ailleurs."],
+        ["defaults-03", "Restreindre l’accès au centre d’administration Entra pour les non-administrateurs.", "Restrict access to Microsoft Entra administration portal = Yes. Mesure d’interface seulement."],
+        ["defaults-04", "Limiter la création de groupes de sécurité et Microsoft 365 aux créateurs approuvés.", "Réglages distincts ; tester Teams, Planner, le provisionnement et les licences."],
+        ["defaults-05", "Désactiver le consentement libre et établir l’approbation administrative.", "Auditer et retirer les consentements existants inutiles : le changement ne les révoque pas."],
+        ["defaults-06", "Réserver les invitations B2B aux rôles désignés, ou les interdire sans besoin externe.", "Privilégier Guest Inviter pour les personnes chargées des invitations."],
+        ["defaults-07", "Limiter la lecture de l’annuaire par les invités à leur propre objet.", "Tester les applications qui dépendent de la lecture des groupes et profils. Ne s’applique pas aux membres."],
+        ["defaults-08", "Désactiver les user flows d’inscription B2B libre-service inutiles.", "Ne pas confondre inscription libre-service et récupération de mot de passe."],
+        ["defaults-09", "Limiter la jonction d’appareils et contrôler l’enrôlement et ses quotas.", "Distinguer enregistrement, jonction et conformité ; tester BYOD et Intune. Les réglages détaillés sont dans la phase Appareils."]
+      ] },
+      { id: "devices", short: "3. Appareils", title: "Appareils des clients", timing: "J4-J10", owner: "Identité + terminaux", note: "Par défaut, ne pas inscrire ni joindre les appareils personnels des clients à un tenant Workforce. Entra registered et Entra joined sont distincts et ne prouvent pas à eux seuls la conformité ou la propriété de l’appareil.", tasks: [
+        ["device-01", "Régler Users may join devices to Microsoft Entra ID sur None si aucun client ne doit joindre un appareil au tenant.", "Si une exception est nécessaire, préférer Selected avec un groupe dédié. Ne pas accorder All aux clients ; ce réglage ne couvre pas tous les parcours sans utilisateur."],
+        ["device-02", "Régler Users may register their devices with Microsoft Entra ID sur None si l’enregistrement client n’est pas requis.", "Valider d’abord Intune et le MDM : l’inscription MDM peut dépendre de l’enregistrement Entra et rendre None indisponible."],
+        ["CA-010", "Protéger l’action Register or join devices par une politique d’accès conditionnel exigeant une MFA ou une force d’authentification adaptée.", "Si cette action utilisateur CA est utilisée, régler Require multifactor authentication to register or join devices sur No. Les contrôles d’octroi de cette action sont limités à l’authentification ; la conformité d’un appareil qui n’est pas encore inscrit ne peut pas être exigée ici."],
+        ["device-03", "Définir un plafond de devices bas, par exemple 1 ou 2, uniquement si des inscriptions restent autorisées.", "La limite s’applique par utilisateur aux appareils Entra joined et registered, pas aux appareils hybrides ; confirmer l’impact sur toutes les populations."],
+        ["device-04", "Désactiver l’ajout automatique de l’utilisateur qui joint l’appareil au groupe des administrateurs locaux.", "Garder les administrateurs locaux supplémentaires limités aux rôles ou groupes terminaux approuvés ; ce réglage est distinct des rôles Entra."],
+        ["device-05", "Inventorier les appareils par propriétaire, type de jonction, état de gestion et dernière activité ; surveiller le journal d’audit Devices."],
+        ["device-06", "Retirer les appareils obsolètes selon une procédure validée avec leur propriétaire et le MDM.", "Retirer ou effacer l’appareil dans Intune/MDM avant sa suppression Entra lorsque cela s’applique ; la suppression Entra seule n’efface pas les données de l’appareil."],
+        ["device-07", "Adapter MDM user scope aux populations qui doivent être inscrites automatiquement dans Intune.", "Choisir None, Some ou All selon le besoin. Pour des appareils clients non gérés, préférer None ou un groupe Some précisément contrôlé et tester les parcours Entra registered et joined."],
+        ["device-08", "Activer Disable MDM enrollment when adding work or school account sur Windows lorsque nécessaire.", "Ce réglage en préversion bloque l’option MDM dans certains parcours d’ajout de compte, mais pas l’inscription depuis Windows Settings ni les invites liées à une ressource qui exige l’inscription."]
+      ] },
+      { id: "auth", short: "4. Authentification", title: "Authentification et accès conditionnel", timing: "J5-J15", owner: "Identité + équipe postes", note: "Trajectoire P1/P2. Les politiques se cumulent et le blocage l’emporte. Activer par vagues après tests ; les localisations de confiance ne doivent pas, à elles seules, dispenser de MFA.", tasks: [
+        ["auth-01", "Piloter Authentication methods policy et privilégier passkeys/FIDO2, Windows Hello for Business ou les certificats."],
+        ["auth-02", "Exiger une force d’authentification résistante à l’hameçonnage pour les administrateurs, puis les populations sensibles."],
+        ["auth-03", "Encadrer la transition avec Authenticator et la correspondance de nombres si nécessaire.", "Cette méthode n’équivaut pas à une MFA résistante à l’hameçonnage."],
+        ["auth-04", "Réduire les SMS et appels vocaux après l’enrôlement, une fois les méthodes de remplacement et le support prêts."],
+        ["auth-05", "Encadrer Temporary Access Pass : vérification d’identité, durée courte et usage unique lorsque possible."],
+        ["auth-06", "Configurer SSPR si pertinent ; valider le writeback et les dépendances locales pour les identités hybrides."],
+        ["auth-07", "Appliquer la protection des mots de passe et les termes interdits selon les licences, y compris dans AD local."],
+        ["auth-14", "Désactiver les mots de passe d’application depuis l’ancien portail MFA.", "Les mots de passe d’application reposent sur l’authentification héritée et contournent les parcours modernes d’authentification multifacteur. Vérifier les dépendances avant de les désactiver."],
+        ["auth-15", "Effacer les adresses et plages IP approuvées depuis l’ancien portail MFA.", "Les Trusted IPs peuvent contourner l’authentification multifacteur pour les connexions provenant des plages configurées. Vérifier les dépendances avant de les supprimer."],
+        ["auth-16", "Vérifier que Remember multifactor authentication on trusted device est désactivé dans l’ancien portail MFA.", "Cette option peut prolonger la période pendant laquelle aucune nouvelle invite MFA n’est demandée sur un appareil. Privilégier les contrôles de session de l’accès conditionnel."],
+        ["CA-001", "Bloquer l’authentification héritée pour tous les utilisateurs et toutes les ressources.", "Remplacer les anciens clients et SMTP AUTH Basic ; vérifier les réglages Exchange."],
+        ["CA-002", "Exiger une MFA résistante à l’hameçonnage pour les rôles et comptes privilégiés identifiés.", "Enrôler et tester les méthodes avant activation."],
+        ["CA-003", "Exiger une MFA pour tous les utilisateurs et toutes les ressources, y compris les utilisateurs externes.", "Vérifier les exclusions d’urgence et les flux non interactifs. Ne couvre pas les principaux de service."],
+        ["CA-004", "Exiger un appareil conforme pour l’administration.", "Prévoir un poste géré fonctionnel et préserver le chemin d’urgence."],
+        ["CA-005", "Exiger la conformité pour les applications sensibles ou définir une stratégie BYOD adaptée.", "Adapter par plateforme et application ; ne pas exiger sans analyse un appareil du tenant pour les invités."],
+        ["CA-006", "Traiter le risque de connexion élevé par MFA adaptée ou blocage.", "P2 ; tester les utilisateurs sans méthode enregistrée."],
+        ["CA-007", "Remédier au risque utilisateur élevé ou bloquer avec traitement par le support.", "P2 ; choisir un contrôle adapté aux comptes avec ou sans mot de passe ; valider SSPR/writeback si utilisés."],
+        ["CA-008", "Encadrer l’enregistrement des informations de sécurité et la récupération.", "Tester le premier enrôlement et Temporary Access Pass ; éviter une dépendance circulaire."],
+        ["CA-009", "Bloquer device code lorsque le flux n’a pas de besoin métier.", "Inventorier et tester CLI, appareils et outils ; exceptions minimales et temporaires."],
+        ["auth-08", "Exporter l’état initial et tester le retour arrière et les comptes d’urgence avant chaque vague."],
+        ["auth-09", "Valider les nouvelles exigences en Report-only et avec What If, sans retirer les protections actives.", "Observer un cycle métier représentatif ; ces outils ne prouvent pas le fonctionnement de bout en bout."],
+        ["auth-10", "En cas de migration depuis Security defaults, tester le remplacement puis organiser une bascule immédiate vers un socle actif.", "Ne pas laisser le socle de remplacement en Report-only ; ne pas combiner les deux mécanismes."],
+        ["auth-11", "Activer les exigences supplémentaires sur le pilote puis par vagues, avec un socle pour les autres utilisateurs."],
+        ["auth-12", "Tester les connexions, les refus, la récupération et les intégrations de bout en bout."],
+        ["auth-13", "Définir le critère d’arrêt d’une vague si une application critique, le support ou la récupération devient inutilisable."]
+      ] },
+      { id: "apps", short: "5. Applications et clients", title: "Applications, clients, partenaires et cycle de vie", timing: "J10-J20", owner: "Applications + collaboration", note: "Une connexion réussie ne donne pas droit à toutes les données. Les identités applicatives et les sessions des applications nécessitent leurs propres contrôles.", tasks: [
+        ["admins-13", "Configurer et documenter les stratégies des applications d’entreprise dans Microsoft Azure.", "Revoir pour chaque application les propriétés de connexion, l’affectation obligatoire, la visibilité, les propriétaires et les notes de gestion selon le besoin métier."],
+        ["apps-01", "Activer Assignment required = Yes pour les applications compatibles et affecter les personnes autorisées.", "Vérifier les licences pour l’affectation par groupe."],
+        ["apps-02", "Vérifier les rôles et autorisations internes aux applications et API."],
+        ["apps-03", "Revoir les permissions d’application et les autorisations des principaux de service.", "L’affectation obligatoire des utilisateurs ne suffit pas pour les appels sans utilisateur."],
+        ["apps-04", "Retirer les permissions Graph, consentements et affectations inutiles après validation du propriétaire."],
+        ["apps-05", "Exiger un propriétaire, une revue périodique et une justification des permissions pour chaque application."],
+        ["apps-06", "Privilégier les identités gérées ou la fédération de workload ; protéger et renouveler les autres identifiants avec des alertes d’expiration."],
+        ["apps-07", "Migrer les comptes utilisateurs d’automatisation ; éviter les exclusions globales de MFA sans plan ni compensation."],
+        ["apps-08", "Revoir les URI de redirection, le type mono/multitenant et les flux OAuth, dont Authorization Code avec PKCE selon les clients."],
+        ["apps-09", "Traiter les identités de workload séparément et vérifier leur éligibilité aux politiques Workload ID.", "La MFA utilisateur ne protège pas client credentials ; les identités gérées ne sont pas couvertes de la même manière."],
+        ["b2b-01", "Recenser les partenaires par identifiant de tenant, leurs applications et les populations autorisées."],
+        ["b2b-02", "Restreindre les accès B2B inter-tenants entrants et sortants aux besoins approuvés, après inventaire."],
+        ["b2b-03", "Configurer séparément B2B collaboration et B2B direct connect, notamment les canaux partagés Teams."],
+        ["b2b-04", "Évaluer les garanties des partenaires avant d’accepter leurs revendications MFA ou de conformité et tester la confiance."],
+        ["b2b-05", "Encadrer les domaines d’invitation sans les assimiler à une révocation des accès existants ni aux contrôles inter-tenants."],
+        ["b2b-06", "Revoir les invités existants et leurs accès, y compris ceux sans tenant Entra partenaire."],
+        ["b2b-07", "Attribuer un sponsor, un motif, une échéance et une revue à chaque invité ; organiser l’expiration des accès."],
+        ["b2b-08", "Aligner Teams, SharePoint et OneDrive : partage externe minimal et liens anonymes désactivés sauf exception."],
+        ["b2b-09", "Évaluer Tenant Restrictions v2 pour limiter l’utilisation d’autres tenants et identités depuis les postes d’entreprise.", "Nécessite un mécanisme réseau ou client ; les seuls réglages B2B sortants ne suffisent pas."],
+        ["lifecycle-01", "Lier la création, les changements de profil et la fermeture d’un compte client à une source de référence et à une validation des accès."],
+        ["lifecycle-02", "À la fin de la relation client, bloquer la connexion, révoquer les sessions et retirer les rôles, groupes et affectations selon la procédure métier."],
+        ["lifecycle-03", "Désactiver aussi les comptes et sessions dans les applications cibles.", "La révocation Entra ne termine pas instantanément tous les jetons d’accès ni toutes les sessions applicatives."],
+        ["lifecycle-04", "Transférer la propriété des applications, groupes et ressources avant la suppression d’un compte."]
+      ] },
+      { id: "m365", short: "6. Microsoft 365", title: "Protection des services Microsoft 365", timing: "J10-J20", owner: "Microsoft 365 + sécurité", note: "Un compte client membre est considéré comme interne par Microsoft 365. Ne pas attribuer un service plan inutile ; lorsqu’un service est requis, limiter séparément sa création, son partage et ses applications.", tasks: [
+        ["m365-01", "Inventorier les licences et service plans attribués aux clients, puis désactiver chaque service Microsoft 365 non requis.", "Vérifier les dépendances avant de désactiver un plan. Inclure Exchange, SharePoint/OneDrive, Teams, Forms, Sway, Stream, Planner, Project, Power Apps, Power Automate, Power BI/Fabric, Viva, Clipchamp, Loop et Copilot selon les licences présentes."],
+        ["m365-02", "Désactiver par produit les achats et essais libre-service Microsoft 365 non approuvés, puis surveiller l’arrivée de nouveaux produits.", "Il n’existe pas de bouton unique pour tous les produits et le changement n’annule pas les essais ou achats existants ; les inventorier et les traiter séparément."],
+        ["m365-03", "Limiter la création de groupes Microsoft 365 à un groupe de créateurs approuvés dont les clients ne sont pas membres.", "Ce contrôle réduit aussi la création de Teams, sites SharePoint connectés, plans Planner, Viva Engage et autres services dépendants ; certains rôles administratifs conservent des capacités de création."],
+        ["m365-04", "Désactiver la création libre de sites et sous-sites SharePoint ainsi que l’option de bibliothèque partagée depuis OneDrive.", "Ce réglage ne bloque pas les sites créés avec un groupe Microsoft 365 ou une équipe ; appliquer aussi M365-03."],
+        ["m365-05", "Ne pas provisionner OneDrive ni donner SharePoint aux clients sans besoin ; sinon utiliser des sites dédiés et des groupes d’autorisation explicites.", "Éviter les autorisations larges comme Everyone except external users : les clients membres appartiennent à l’organisation et pourraient être inclus."],
+        ["m365-06", "Régler le partage SharePoint et OneDrive au niveau le plus restrictif, désactiver les liens Anyone et choisir Specific people par défaut.", "Only people in your organization inclut les comptes clients membres. Contrôler aussi les permissions des sites, l’expiration, les domaines et les groupes autorisés à partager."],
+        ["m365-07", "Désactiver Teams pour les clients sans besoin ; sinon limiter création d’équipes, accès externe, invités, canaux partagés, réunions et applications par politiques dédiées.", "La restriction de groupes contrôle la création d’équipes, mais pas toutes les fonctions Teams. Tester les URL directes, le client mobile et les applications tierces."],
+        ["m365-08", "Ne pas créer de boîte Exchange pour les clients sans besoin ; sinon désactiver les protocoles et fonctions inutiles, SMTP AUTH Basic et les transferts externes non approuvés.", "Une licence ou boîte existante doit être traitée explicitement. L’accès conditionnel ne remplace pas les réglages de protocole et de transport Exchange."],
+        ["m365-09", "Réserver aux administrateurs la création d’environnements Power Platform de production, d’essai et développeur, et appliquer des politiques de données aux connecteurs.", "Les restrictions n’affectent pas automatiquement les environnements, applications, flux, connexions et essais déjà créés ; les inventorier et les corriger."],
+        ["m365-10", "Désactiver Power BI/Fabric pour les clients sans besoin ; sinon restreindre création d’espaces, partage externe, Publish to web, export et fonctionnalités d’essai dans les paramètres du tenant.", "Séparer les groupes clients des groupes autorisés à créer ou publier du contenu et revoir les espaces existants."],
+        ["m365-11", "Désactiver les service plans non requis pour Forms, Sway, Stream, Bookings, Planner, Project, Visio, Viva, Clipchamp, Loop, Copilot et les nouvelles applications incluses.", "Revoir périodiquement les produits et dépendances : une licence groupée peut activer de nouveaux services sans modification des rôles Entra."],
+        ["m365-12", "Tester un compte client via le lanceur Microsoft 365, les URL directes, les clients mobiles et les API, puis inventorier les ressources déjà créées.", "Attendu : seuls les services et contenus explicitement approuvés sont accessibles ; la suppression d’une tuile du lanceur ne constitue pas un contrôle d’accès."],
+        ["m365-13", "Appliquer les contrôles Purview adaptés aux données clients : DLP, étiquettes de sensibilité et politiques de rétention.", "Couvrir selon les licences Exchange, SharePoint, OneDrive, Teams, Microsoft 365 Groups, Power BI/Fabric et Copilot. Déployer d’abord les règles DLP en simulation et valider les durées de conservation avec les responsables métier et juridiques."],
+        ["m365-14", "Activer et tester l’audit unifié Microsoft 365, sa rétention et les alertes sur le partage, la création, l’export et les changements de politiques.", "Vérifier les événements réellement disponibles par workload et licence ; exporter vers le SIEM lorsque la durée native ou les besoins de corrélation sont insuffisants."]
+      ] },
+      { id: "ai", short: "7. AI", title: "Gouvernance des agents AI", timing: "J10-J20", owner: "Identité + sécurité AI", note: "Réserver la création des identités et blueprints d’agents aux personnes autorisées et contrôler leurs permissions.", tasks: [
+        ["ai-01", "Désactiver l’option autorisant les utilisateurs sans rôle privilégié à créer des agent blueprints.", "Annonce MC1506733 : Default users will now be able to create agent blueprints. Désactiver cette autorisation par défaut, déléguer les créations légitimes aux rôles autorisés et tester le refus avec un utilisateur standard. Revoir séparément les blueprints déjà créés."]
+      ] },
+      { id: "operations", short: "8. Exploitation", title: "Détection et exploitation", timing: "J15-J30", owner: "SOC + identité", note: "Tester la chaîne de détection jusqu’à l’astreinte. Ne pas compter uniquement sur la rétention native des journaux.", tasks: [
+        ["operations-01", "Collecter les journaux d’audit, de connexion utilisateur, de principaux de service et d’identités gérées vers une destination adaptée."],
+        ["operations-02", "Définir la rétention, les droits de lecture, la protection des exports et le budget de collecte."],
+        ["operations-03", "Alerter sur les accès d’urgence, les rôles privilégiés, les changements d’accès conditionnel, les consentements sensibles et les ajouts d’identifiants applicatifs."],
+        ["operations-04", "Surveiller la fédération, les domaines, les méthodes d’authentification privilégiées et les paramètres inter-tenants."],
+        ["operations-05", "Tester l’acheminement d’une alerte vers l’astreinte, avec un responsable et un délai de traitement."],
+        ["operations-06", "Formaliser la réponse à incident : confinement, révocation, retrait des consentements malveillants, rotation des secrets et préservation des preuves."],
+        ["operations-07", "En environnement hybride, durcir AD, les serveurs Entra Connect/Cloud Sync et leurs comptes."],
+        ["operations-08", "Compléter la protection Microsoft 365 et Azure : messagerie, endpoints, partage, données et RBAC."],
+        ["operations-09", "Attribuer au SOC la revue quotidienne des alertes critiques, des identités à risque et des changements privilégiés."],
+        ["operations-10", "Planifier la revue hebdomadaire des échecs de connexion, des exclusions et des incidents pendant le déploiement."],
+        ["operations-11", "Planifier la revue mensuelle des permissions sensibles, des expirations de secrets, des invités sans sponsor et des écarts de configuration."],
+        ["operations-12", "Planifier les tests d’urgence, les revues de rôles et d’accès externes et les exercices de récupération trimestriels."]
+      ] },
+      { id: "tests", short: "Recette", title: "Recette et critères d’acceptation", timing: "Avant chaque généralisation", owner: "Identité + métiers", note: "Conserver les preuves dans un espace sécurisé : date, compte de test, résultat attendu et observé. Référencer les preuves sans copier de secrets dans ce suivi.", tasks: [
+        ["test-01", "Tester un client membre autorisé, avec un appareil conforme si requis et une méthode acceptée.", "Attendu : accès à l’application et uniquement aux fonctions autorisées."],
+        ["test-02", "Tester un client membre non affecté à une application à affectation obligatoire.", "Attendu : refus, même après MFA."],
+        ["test-03", "Tester un administrateur avec une méthode non résistante à l’hameçonnage.", "Attendu : refus sur les ressources couvertes par cette exigence."],
+        ["test-04", "Tester un client utilisant une authentification héritée.", "Attendu : refus ; intégration remplacée ou exception temporaire documentée."],
+        ["test-05", "Tester un appareil non géré vers une application sensible.", "Attendu : refus ou parcours BYOD restreint conforme à la politique."],
+        ["test-06", "Tester la création d’application et le consentement par un membre standard.", "Attendu : refus ou circuit d’approbation prévu."],
+        ["test-07", "Tester la lecture d’un autre profil par un invité, y compris via API.", "Attendu : refus selon la restriction choisie."],
+        ["test-08", "Tester un partenaire autorisé puis un partenaire non approuvé.", "Attendu : accès limité pour le premier, refus pour le second."],
+        ["test-09", "Tester le premier enrôlement et la perte d’une méthode d’authentification.", "Attendu : récupération ou enrôlement avec vérification d’identité contrôlée."],
+        ["test-10", "Tester les automatisations et identités applicatives.", "Attendu : traitements fonctionnels avec les seules permissions nécessaires."],
+        ["test-11", "Tester les deux comptes d’urgence et la réception de leurs alertes.", "Attendu : administration possible et alerte reçue par l’astreinte."],
+        ["test-12", "Tester la fin de la relation avec un client.", "Attendu : nouvelles connexions bloquées et accès applicatifs retirés dans le délai convenu."],
+        ["test-13", "Avec un compte client standard, tenter d’enregistrer un appareil personnel.", "Attendu : action refusée si l’enregistrement client n’est pas autorisé."],
+        ["test-14", "Avec un compte client standard, tenter de joindre un poste au tenant.", "Attendu : action refusée ; aucun droit d’administrateur local n’est ajouté au compte de jonction."],
+        ["test-15", "Tester un compte du groupe d’exception pour l’action Register or join devices, puis un utilisateur client hors groupe.", "Attendu : MFA exigée et accès autorisé seulement au groupe prévu ; les autres clients restent bloqués."],
+        ["test-16", "Tester l’inscription Intune/MDM si elle est nécessaire, ainsi que l’accès aux applications depuis un appareil client non inscrit.", "Attendu : le MDM fonctionne pour la population approuvée et les clients sans appareil géré suivent le parcours d’accès prévu."],
+        ["test-17", "Tenter avec un client de créer un groupe, une équipe, un site SharePoint, un environnement Power Platform et un essai libre-service.", "Attendu : toutes les créations non approuvées sont refusées, y compris par URL directe ou API."],
+        ["test-18", "Tester le partage SharePoint/OneDrive entre deux clients membres et vers une adresse externe.", "Attendu : aucun accès implicite entre clients ; partage anonyme refusé et partage nominatif limité au scénario approuvé."],
+        ["test-19", "Tester le lanceur Microsoft 365 et les URL directes de chaque service avec un compte client.", "Attendu : seuls les workloads et contenus explicitement autorisés sont accessibles."],
+        ["test-20", "Tester une tentative de partage de données sensibles et rechercher l’événement dans l’audit Microsoft 365.", "Attendu : DLP bloque ou signale selon la politique, une alerte exploitable est générée et l’événement est retrouvable pendant la durée requise."]
+      ] },
+      { id: "closure", short: "Retour arrière et clôture", title: "Retour arrière et clôture", timing: "Avant mise en production / J30", owner: "Identité + sécurité", note: "Le taux de sujets traités ne remplace pas l’acceptation des risques. Toute exception doit avoir une justification, un approbateur et une expiration.", tasks: [
+        ["rollback-01", "Enregistrer les valeurs précédentes avant chaque vague et désigner les personnes autorisées à les restaurer."],
+        ["rollback-02", "Tester l’identification d’une politique fautive et l’utilisation du chemin d’urgence."],
+        ["rollback-03", "Prévoir la remise en Report-only de la seule nouvelle politique fautive ou la restauration de son périmètre.", "Conserver les autres protections. Le retour à Security defaults nécessite une bascule cohérente, pas une activation en parallèle."],
+        ["rollback-04", "Prévoir la restauration ciblée des réglages hors accès conditionnel ou la correction des délégations."],
+        ["rollback-05", "Retester les parcours critiques et documenter la cause avant une nouvelle tentative."],
+        ["rollback-06", "Documenter chaque exception : contrôle, identité, justification, risque accepté, compensation, approbateur, propriétaire et expiration."],
+        ["close-01", "Confirmer que deux comptes d’urgence sont testés, protégés et surveillés."],
+        ["close-02", "Confirmer la couverture des administrateurs ordinaires par une MFA résistante à l’hameçonnage en P1/P2."],
+        ["close-03", "Confirmer que les privilèges permanents sont justifiés et que PIM est utilisé lorsque disponible."],
+        ["close-04", "Confirmer le socle d’authentification pour tous les utilisateurs et les exceptions nominatives approuvées."],
+        ["close-05", "Confirmer le blocage de l’authentification héritée et le traitement des dépendances."],
+        ["close-06", "Confirmer l’encadrement de la création d’applications, du consentement, des invitations et de la collaboration externe."],
+        ["close-07", "Confirmer la revue des applications critiques et de leurs permissions par leurs propriétaires."],
+        ["close-08", "Confirmer la collecte des journaux, l’alerte de bout en bout et la préparation du support."],
+        ["close-09", "Faire valider la recette, le retour arrière, les risques résiduels et les contrôles indisponibles faute de licence."]
+      ] }
+    ];
+
+    const referenceGroups = [
+      ["ai-01", "Blueprints d’identité des agents Microsoft Entra", "entra/agent-id/agent-blueprint"],
+      ["scope-01 auth-08 auth-09 auth-11 auth-12 auth-13 test-01 rollback-01 rollback-02 rollback-03 rollback-05 rollback-06 close-09", "Planifier, tester et déployer l’accès conditionnel", "entra/identity/conditional-access/plan-conditional-access"],
+      ["scope-02", "Licences Microsoft Entra", "entra/fundamentals/licensing"],
+      ["scope-03 auth-10", "Security defaults et migration vers l’accès conditionnel", "entra/fundamentals/security-defaults"],
+      ["scope-04 operations-09 operations-10 operations-11 operations-12 rollback-04", "Guide des opérations de sécurité Microsoft Entra", "entra/architecture/ops-guide-ops"],
+      ["scope-05", "Configurations des tenants Workforce et External", "entra/external-id/tenant-configurations"],
+      ["scope-05", "Permissions par défaut des membres et des invités", "entra/fundamentals/users-default-permissions"],
+      ["admins-01 admins-02 admins-03 admins-04 admins-06 test-11 close-01", "Recommandations pour les comptes d’accès d’urgence", "entra/identity/role-based-access-control/security-emergency-access"],
+      ["admins-05", "Authentification multifacteur obligatoire pour les services Microsoft", "entra/identity/authentication/concept-mandatory-multifactor-authentication"],
+      ["admins-07 admins-10", "Bonnes pratiques pour les rôles Microsoft Entra", "entra/identity/role-based-access-control/best-practices"],
+      ["admins-08 CA-004", "Sécurisation des identités et des postes d’administration", "entra/architecture/secure-best-practices"],
+      ["admins-09 close-03", "Privileged Identity Management : accès privilégié juste à temps", "entra/id-governance/privileged-identity-management/pim-configure"],
+      ["admins-11", "Élever l’accès pour gérer les abonnements et groupes d’administration Azure", "azure/role-based-access-control/elevate-access-global-admin"],
+      ["admins-12", "Unités administratives à gestion restreinte", "entra/identity/role-based-access-control/admin-units-restricted-management"],
+      ["admins-13", "Propriétés des applications d’entreprise", "entra/identity/enterprise-apps/application-properties"],
+      ["admins-14", "Gérer les méthodes d’authentification par groupes", "entra/identity/authentication/how-to-authentication-methods-manage"],
+      ["admins-15", "Configurer les paramètres des rôles Microsoft Entra dans PIM", "entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"],
+      ["admins-15", "Configurer les paramètres des rôles de ressources Azure dans PIM", "entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings"],
+      ["admins-16", "Protéger les actions sensibles Microsoft Entra", "entra/identity/role-based-access-control/protected-actions-overview"],
+      ["admins-17 admins-18", "Notifications de réinitialisation de mot de passe SSPR", "entra/identity/authentication/concept-sspr-howitworks#notifications"],
+      ["admins-19 admins-20", "Supprimer l’usage des mots de passe dans Microsoft Entra ID", "entra/identity/authentication/how-to-plan-password-scramble-phishing-resistant-passwordless-authentication"],
+      ["admins-21", "Conditions de plateforme d’appareil de l’accès conditionnel", "entra/identity/conditional-access/concept-conditional-access-conditions#device-platforms"],
+      ["defaults-01 defaults-02 defaults-03 defaults-04 test-06 close-06", "Permissions par défaut et restrictions des utilisateurs", "entra/fundamentals/users-default-permissions"],
+      ["defaults-04", "Gérer la création de groupes Microsoft 365", "microsoft-365/solutions/manage-creation-of-groups"],
+      ["defaults-05 test-06 close-06", "Configurer le consentement des utilisateurs aux applications", "entra/identity/enterprise-apps/configure-user-consent"],
+      ["defaults-05", "Configurer le circuit de consentement administrateur", "entra/identity/enterprise-apps/configure-admin-consent-workflow"],
+      ["defaults-06 defaults-07 defaults-08 test-07 close-06", "Configurer les invitations et les restrictions de collaboration externe", "entra/external-id/external-collaboration-settings-configure"],
+      ["defaults-09", "Gérer les identités et les paramètres des appareils", "entra/identity/devices/manage-device-identities"],
+      ["device-01 device-02 device-03 device-04 test-16", "Configurer les paramètres d’appareils Microsoft Entra", "entra/identity/devices/manage-device-identities"],
+      ["device-03 CA-010 test-15", "Cibler l’action Register or join devices avec l’accès conditionnel", "entra/identity/conditional-access/concept-conditional-access-cloud-apps"],
+      ["CA-010", "Exiger la MFA lors de l’enregistrement ou de la jonction d’appareils", "entra/identity/conditional-access/policy-all-users-device-registration"],
+      ["device-05 device-06", "Gérer les appareils et les journaux d’audit", "entra/identity/devices/manage-device-identities"],
+      ["device-06", "Identifier et gérer les appareils obsolètes", "entra/identity/devices/manage-stale-devices"],
+      ["device-01 device-02 test-13 test-14", "Comprendre le processus d’enregistrement des appareils", "entra/identity/devices/device-registration-how-it-works"],
+      ["device-07 device-08", "Configurer l’inscription MDM automatique Windows", "intune/device-enrollment/windows/enable-automatic-mdm"],
+      ["auth-01 auth-04", "Méthodes d’authentification et niveau de sécurité", "entra/identity/authentication/concept-authentication-methods"],
+      ["auth-02 auth-17 CA-002 test-03 close-02", "Forces d’authentification et résistance à l’hameçonnage", "entra/identity/authentication/concept-authentication-strengths"],
+      ["auth-17", "Configurer un contexte d’authentification", "entra/identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context"],
+      ["auth-03", "Correspondance de nombres avec Microsoft Authenticator", "entra/identity/authentication/how-to-mfa-number-match"],
+      ["auth-05 test-09", "Configurer Temporary Access Pass pour l’enrôlement et la récupération", "entra/identity/authentication/howto-authentication-temporary-access-pass"],
+      ["auth-06", "Planifier le déploiement de la réinitialisation de mot de passe", "entra/identity/authentication/howto-sspr-deployment"],
+      ["auth-07", "Protection des mots de passe et listes de mots de passe interdits", "entra/identity/authentication/concept-password-ban-bad"],
+      ["auth-14 auth-15 auth-16", "Configurer les paramètres d’authentification multifacteur", "entra/identity/authentication/howto-mfa-mfasettings"],
+      ["CA-001 test-04 close-05", "Bloquer l’authentification héritée avec l’accès conditionnel", "entra/identity/conditional-access/policy-block-legacy-authentication"],
+      ["CA-003 close-04", "Exiger la MFA pour tous les utilisateurs", "entra/identity/conditional-access/policy-all-users-mfa-strength"],
+      ["CA-005 test-05", "Exiger des appareils conformes pour accéder aux ressources", "entra/identity/conditional-access/policy-all-users-device-compliance"],
+      ["CA-006 CA-007", "Configurer les politiques de risque et leur remédiation", "entra/id-protection/howto-identity-protection-configure-risk-policies"],
+      ["CA-008", "Sécuriser l’enregistrement des informations de sécurité", "entra/identity/conditional-access/policy-all-users-security-info-registration"],
+      ["CA-009", "Bloquer le flux d’authentification device code", "entra/identity/conditional-access/policy-block-authentication-flows"],
+      ["apps-01 test-02", "Restreindre une application aux utilisateurs affectés", "entra/identity/enterprise-apps/what-is-access-management"],
+      ["apps-02", "Rôles applicatifs et contrôle d’accès dans les applications", "entra/identity-platform/howto-add-app-roles-in-apps"],
+      ["apps-03", "Permissions déléguées et permissions d’application", "entra/identity-platform/permissions-consent-overview"],
+      ["apps-04", "Examiner et révoquer les permissions des applications", "entra/identity/enterprise-apps/manage-application-permissions"],
+      ["apps-05 close-07", "Bonnes pratiques de sécurité des inscriptions d’applications", "entra/identity-platform/security-best-practices-for-app-registration"],
+      ["apps-06", "Sécuriser les identifiants des applications et les identités de workload", "entra/workload-id/workload-identities-overview"],
+      ["apps-07 test-10", "Sécuriser les comptes de service Microsoft Entra", "entra/architecture/secure-service-accounts"],
+      ["apps-08", "Flux Authorization Code et PKCE", "entra/identity-platform/v2-oauth2-auth-code-flow"],
+      ["apps-08", "Bonnes pratiques de sécurité des inscriptions d’applications", "entra/identity-platform/security-best-practices-for-app-registration"],
+      ["apps-09", "Accès conditionnel pour les identités de workload", "entra/identity/conditional-access/workload-identity"],
+      ["b2b-01 b2b-02 b2b-03 test-08", "Vue d’ensemble des paramètres d’accès inter-tenants", "entra/external-id/cross-tenant-access-overview"],
+      ["b2b-04", "Configurer la confiance MFA et appareil entre tenants", "entra/external-id/cross-tenant-access-settings-b2b-collaboration"],
+      ["b2b-05", "Autoriser ou bloquer les invitations par domaine", "entra/external-id/allow-deny-list"],
+      ["b2b-06", "Gérer les accès des invités avec les revues d’accès", "entra/id-governance/manage-guest-access-with-access-reviews"],
+      ["b2b-07", "Gouverner le cycle de vie des utilisateurs externes", "entra/id-governance/entitlement-management-external-users"],
+      ["b2b-08", "Limiter le partage externe dans SharePoint et OneDrive", "sharepoint/turn-external-sharing-on-or-off"],
+      ["b2b-08", "Configurer et gouverner l’accès invité dans Teams", "microsoftteams/guest-access"],
+      ["b2b-09", "Tenant Restrictions v2", "entra/external-id/tenant-restrictions-v2"],
+      ["lifecycle-01", "Gouvernance du cycle de vie des identités", "entra/id-governance/what-is-identity-lifecycle-management"],
+      ["lifecycle-02 lifecycle-03 test-12 operations-06", "Révoquer les accès des utilisateurs et les sessions", "entra/identity/users/users-revoke-access"],
+      ["lifecycle-04", "Gérer les propriétaires des applications d’entreprise", "entra/identity/enterprise-apps/overview-assign-app-owners"],
+      ["lifecycle-04", "Gérer les propriétaires des groupes", "entra/fundamentals/how-to-manage-groups"],
+      ["m365-01 m365-05 m365-08 m365-10 m365-11 m365-12 test-19", "Désactiver les services Microsoft 365 non requis", "microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell"],
+      ["m365-02 test-17", "Gérer les achats et essais libre-service", "microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell"],
+      ["m365-03 test-17", "Limiter la création de groupes Microsoft 365", "microsoft-365/solutions/manage-creation-of-groups"],
+      ["m365-04 test-17", "Gérer la création de sites SharePoint", "sharepoint/manage-site-creation"],
+      ["m365-05 m365-06 test-18", "Gérer le partage SharePoint et OneDrive", "sharepoint/turn-external-sharing-on-or-off"],
+      ["m365-07", "Gérer l’accès externe et invité dans Teams", "microsoftteams/communicate-with-users-from-other-organizations"],
+      ["m365-07", "Configurer l’accès invité dans Teams", "microsoftteams/guest-access"],
+      ["m365-08", "Bloquer l’authentification héritée avec l’accès conditionnel", "entra/identity/conditional-access/policy-block-legacy-authentication"],
+      ["m365-09 test-17", "Contrôler la création d’environnements Power Platform", "power-platform/admin/control-environment-creation"],
+      ["m365-09", "Appliquer des politiques de données Power Platform", "power-platform/admin/wp-data-loss-prevention"],
+      ["m365-13 test-20", "Protéger les données avec Microsoft Purview DLP", "purview/dlp-learn-about-dlp"],
+      ["m365-13", "Gérer la rétention des données Microsoft 365", "purview/retention"],
+      ["m365-14 test-20", "Auditer les activités Microsoft 365 avec Microsoft Purview", "purview/audit-solutions-overview"],
+      ["operations-01 operations-02 close-08", "Intégration des journaux Microsoft Entra dans Azure Monitor", "entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs"],
+      ["operations-03 operations-04", "Guide de surveillance des opérations de sécurité", "entra/architecture/security-operations-introduction"],
+      ["operations-05 close-08", "Créer et tester les groupes d’actions Azure Monitor", "azure/azure-monitor/alerts/action-groups"],
+      ["operations-06", "Répondre aux applications compromises ou malveillantes", "security/operations/incident-response-playbook-compromised-malicious-app"],
+      ["operations-07", "Protéger Microsoft 365 contre les attaques provenant de l’environnement local", "entra/architecture/protect-m365-from-on-premises-attacks"],
+      ["operations-08", "Déployer une approche Zero Trust pour Microsoft 365", "security/zero-trust/microsoft-365-zero-trust"]
+    ];
+    const taskReferences = new Map();
+    for (const [ids, title, path] of referenceGroups) {
+      for (const taskId of ids.split(" ")) {
+        if (!taskReferences.has(taskId)) taskReferences.set(taskId, []);
+        taskReferences.get(taskId).push({ title, url: "https://learn.microsoft.com/en-us/" + path });
+      }
+    }
+
+    const english = {
+      ui: {
+        brand: "Identity security", masthead: "Security plan · 30 days", language: "Language", roadmap: "Roadmap", referencePlan: "Reference plan (French)", reset: "Reset progress", declarative: "Self-reported tracking. No tenant changes are made.",
+        title: "Workforce security", subtitle: "Security control review and client action plan.", actions: "Progress actions", import: "Import", export: "Export", exportCsv: "Export CSV", print: "Print", progress: "Overall progress", applicable: "of applicable items", done: "Items completed", doing: "In progress", todo: "To address", organization: "Organization / tenant", organizationPlaceholder: "Organization name", coordinator: "Progress owner", coordinatorPlaceholder: "Name or team", saving: "Local save", na: "N/A", search: "Search", searchPlaceholder: "Topic, owner, note, CA-001…", status: "Status", allStatuses: "All statuses", statuses: { todo: "To address", doing: "In progress", done: "Completed", na: "Not applicable" },
+        expand: "Expand phases", collapse: "Collapse phases", allTopics: "All topics", clearFilters: "Clear filters", noMatch: "No matching topics.", footnote: "Self-reported progress, excluding non-applicable items. This tracker is not a security certification. Microsoft Learn sources document product guidance and capabilities; scope, exceptions and timelines must be adapted to your environment.", fullPlan: "View the full plan (French)", noscript: "JavaScript must be enabled to use this tracker. The full plan is available in the README.",
+        details: "Details and tracking", references: "Official Microsoft Learn references", openLearn: "Open Microsoft Learn in a new tab", owner: "Owner", due: "Due date", notes: "Notes / evidence", notePlaceholder: "Decision, evidence reference, or reason for marking not applicable. Do not enter secrets.", completedOn: "Completed on", statusLabel: "Status", chart: "items completed", chartMiddle: "of", chartEnd: "applicable;", phaseProgress: "Progress:",
+        customTask: "Custom activity", deleteTask: "Delete activity", deleteTaskTitle: "Delete this activity?", deleteTaskConfirm: "The activity and all of its tracking data will be permanently deleted.", taskDeleted: "Activity deleted.",
+        replaceTitle: "Replace current progress?", resetTitle: "Reset progress?", cancel: "Cancel", confirm: "Confirm", exportPrepared: "JSON export prepared. Store this file in an approved secure location.", csvPrepared: "CSV export prepared with all plan and tracking data.", importInvalid: "Import rejected: ", importTooLarge: "The file exceeds the 2 MB limit.", importConfirm: "This file will replace the current progress, including notes. Export any data you want to keep first. Organization: ", notProvided: "not provided", imported: "Progress imported.", resetDone: "Progress reset.", resetConfirm: "All checkboxes, notes and progress details will be erased on this device. Export any data you want to keep first.", saveUnavailable: "Local storage unavailable. Export your progress before closing.", saveFailure: "Local save failed. Export your progress before closing.", savedAt: "Saved on this device at", savingNow: "Saving…", saveConflict: "Progress changed in another tab. Export your changes, then reload the page.", restored: "Local progress restored", localInvalid: "Local data is unavailable or invalid. Import a valid export or export your new progress.", invalidData: "Invalid data for item ", formatError: "Incompatible progress format or version.", searchCount: "topic", searchSeparator: "/", searchItems: "topics", phaseScope: "Planning & prerequisites", stageDays: "Day", naCount: "not applicable", exportPrefix: "workforce"
+      },
+      phases: {
+        scope: { short: "Planning", title: "Decisions and prerequisites", timing: "Before deployment", owner: "Identity + security", note: "A Workforce tenant is distinct from a customer identity (CIAM) External tenant. Guest restrictions do not automatically reduce member permissions." },
+        admins: { short: "1. Administration", title: "Administration and emergency access", timing: "Days 1–5", owner: "Identity team", note: "Validate both emergency access accounts and their alerts before tightening sign-in controls. A Conditional Access exclusion is not an exemption from Microsoft-mandated MFA." },
+        defaults: { short: "2. Default permissions", title: "Default permissions", timing: "Days 4–10", owner: "Identity + business owners", note: "Restricting the Entra portal is not a security boundary against Microsoft Graph or PowerShell. Test with a non-privileged account." },
+        devices: { short: "3. Devices", title: "Customer device controls", timing: "Days 4–10", owner: "Identity + endpoint team", note: "By default, do not register or join customers’ personal devices to a Workforce tenant. Entra registered and Entra joined are different states and neither alone proves device compliance or ownership." },
+        auth: { short: "4. Authentication", title: "Authentication and Conditional Access", timing: "Days 5–15", owner: "Identity + endpoint team", note: "P1/P2 track. Policies combine, and a block control takes precedence. Roll out in waves after testing; trusted locations alone should not bypass MFA." },
+        apps: { short: "5. Apps & customers", title: "Applications, customers, partners and lifecycle", timing: "Days 10–20", owner: "Application + collaboration teams", note: "Successful sign-in does not grant access to all data. Application identities and application sessions need their own controls." },
+        m365: { short: "6. Microsoft 365", title: "Microsoft 365 service protection", timing: "Days 10–20", owner: "Microsoft 365 + security", note: "Microsoft 365 treats a customer member account as internal. Do not assign an unneeded service plan; where a service is required, separately restrict creation, sharing and applications." },
+        ai: { short: "7. AI", title: "AI agent governance", timing: "Days 10–20", owner: "Identity + AI security", note: "Restrict agent identity and blueprint creation to authorized people and control their permissions." },
+        operations: { short: "8. Operations", title: "Detection and operations", timing: "Days 15–30", owner: "SOC + identity", note: "Test the alert path all the way to the on-call team. Do not rely only on the portal’s native log retention." },
+        tests: { short: "Testing", title: "Testing and acceptance criteria", timing: "Before each rollout", owner: "Identity + business teams", note: "Store evidence securely: date, test account, expected and observed result. Record evidence references here; do not paste secrets." },
+        closure: { short: "Rollback & closure", title: "Rollback and closure", timing: "Before production / Day 30", owner: "Identity + security", note: "Completion percentages do not replace risk acceptance. Every exception needs a rationale, approver and expiry date." }
+      },
+      tasks: {
+        "ai-01": ["Disable the option allowing default users to create agent blueprints.", "Announcement MC1506733: Default users will now be able to create agent blueprints. Disable this default permission, delegate legitimate creation to authorized roles, and test denial with a standard user. Review existing blueprints separately."],
+        "scope-01": ["Confirm user populations, critical applications, approved partners and hybrid dependencies."],
+        "scope-02": ["Validate licensing and budget: Entra P1/P2, Governance, Intune, Workload ID and log collection.", "Verify entitlements for all affected users and applicable external-user licensing; an administrator license alone is not sufficient."],
+        "scope-03": ["Choose Security defaults without P1, or a Conditional Access strategy with P1/P2.", "Security defaults does not allow custom exclusions. Plan the migration without an unprotected production window; do not combine it with its replacement policies."],
+        "scope-04": ["Identify unavailable controls and obtain explicit acceptance of residual risks."],
+        "scope-05": ["Confirm why customers are Workforce members instead of B2B guests or identities in an External tenant.", "For pure CIAM, prefer a dedicated External tenant. Workforce member accounts retain broader default permissions; hardening does not make them equivalent to External customer identities."],
+        "admins-01": ["Create at least two cloud-only emergency accounts on the *.onmicrosoft.com domain, independent of federation and synchronization."],
+        "admins-02": ["Assign the Global Administrator role permanently to the emergency accounts, following Microsoft guidance."],
+        "admins-03": ["Protect these accounts with strong, resilient methods, such as FIDO2 security keys stored in separate secure locations."],
+        "admins-04": ["Explicitly exclude emergency accounts from policies that could lock the tenant, as appropriate to the chosen model.", "Conditional Access track only: Security defaults does not support these custom exclusions."],
+        "admins-05": ["Verify MFA requirements for Microsoft administration services, including for accounts excluded from Conditional Access."],
+        "admins-06": ["Alert on any emergency-account sign-in or change; test at least every 90 days and after major changes."],
+        "admins-07": ["Separate administrative accounts from email and everyday work accounts."],
+        "admins-08": ["Require phishing-resistant MFA for administrators and use managed administrative workstations."],
+        "admins-09": ["Replace ordinary standing privileges with PIM: short activation, justification and approval for critical roles.", "P2 or Governance is required depending on the feature."],
+        "admins-10": ["Review Azure RBAC, Exchange, SharePoint and on-premises privileges too; Entra PIM does not automatically cover these permissions."],
+        "admins-11": ["Ensure that Global Administrators have disabled Access management for Azure resources when it is not needed.", "This setting elevates access at the root of the Azure hierarchy. Enable it only temporarily for a justified task, then remove any assignments created and disable it."],
+        "admins-12": ["Protect sensitive administrative groups and appropriate administrators with restricted management administrative units.", "Explicitly define the administrators authorized at the administrative unit scope and test emergency procedures. Review limitations involving role-assignable groups and Identity Governance features before deployment."],
+        "admins-13": ["Configure and document enterprise application policies in Microsoft Azure.", "For each application, review sign-in properties, required assignment, visibility, owners and management notes according to the business need."],
+        "admins-14": ["Exclude emergency and administrative accounts from non-approved MFA methods in the Authentication methods policy.", "For each weak method retained temporarily, target only authorized groups or explicitly exclude privileged accounts. Ensure that a strong and resilient method remains available for emergency accounts."],
+        "admins-15": ["Require the strengthened authentication context for all applicable PIM roles.", "Configure every relevant Microsoft Entra role and Azure resource role: PIM settings are defined per role and per resource. Test activation and preserve an emergency path."],
+        "admins-16": ["Use the strengthened authentication context for Protected Actions.", "Assign the context to supported sensitive permissions, then test protected actions and the administration tools in use. Exclude an emergency account from the policy to prevent lockout."],
+        "admins-17": ["Enable Notify users on password resets in SSPR settings.", "Verify that primary or alternate addresses allow users to receive and recognize the reset notification."],
+        "admins-18": ["Enable Notify all admins when other admins reset their password in SSPR settings.", "Global Administrators receive a notification when another administrator resets their password through SSPR. Verify delivery and alert handling."],
+        "admins-19": ["Disable password reset for administrators fully protected by phishing-resistant passwordless authentication.", "Apply only after validating every scenario, application, recovery procedure and emergency account. Also disable writeback if the hybrid scope no longer needs it."],
+        "admins-20": ["Regularly scramble passwords for administrators fully migrated to phishing-resistant passwordless authentication.", "Use a random value unknown to users, from a privileged workstation without logging the secret. Handle cloud and hybrid accounts separately and test recovery before deployment."],
+        "admins-21": ["Block device platforms not used by administrators, for example all platforms except Windows.", "Deploy a Conditional Access policy in Report-only, exclude emergency accounts, and combine this signal with compliance or other controls because the reported platform can be spoofed."],
+        "defaults-01": ["Disable unrestricted app registration: Users can register applications = No.", "Delegate legitimate needs through an approved process and review existing applications."],
+        "defaults-02": ["Restrict tenant creation to authorized roles.", "Restrict non-admin users from creating tenants = Yes. This does not universally prevent tenant creation elsewhere."],
+        "defaults-03": ["Restrict non-administrators’ access to the Entra admin center.", "Restrict access to Microsoft Entra administration portal = Yes. This is an interface restriction only."],
+        "defaults-04": ["Limit security and Microsoft 365 group creation to approved creators.", "These are separate settings; test Teams, Planner, provisioning and licensing impacts."],
+        "defaults-05": ["Disable unrestricted user consent and establish an admin approval process.", "Audit and remove unnecessary existing consents; changing this setting does not revoke them."],
+        "defaults-06": ["Allow B2B invitations only for designated roles, or disable them if external collaboration is not needed.", "Prefer the Guest Inviter role for staff who send invitations."],
+        "defaults-07": ["Restrict guest directory access to guests’ own objects.", "Test applications that depend on reading groups and profiles. This setting does not apply to members."],
+        "defaults-08": ["Disable unused B2B self-service sign-up user flows.", "Do not confuse self-service sign-up with password recovery."],
+        "defaults-09": ["Restrict device join and control enrollment and quotas.", "Distinguish registration, join and compliance; test BYOD and Intune scenarios. Detailed controls are listed in the Customer devices phase."],
+        "device-01": ["Set Users may join devices to Microsoft Entra ID to None if no customer should join a device to the tenant.", "If an exception is needed, prefer Selected with a dedicated group. Do not grant All to customers; this setting does not cover every userless join flow."],
+        "device-02": ["Set Users may register their devices with Microsoft Entra ID to None if customer registration is not required.", "Check Intune and MDM first: MDM enrollment can depend on Entra registration and can make None unavailable."],
+        "CA-010": ["Protect the Register or join devices user action with Conditional Access requiring MFA or an appropriate authentication strength.", "When using this CA user action, set Require multifactor authentication to register or join devices to No. Grant controls for this action are limited to authentication; device compliance cannot be required before the device is registered."],
+        "device-03": ["Set a low device limit, such as 1 or 2, only if device registration remains allowed.", "The per-user limit applies to Entra joined and registered devices, not hybrid devices; assess impact across all tenant populations."],
+        "device-04": ["Disable adding the user who joins a device to its local Administrators group.", "Limit additional local administrators to approved endpoint roles or groups; this is separate from Entra roles."],
+        "device-05": ["Inventory devices by owner, join type, management state and last activity; monitor the Devices audit log."],
+        "device-06": ["Remove stale devices through a procedure validated with the owner and MDM.", "Retire or wipe the device in Intune/MDM before deleting it from Entra where applicable; Entra deletion alone does not erase device data."],
+        "device-07": ["Adjust the MDM user scope to the populations that should enroll automatically in Intune.", "Choose None, Some, or All according to the requirement. For unmanaged customer devices, prefer None or a precisely controlled Some group and test Entra registered and joined flows."],
+        "device-08": ["Enable \"Disable MDM enrollment\" when adding work or school account on Windows when needed.", "This preview setting blocks the MDM option in some account-addition flows, but not enrollment from Windows Settings or prompts caused by a resource that requires enrollment."],
+        "auth-01": ["Pilot the Authentication methods policy and prioritize passkeys/FIDO2, Windows Hello for Business or certificates."],
+        "auth-02": ["Require phishing-resistant authentication strength for administrators, then for sensitive populations."],
+        "auth-03": ["Use Microsoft Authenticator number matching as an interim measure if needed.", "This method is not equivalent to phishing-resistant MFA."],
+        "auth-04": ["Reduce SMS and voice calls after users enroll in replacement methods and support is ready."],
+        "auth-05": ["Control Temporary Access Pass: identity verification, short lifetime and one-time use where possible."],
+        "auth-06": ["Configure SSPR if appropriate; validate writeback and on-premises dependencies for hybrid identities."],
+        "auth-07": ["Apply password protection and banned terms according to licensing, including in on-premises AD."],
+        "auth-14": ["Disable app passwords from the legacy MFA portal.", "App passwords rely on legacy authentication and bypass modern multifactor authentication flows. Check dependencies before disabling them."],
+        "auth-15": ["Clear Trusted IPs from the legacy MFA portal.", "Trusted IPs can bypass multifactor authentication for sign-ins from configured ranges. Check dependencies before removing them."],
+        "auth-16": ["Ensure Remember multifactor authentication on trusted device is disabled in the legacy MFA portal.", "This setting can extend the period during which users are not prompted for MFA again on a device. Prefer Conditional Access session controls."],
+        "auth-17": ["Create an authentication context that requires at least phishing-resistant MFA.", "Associate the context with a Conditional Access policy whose grant control requires the Phishing-resistant MFA authentication strength, then publish and test the context with the targeted applications or actions."],
+        "CA-001": ["Block legacy authentication for all users and all resources.", "Replace legacy clients and SMTP AUTH Basic; also review Exchange settings."],
+        "CA-002": ["Require phishing-resistant MFA for identified privileged roles and accounts.", "Enroll and test authentication methods before enabling the policy."],
+        "CA-003": ["Require MFA for all users and all resources, including external users.", "Check emergency exclusions and non-interactive flows. Service principals are not covered."],
+        "CA-004": ["Require a compliant device for administration.", "Provide a working managed workstation and preserve emergency access."],
+        "CA-005": ["Require compliance for sensitive applications or define an explicit BYOD strategy.", "Adapt by platform and app; do not require a tenant-managed device for guests without analysis."],
+        "CA-006": ["Remediate high sign-in risk with suitable MFA or block access.", "P2 required; test users who have not registered an authentication method."],
+        "CA-007": ["Remediate high user risk securely, or block access and handle through support.", "P2 required; choose a control suitable for password and passwordless accounts; validate SSPR/writeback if used."],
+        "CA-008": ["Protect security information registration and account recovery.", "Test first-time enrollment and Temporary Access Pass; avoid circular dependencies."],
+        "CA-009": ["Block device code when there is no business need.", "Inventory and test CLI, devices and tools; keep any exception minimal and temporary."],
+        "auth-08": ["Export the baseline and test rollback and emergency accounts before each rollout wave."],
+        "auth-09": ["Validate new requirements in Report-only and with What If without removing active protections.", "Review a representative business cycle; these tools do not prove end-to-end functionality."],
+        "auth-10": ["When migrating from Security defaults, test replacement policies and switch immediately to an active baseline.", "Do not leave replacement policies in Report-only or combine the two mechanisms."],
+        "auth-11": ["Enable additional requirements for the pilot, then roll out in waves while maintaining a baseline for everyone else."],
+        "auth-12": ["Test sign-ins, denials, recovery and integrations end to end."],
+        "auth-13": ["Define a stop condition for any wave that makes a critical app, support or recovery path unusable."],
+        "apps-01": ["Set Assignment required = Yes for compatible apps and assign authorized users.", "Verify licensing requirements for group-based assignments."],
+        "apps-02": ["Verify roles and permissions within applications and APIs."],
+        "apps-03": ["Review application permissions and service principal authorizations.", "Required user assignment does not control app-only calls."],
+        "apps-04": ["Remove unnecessary Graph permissions, consents and assignments after owner approval."],
+        "apps-05": ["Require an accountable owner, periodic review and permission rationale for every application."],
+        "apps-06": ["Prefer managed identities or workload federation; protect and rotate other credentials and alert on expiry."],
+        "apps-07": ["Migrate user accounts used for automation; avoid blanket MFA exclusions without a migration plan and compensating controls."],
+        "apps-08": ["Review redirect URIs, single-/multi-tenant configuration and OAuth flows, including Authorization Code with PKCE where applicable."],
+        "apps-09": ["Handle workload identities separately and verify eligibility for Workload ID policies.", "User MFA does not protect client credentials; managed identities are not covered in the same way."],
+        "b2b-01": ["Inventory partners by tenant ID, applications and authorized populations."],
+        "b2b-02": ["After inventory, restrict inbound and outbound cross-tenant B2B access to approved needs."],
+        "b2b-03": ["Configure B2B collaboration and B2B direct connect separately, including Teams shared channels."],
+        "b2b-04": ["Assess partner controls before trusting their MFA or compliance claims; test the trust configuration."],
+        "b2b-05": ["Use domain restrictions for invitations, but do not treat them as revoking existing access or replacing cross-tenant settings."],
+        "b2b-06": ["Review existing guests and their access, including identities that are not from a partner Entra tenant."],
+        "b2b-07": ["Assign each guest a sponsor, business reason, expiry and access review; define how access expires."],
+        "b2b-08": ["Align Teams, SharePoint and OneDrive: minimize external sharing and disable anonymous links unless approved."],
+        "b2b-09": ["Evaluate Tenant Restrictions v2 to limit use of other tenants and identities from company devices.", "Requires network- or client-side enforcement; outbound B2B settings alone are insufficient."],
+        "lifecycle-01": ["Link customer account creation, profile changes and closure to a source of truth and access approval."],
+        "lifecycle-02": ["At the end of the customer relationship, block sign-in, revoke sessions and remove roles, groups and assignments under the business process."],
+        "lifecycle-03": ["Also disable accounts and sessions in target applications.", "Entra revocation does not instantly terminate every access token or application session."],
+        "lifecycle-04": ["Transfer ownership of applications, groups and resources before deleting an account."],
+        "m365-01": ["Inventory licenses and service plans assigned to customers, then disable every Microsoft 365 service that is not required.", "Check dependencies before disabling a plan. Include Exchange, SharePoint/OneDrive, Teams, Forms, Sway, Stream, Planner, Project, Power Apps, Power Automate, Power BI/Fabric, Viva, Clipchamp, Loop and Copilot according to available licenses."],
+        "m365-02": ["Disable unapproved Microsoft 365 self-service purchases and trials per product, and monitor newly introduced products.", "There is no single switch for all products and the change does not cancel existing purchases or trials; inventory and address them separately."],
+        "m365-03": ["Limit Microsoft 365 group creation to an approved creators group that excludes customers.", "This also reduces creation in Teams, group-connected SharePoint sites, Planner, Viva Engage and other dependent services; some administrative roles retain creation capabilities."],
+        "m365-04": ["Disable unrestricted SharePoint site and subsite creation and the shared-library option in OneDrive.", "This does not block sites created with a Microsoft 365 group or team; also apply M365-03."],
+        "m365-05": ["Do not provision OneDrive or grant SharePoint to customers without a need; otherwise use dedicated sites and explicit authorization groups.", "Avoid broad permissions such as Everyone except external users: customer members are part of the organization and can be included."],
+        "m365-06": ["Set SharePoint and OneDrive sharing to the most restrictive level, disable Anyone links and use Specific people as the default link type.", "Only people in your organization includes customer members. Also control site permissions, expiration, domains and groups allowed to share."],
+        "m365-07": ["Disable Teams for customers without a need; otherwise restrict team creation, external access, guests, shared channels, meetings and apps with dedicated policies.", "The group-creation restriction controls team creation but not every Teams feature. Test direct URLs, mobile clients and third-party apps."],
+        "m365-08": ["Do not create Exchange mailboxes for customers without a need; otherwise disable unused protocols and features, SMTP AUTH Basic and unapproved external forwarding.", "An existing license or mailbox must be addressed explicitly. Conditional Access does not replace Exchange protocol and transport settings."],
+        "m365-09": ["Restrict production, trial and developer Power Platform environment creation to administrators and apply data policies to connectors.", "Restrictions do not automatically remediate existing environments, apps, flows, connections or trials; inventory and correct them."],
+        "m365-10": ["Disable Power BI/Fabric for customers without a need; otherwise restrict workspace creation, external sharing, Publish to web, export and trial features in tenant settings.", "Keep customer groups separate from groups allowed to create or publish content and review existing workspaces."],
+        "m365-11": ["Disable unneeded service plans for Forms, Sway, Stream, Bookings, Planner, Project, Visio, Viva, Clipchamp, Loop, Copilot and newly included apps.", "Review products and dependencies regularly: a bundled license can enable new services without changing Entra roles."],
+        "m365-12": ["Test a customer account through the Microsoft 365 app launcher, direct URLs, mobile clients and APIs, then inventory existing resources.", "Expected: only explicitly approved services and content are accessible; hiding a launcher tile is not an access control."],
+        "m365-13": ["Apply suitable Purview controls to customer data: DLP, sensitivity labels and retention policies.", "Depending on licensing, cover Exchange, SharePoint, OneDrive, Teams, Microsoft 365 Groups, Power BI/Fabric and Copilot. Start DLP in simulation and validate retention periods with business and legal owners."],
+        "m365-14": ["Enable and test unified Microsoft 365 auditing, retention and alerts for sharing, creation, export and policy changes.", "Verify the events available for each workload and license; export to the SIEM when native retention or correlation is insufficient."],
+        "operations-01": ["Collect available audit, user sign-in, service principal and managed identity logs in an appropriate destination."],
+        "operations-02": ["Define retention, read permissions, export protection and log collection budget."],
+        "operations-03": ["Alert on emergency access, privileged role assignments, Conditional Access changes, sensitive consents and new app credentials."],
+        "operations-04": ["Monitor federation and domain changes, privileged authentication methods and cross-tenant settings."],
+        "operations-05": ["Test alert delivery to the on-call team, with an owner and response time."],
+        "operations-06": ["Document incident response: contain the account, revoke sessions, remove malicious consent, rotate exposed secrets and preserve evidence."],
+        "operations-07": ["For hybrid identity, harden AD, Entra Connect/Cloud Sync servers and their accounts."],
+        "operations-08": ["Extend the work to Microsoft 365 and Azure: email, endpoints, sharing, data and RBAC."],
+        "operations-09": ["Assign the SOC a daily review of critical alerts, risky identities and privileged changes."],
+        "operations-10": ["Schedule weekly reviews of sign-in failures, exclusions and support incidents during rollout."],
+        "operations-11": ["Schedule monthly reviews of sensitive permissions, expiring secrets, guests without sponsors and configuration drift."],
+        "operations-12": ["Schedule quarterly emergency-access tests, role and external-access reviews, and recovery exercises."],
+        "test-01": ["Test an authorized customer member, using a compliant device if required and an accepted authentication method.", "Expected: access to the app and only its authorized functions."],
+        "test-02": ["Test a customer member who is not assigned to an app with assignment required.", "Expected: access denied, even after MFA."],
+        "test-03": ["Test an administrator using a method that is not phishing-resistant.", "Expected: denied for resources covered by the requirement."],
+        "test-04": ["Test a client using legacy authentication.", "Expected: denied; replace the integration or document a temporary exception."],
+        "test-05": ["Test an unmanaged device accessing a sensitive application.", "Expected: denied or handled by the defined restricted BYOD path."],
+        "test-06": ["Test app registration and consent by a standard member.", "Expected: denied or routed through the intended approval process."],
+        "test-07": ["Test whether a guest can read another profile, including through an API.", "Expected: denied according to the selected restriction."],
+        "test-08": ["Test an approved partner and then an unapproved partner.", "Expected: least-privilege access for the first; denied for the second."],
+        "test-09": ["Test first-time enrollment and recovery after losing an authentication method.", "Expected: controlled identity verification for recovery or enrollment."],
+        "test-10": ["Test automation and application identities.", "Expected: workflows succeed with only the permissions they need."],
+        "test-11": ["Test both emergency accounts and confirm their alerts are received.", "Expected: administration works and the on-call team receives an alert."],
+        "test-12": ["Test the end of a customer relationship.", "Expected: new sign-ins are blocked and application access is removed within the agreed timeframe."],
+        "test-13": ["Attempt personal-device registration with a standard customer account.", "Expected: denied when customer registration is not allowed."],
+        "test-14": ["Attempt to join a device to the tenant with a standard customer account.", "Expected: denied; the joining account is not made a local administrator."],
+        "test-15": ["Test the Register or join devices action with an exception-group account, then with a customer outside the group.", "Expected: MFA is required and access is allowed only for the intended group; other customers remain blocked."],
+        "test-16": ["Test Intune/MDM enrollment if required, and app access from an unregistered customer device.", "Expected: MDM works for the approved population and unmanaged customers follow the intended app-access path."],
+        "test-17": ["With a customer account, attempt to create a group, team, SharePoint site, Power Platform environment and self-service trial.", "Expected: every unapproved creation is denied, including through direct URLs or APIs."],
+        "test-18": ["Test SharePoint/OneDrive sharing between two customer members and to an external address.", "Expected: no implicit customer-to-customer access; anonymous sharing is denied and named sharing is limited to the approved scenario."],
+        "test-19": ["Test the Microsoft 365 app launcher and direct service URLs with a customer account.", "Expected: only explicitly authorized workloads and content are accessible."],
+        "test-20": ["Attempt to share sensitive data and search for the event in Microsoft 365 audit.", "Expected: DLP blocks or reports according to policy, an actionable alert is generated and the event remains searchable for the required period."],
+        "rollback-01": ["Record previous values before each wave and identify who is authorized to restore them."],
+        "rollback-02": ["Test how to identify a misconfigured policy and use emergency access."],
+        "rollback-03": ["Plan to return only the faulty new policy to Report-only or restore its previous scope.", "Keep other protections active. Returning to Security defaults requires a coordinated switch, not parallel activation."],
+        "rollback-04": ["Plan targeted restoration of non-Conditional Access settings or correction of delegated permissions."],
+        "rollback-05": ["Retest critical user journeys and document the cause before retrying."],
+        "rollback-06": ["Document each exception: control, identity, rationale, accepted risk, compensating control, approver, owner and expiry."],
+        "close-01": ["Confirm two emergency accounts are tested, protected and monitored."],
+        "close-02": ["Confirm ordinary administrators are covered by phishing-resistant MFA in the P1/P2 track."],
+        "close-03": ["Confirm standing privileges are justified and PIM is used where available."],
+        "close-04": ["Confirm the chosen authentication baseline covers all users, with named approved exceptions."],
+        "close-05": ["Confirm legacy authentication is blocked and remaining dependencies are addressed."],
+        "close-06": ["Confirm app creation, consent, invitations and external collaboration are governed."],
+        "close-07": ["Confirm application owners reviewed critical apps and their permissions."],
+        "close-08": ["Confirm logs are collected, alert delivery was tested end to end and support is ready."],
+        "close-09": ["Obtain approval for testing, rollback, residual risks and controls unavailable due to licensing."]
+      },
+      references: {
+        "entra/agent-id/agent-blueprint": "Microsoft Entra agent identity blueprints",
+        "entra/identity/conditional-access/plan-conditional-access": "Plan, test and deploy Conditional Access",
+        "entra/fundamentals/licensing": "Microsoft Entra licensing",
+        "entra/fundamentals/security-defaults": "Security defaults and migration to Conditional Access",
+        "entra/architecture/ops-guide-ops": "Microsoft Entra security operations guide",
+        "entra/identity/enterprise-apps/plan-an-application-integration": "Inventory applications, users and access",
+        "entra/external-id/tenant-configurations": "Workforce and External tenant configurations",
+        "entra/identity/role-based-access-control/security-emergency-access": "Emergency access account recommendations",
+        "entra/identity/authentication/concept-mandatory-multifactor-authentication": "Mandatory MFA for Microsoft services",
+        "entra/identity/role-based-access-control/best-practices": "Microsoft Entra role best practices",
+        "entra/architecture/secure-best-practices": "Secure identities and administrative workstations",
+        "entra/id-governance/privileged-identity-management/pim-configure": "Privileged Identity Management: just-in-time access",
+        "azure/role-based-access-control/elevate-access-global-admin": "Elevate access to manage Azure subscriptions and management groups",
+        "entra/identity/role-based-access-control/admin-units-restricted-management": "Restricted management administrative units",
+        "entra/identity/enterprise-apps/application-properties": "Enterprise application properties",
+        "entra/identity/authentication/how-to-authentication-methods-manage": "Manage authentication methods by group",
+        "entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings": "Configure Microsoft Entra role settings in PIM",
+        "entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings": "Configure Azure resource role settings in PIM",
+        "entra/identity/role-based-access-control/protected-actions-overview": "Protect sensitive Microsoft Entra actions",
+        "entra/identity/authentication/concept-sspr-howitworks#notifications": "SSPR password reset notifications",
+        "entra/identity/authentication/how-to-plan-password-scramble-phishing-resistant-passwordless-authentication": "Remove password usage from Microsoft Entra ID",
+        "entra/identity/conditional-access/concept-conditional-access-conditions#device-platforms": "Conditional Access device platform conditions",
+        "entra/fundamentals/users-default-permissions": "Default user permissions and restrictions",
+        "microsoft-365/solutions/manage-creation-of-groups": "Manage Microsoft 365 group creation",
+        "entra/identity/enterprise-apps/configure-user-consent": "Configure user consent to applications",
+        "entra/identity/enterprise-apps/configure-admin-consent-workflow": "Configure the admin consent workflow",
+        "entra/external-id/external-collaboration-settings-configure": "Configure invitations and external collaboration",
+        "entra/identity/devices/manage-device-identities": "Manage device identities and settings",
+        "entra/identity/conditional-access/concept-conditional-access-cloud-apps": "Target the Register or join devices action with Conditional Access",
+        "entra/identity/conditional-access/policy-all-users-device-registration": "Require MFA for device registration or join",
+        "entra/identity/devices/manage-stale-devices": "Identify and manage stale devices",
+        "entra/identity/devices/device-registration-how-it-works": "Understand the device registration process",
+        "intune/device-enrollment/windows/enable-automatic-mdm": "Configure Windows automatic MDM enrollment",
+        "entra/identity/authentication/concept-authentication-methods": "Authentication methods and security strength",
+        "entra/identity/authentication/concept-authentication-strengths": "Authentication strengths and phishing resistance",
+        "entra/identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context": "Configure an authentication context",
+        "entra/identity/authentication/how-to-mfa-number-match": "Number matching with Microsoft Authenticator",
+        "entra/identity/authentication/howto-authentication-temporary-access-pass": "Temporary Access Pass for enrollment and recovery",
+        "entra/identity/authentication/howto-sspr-deployment": "Plan a self-service password reset deployment",
+        "entra/identity/authentication/concept-password-ban-bad": "Password protection and banned passwords",
+        "entra/identity/authentication/howto-mfa-mfasettings": "Configure multifactor authentication settings",
+        "entra/identity/conditional-access/policy-block-legacy-authentication": "Block legacy authentication with Conditional Access",
+        "entra/identity/conditional-access/policy-all-users-mfa-strength": "Require MFA for all users",
+        "entra/identity/conditional-access/policy-all-users-device-compliance": "Require compliant devices to access resources",
+        "entra/id-protection/howto-identity-protection-configure-risk-policies": "Configure risk policies and remediation",
+        "entra/identity/conditional-access/policy-all-users-security-info-registration": "Secure security information registration",
+        "entra/identity/conditional-access/policy-block-authentication-flows": "Block the device code authentication flow",
+        "entra/identity/enterprise-apps/what-is-access-management": "Restrict an app to assigned users",
+        "entra/identity-platform/howto-add-app-roles-in-apps": "Application roles and access control",
+        "entra/identity-platform/permissions-consent-overview": "Delegated and application permissions",
+        "entra/identity/enterprise-apps/manage-application-permissions": "Review and revoke application permissions",
+        "entra/identity-platform/security-best-practices-for-app-registration": "Application registration security best practices",
+        "entra/workload-id/workload-identities-overview": "Secure application credentials and workload identities",
+        "entra/architecture/secure-service-accounts": "Secure Microsoft Entra service accounts",
+        "entra/identity-platform/v2-oauth2-auth-code-flow": "Authorization Code flow and PKCE",
+        "entra/identity/conditional-access/workload-identity": "Conditional Access for workload identities",
+        "entra/external-id/cross-tenant-access-overview": "Cross-tenant access settings overview",
+        "entra/external-id/cross-tenant-access-settings-b2b-collaboration": "Configure MFA and device trust between tenants",
+        "entra/external-id/allow-deny-list": "Allow or block invitations by domain",
+        "entra/id-governance/manage-guest-access-with-access-reviews": "Review guest access",
+        "entra/id-governance/entitlement-management-external-users": "Govern the lifecycle of external users",
+        "sharepoint/turn-external-sharing-on-or-off": "Limit external sharing in SharePoint and OneDrive",
+        "microsoftteams/guest-access": "Configure and govern guest access in Teams",
+        "entra/external-id/tenant-restrictions-v2": "Tenant Restrictions v2",
+        "entra/id-governance/what-is-identity-lifecycle-management": "Identity lifecycle governance",
+        "entra/identity/users/users-revoke-access": "Revoke user access and sessions",
+        "entra/identity/enterprise-apps/overview-assign-app-owners": "Manage enterprise application owners",
+        "entra/fundamentals/how-to-manage-groups": "Manage group owners",
+        "microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell": "Disable unneeded Microsoft 365 services",
+        "microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell": "Manage self-service purchases and trials",
+        "sharepoint/manage-site-creation": "Manage SharePoint site creation",
+        "microsoftteams/communicate-with-users-from-other-organizations": "Manage external and guest access in Teams",
+        "power-platform/admin/control-environment-creation": "Control Power Platform environment creation",
+        "power-platform/admin/wp-data-loss-prevention": "Apply Power Platform data policies",
+        "purview/dlp-learn-about-dlp": "Protect data with Microsoft Purview DLP",
+        "purview/retention": "Manage Microsoft 365 data retention",
+        "purview/audit-solutions-overview": "Audit Microsoft 365 activity with Microsoft Purview",
+        "entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs": "Integrate Microsoft Entra logs with Azure Monitor",
+        "entra/architecture/security-operations-introduction": "Security operations monitoring guide",
+        "azure/azure-monitor/alerts/action-groups": "Create and test Azure Monitor action groups",
+        "security/operations/incident-response-playbook-compromised-malicious-app": "Respond to compromised or malicious applications",
+        "entra/architecture/protect-m365-from-on-premises-attacks": "Protect Microsoft 365 from on-premises attacks",
+        "security/zero-trust/microsoft-365-zero-trust": "Deploy a Zero Trust approach for Microsoft 365"
+      }
+    };
+
+    const frenchUi = {
+      brand: "Sécurité des identités", masthead: "Plan de sécurisation · 30 jours", language: "Langue", roadmap: "Feuille de route", referencePlan: "Plan de référence", reset: "Réinitialiser le suivi", declarative: "Suivi déclaratif. Aucune modification du tenant.",
+      title: "Sécurisation Workforce", subtitle: "Revue des contrôles et plan d’action client.", actions: "Gestion du suivi", import: "Importer", export: "Exporter", exportCsv: "Exporter CSV", print: "Imprimer", progress: "Avancement global", applicable: "des sujets applicables", done: "Sujets traités", doing: "En cours", todo: "À traiter", organization: "Organisation / tenant", organizationPlaceholder: "Nom de l’organisation", coordinator: "Responsable du suivi", coordinatorPlaceholder: "Nom ou équipe", saving: "Sauvegarde locale", na: "non applicable", search: "Rechercher", searchPlaceholder: "Sujet, responsable, note, CA-001…", status: "Statut", allStatuses: "Tous les statuts", statuses: { todo: "À traiter", doing: "En cours", done: "Traité", na: "Non applicable" },
+      expand: "Déplier les phases", collapse: "Replier les phases", allTopics: "Tous les sujets", clearFilters: "Effacer les filtres", noMatch: "Aucun sujet ne correspond.", footnote: "Avancement déclaré, hors sujets non applicables. Ce suivi ne constitue pas une certification de sécurité. Les sources Microsoft Learn documentent les recommandations et les fonctionnalités ; les choix de périmètre, les exceptions et les échéances restent à adapter à votre contexte.", fullPlan: "Consulter le plan complet", noscript: "JavaScript doit être activé pour utiliser le suivi. Le plan complet reste disponible dans le README.",
+      details: "Détails et suivi", references: "Références officielles Microsoft Learn", openLearn: "Ouvrir Microsoft Learn dans un nouvel onglet", owner: "Responsable", due: "Échéance", notes: "Notes / preuves", notePlaceholder: "Décision, référence de preuve ou justification de non-applicabilité. Aucun secret.", completedOn: "Traité le", statusLabel: "Statut", chart: "sujets traités", chartMiddle: "sur", chartEnd: "applicables ;", phaseProgress: "Avancement :",
+      customTask: "Activité personnalisée", deleteTask: "Supprimer l’activité", deleteTaskTitle: "Supprimer cette activité ?", deleteTaskConfirm: "L’activité et toutes ses données de suivi seront définitivement supprimées.", taskDeleted: "Activité supprimée.",
+      replaceTitle: "Remplacer le suivi ?", resetTitle: "Réinitialiser le suivi ?", cancel: "Annuler", confirm: "Confirmer", exportPrepared: "Export JSON préparé. Conservez ce fichier dans un emplacement protégé.", csvPrepared: "Export CSV préparé avec toutes les données du plan et du suivi.", importInvalid: "Import refusé : ", importTooLarge: "Le fichier dépasse la limite de 2 Mo.", importConfirm: "Le fichier remplacera le suivi actuel, y compris les notes. Exportez d’abord les données à conserver. Organisation : ", notProvided: "non renseignée", imported: "Suivi importé.", resetDone: "Suivi réinitialisé.", resetConfirm: "Toutes les cases, notes et informations du suivi seront effacées sur cet appareil. Exportez d’abord les données à conserver.", saveUnavailable: "Sauvegarde locale indisponible. Exportez le suivi avant de fermer.", saveFailure: "Échec de sauvegarde locale. Exportez le suivi avant de fermer.", savedAt: "Enregistré sur cet appareil à", savingNow: "Enregistrement en cours…", saveConflict: "Suivi modifié dans un autre onglet. Exportez vos changements, puis rechargez la page.", restored: "Suivi local restauré", localInvalid: "Données locales indisponibles ou invalides. Importez un export valide ou exportez votre nouveau suivi.", invalidData: "Données invalides pour le sujet ", formatError: "Format ou version de suivi incompatible.", searchCount: "sujet", searchSeparator: "/", searchItems: "sujets", phaseScope: "Vue d’ensemble", stageDays: "J", naCount: "non applicable", exportPrefix: "workforce"
+    };
+
+    const copy = () => state.language === "en" ? english.ui : frenchUi;
+    const tagsCopy = () => tagUi[state.language === "en" ? "en" : "fr"];
+    const phaseCopy = phase => state.language === "en" ? english.phases[phase.id] : phase;
+    const taskCopy = task => state.language === "en" ? english.tasks[task[0]] || [task[1], task[2]] : task.slice(1);
+    const referenceCopy = reference => state.language === "en" ? english.references[reference.url.replace("https://learn.microsoft.com/en-us/", "")] || reference.title : reference.title;
+
+    const STORAGE_KEY = "entra-workforce-checklist-v1";
+    const PLAN_ID = "workforce-2026-09-v1";
+    const PLAN_VERSION = "2026.10.9";
+    const PLAN_RELEASE_DATE = "2026-10-20";
+    const statuses = { todo: "\u00c0 traiter", doing: "En cours", done: "Trait\u00e9", na: "Non applicable" };
+    const tagDefinitions = {
+      priority: ["P1", "P2", "P3", "P4", "P5"],
+      criticity: ["low", "medium", "high", "major"],
+      impact: ["low", "medium", "high", "major"]
+    };
+    const tagUi = {
+      fr: { none: "Aucun tag", all: "Tous", priority: "Priorité", criticity: "Criticité", impact: "Impact", low: "Faible", medium: "Moyenne", high: "Élevée", major: "Majeure" },
+      en: { none: "No tag", all: "All", priority: "Priority", criticity: "Criticality", impact: "Impact", low: "Low", medium: "Medium", high: "High", major: "Major" }
+    };
+    const basePhaseTasks = new Map(phases.map(phase => [phase.id, phase.tasks]));
+    const baseTaskIds = new Set(phases.flatMap(phase => phase.tasks).map(task => task[0]));
+    let tasks = phases.flatMap(phase => phase.tasks);
+    const retiredTaskIds = new Set(["inventory-01", "inventory-02", "inventory-03", "inventory-04", "inventory-05", "inventory-06", "inventory-07", "inventory-08", "inventory-09"]);
+    const element = id => document.getElementById(id);
+    const emptyTags = () => ({ priority: "", criticity: "", impact: "" });
+    const emptyTask = () => ({ status: "todo", owner: "", due: "", note: "", completedAt: "", tags: emptyTags() });
+    const newState = (language = "fr") => ({ version: 1, planId: PLAN_ID, planVersion: PLAN_VERSION, planReleasedAt: PLAN_RELEASE_DATE, language, organization: "", coordinator: "", updatedAt: "", customTasks: [], tasks: Object.fromEntries([...baseTaskIds].map(taskId => [taskId, emptyTask()])) });
+    let state = newState();
+    let storageBlocked = false;
+    let selectedPhase = "all";
+    let expandedAll = false;
+    let saveTimer;
+    let pendingImport = null;
+    let pendingAction = null;
+    let pendingTaskId = null;
+    let printSnapshot = null;
+
+    function validDate(value) {
+      if (value === "") return true;
+      return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+    }
+
+    function validTimestamp(value) {
+      return value === "" || (/^\d{4}-\d{2}-\d{2}T/.test(value) && Number.isFinite(Date.parse(value)));
+    }
+
+    function validTags(value) {
+      return value && typeof value === "object" && !Array.isArray(value) &&
+        Object.entries(tagDefinitions).every(([key, values]) => typeof value[key] === "string" && (value[key] === "" || values.includes(value[key])));
+    }
+
+    function syncCustomTasks() {
+      for (const phase of phases) {
+        const customTasks = state.customTasks
+          .filter(task => task.phaseId === phase.id)
+          .map(task => [task.id, task.title, task.hint]);
+        phase.tasks = [...basePhaseTasks.get(phase.id), ...customTasks];
+      }
+      tasks = phases.flatMap(phase => phase.tasks);
+    }
+
+    function validateState(candidate) {
+      const text = (value, limit) => typeof value === "string" && value.length <= limit;
+      const customTasks = candidate?.customTasks === undefined ? [] : candidate.customTasks;
+      const phaseIds = new Set(phases.map(phase => phase.id));
+      if (!Array.isArray(customTasks) || customTasks.length > 500) throw new Error(copy().formatError);
+      const customTaskIds = new Set();
+      for (const task of customTasks) {
+        if (!task || !text(task.id, 80) || !/^custom-[a-zA-Z0-9-]+$/.test(task.id) ||
+            baseTaskIds.has(task.id) || customTaskIds.has(task.id) || !phaseIds.has(task.phaseId) ||
+            !text(task.title, 500) || task.title.trim() === "" || !text(task.hint, 2000)) throw new Error(copy().formatError);
+        customTaskIds.add(task.id);
+      }
+      const acceptedTaskIds = new Set([...baseTaskIds, ...customTaskIds]);
+      if (!candidate || candidate.version !== 1 || candidate.planId !== PLAN_ID ||
+          !text(candidate.organization, 200) || !text(candidate.coordinator, 200) ||
+          !text(candidate.updatedAt, 40) || !validTimestamp(candidate.updatedAt) ||
+          (candidate.planVersion !== undefined && !text(candidate.planVersion, 30)) ||
+          (candidate.planReleasedAt !== undefined && (!text(candidate.planReleasedAt, 10) || !validDate(candidate.planReleasedAt))) ||
+          !candidate.tasks || typeof candidate.tasks !== "object" || Array.isArray(candidate.tasks) ||
+            Object.keys(candidate.tasks).some(taskId => !acceptedTaskIds.has(taskId) && !retiredTaskIds.has(taskId))) throw new Error(copy().formatError);
+      const clean = newState();
+      clean.language = candidate.language === "en" ? "en" : "fr";
+      clean.organization = candidate.organization;
+      clean.coordinator = candidate.coordinator;
+      clean.updatedAt = candidate.updatedAt;
+          clean.customTasks = customTasks.map(task => ({ id: task.id, phaseId: task.phaseId, title: task.title.trim(), hint: task.hint.trim() }));
+          for (const taskId of acceptedTaskIds) {
+        if (!Object.hasOwn(candidate.tasks, taskId)) continue;
+        const item = candidate.tasks[taskId];
+        const tags = item?.tags === undefined ? emptyTags() : item.tags;
+        if (!item || !text(item.status, 5) || !Object.hasOwn(statuses, item.status) ||
+            !text(item.owner, 200) || !text(item.note, 5000) || !text(item.due, 10) || !validDate(item.due) ||
+            !text(item.completedAt, 40) || !validTimestamp(item.completedAt) ||
+            !validTags(tags) ||
+            (item.status === "done" && !item.completedAt) || (item.status !== "done" && item.completedAt !== "")) {
+          throw new Error(copy().invalidData + taskId + ".");
+        }
+        clean.tasks[taskId] = { status: item.status, owner: item.owner, due: item.due, note: item.note, completedAt: item.completedAt, tags: { priority: tags.priority, criticity: tags.criticity, impact: tags.impact } };
+      }
+      for (const taskId of customTaskIds) if (!Object.hasOwn(clean.tasks, taskId)) clean.tasks[taskId] = emptyTask();
+      return clean;
+    }
+
+    function announce(message, error = false) {
+      element("notice").textContent = message;
+      element("notice").classList.toggle("error", error);
+      element("notice").hidden = false;
+    }
+
+    function storageWarning(message) {
+      element("save-status").textContent = message;
+      element("save-status").dataset.error = "true";
+    }
+
+    function persist() {
+      clearTimeout(saveTimer);
+      if (storageBlocked) {
+        storageWarning(copy().saveUnavailable);
+        return;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        element("save-status").dataset.error = "false";
+        element("save-status").textContent = copy().savedAt + " " + new Date().toLocaleTimeString(state.language === "en" ? "en-CA" : "fr-CA", { hour: "2-digit", minute: "2-digit" });
+      } catch {
+        storageWarning(copy().saveFailure);
+      }
+    }
+
+    function changed(immediate = false) {
+      state.updatedAt = new Date().toISOString();
+      clearTimeout(saveTimer);
+      if (immediate) persist();
+      else {
+        element("save-status").textContent = copy().savingNow;
+        saveTimer = setTimeout(persist, 250);
+      }
+    }
+
+    function count(phaseTasks = tasks) {
+      const result = { todo: 0, doing: 0, done: 0, na: 0, applicable: 0, percent: 0 };
+      phaseTasks.forEach(task => result[state.tasks[task[0]].status]++);
+      result.applicable = phaseTasks.length - result.na;
+      result.percent = result.applicable ? Math.round(result.done / result.applicable * 100) : 0;
+      return result;
+    }
+
+    function updateProgress() {
+      const totals = count();
+      element("done-count").textContent = totals.done;
+      element("doing-count").textContent = totals.doing;
+      element("remaining-count").textContent = totals.todo;
+      element("percentage").textContent = totals.applicable ? totals.percent + " %" : "N/A";
+      element("na-count").textContent = totals.na + " " + copy().na + (totals.na > 1 ? (state.language === "en" ? "" : "s") : "") + " / " + tasks.length + " " + copy().searchItems;
+      const chart = element("chart");
+      chart.setAttribute("aria-label", totals.done + " " + copy().chart + " " + copy().chartMiddle + " " + totals.applicable + " " + copy().chartEnd + " " + totals.doing + " " + copy().doing.toLowerCase() + ".");
+      const context = chart.getContext("2d");
+      if (context) {
+        context.clearRect(0, 0, 240, 240);
+        context.lineWidth = 13;
+        context.beginPath(); context.arc(120, 120, 103, 0, Math.PI * 2); context.strokeStyle = "#dfe6df"; context.stroke();
+        if (totals.done && totals.applicable) {
+          context.beginPath(); context.arc(120, 120, 103, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * totals.done / totals.applicable); context.strokeStyle = "#146341"; context.stroke();
+        }
+        if (totals.doing && totals.applicable) {
+          context.beginPath(); context.arc(120, 120, 103, -Math.PI / 2 + Math.PI * 2 * totals.done / totals.applicable, -Math.PI / 2 + Math.PI * 2 * (totals.done + totals.doing) / totals.applicable); context.strokeStyle = "#b77d18"; context.stroke();
+        }
+      }
+      for (const phase of phases) {
+        const values = count(phase.tasks);
+        element("nav-count-" + phase.id).textContent = values.done + "/" + values.applicable;
+        element("phase-count-" + phase.id).textContent = values.done + " / " + values.applicable;
+        element("phase-progress-" + phase.id).value = values.percent;
+      }
+      element("nav-count-all").textContent = totals.done + "/" + totals.applicable;
+    }
+
+    function make(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function makeField(caption, control) {
+      const label = make("label", "field", caption);
+      label.htmlFor = control.id;
+      label.append(control);
+      return label;
+    }
+
+    function tagValueLabel(value) {
+      return tagsCopy()[value] || value;
+    }
+
+    function populateTagSelect(select, key, filter = false) {
+      const current = select.value;
+      const first = make("option", "", filter ? tagsCopy().all : tagsCopy().none);
+      first.value = filter ? "all" : "";
+      select.replaceChildren(first);
+      for (const value of tagDefinitions[key]) {
+        const option = make("option", "", tagValueLabel(value));
+        option.value = value;
+        select.append(option);
+      }
+      select.value = [...select.options].some(option => option.value === current) ? current : first.value;
+    }
+
+    function applyLanguage() {
+      const text = copy();
+      const language = state.language;
+      document.documentElement.lang = language;
+      document.title = language === "en" ? "Workforce | Security tracker" : "Workforce | Suivi de sécurisation";
+      element("language-label").textContent = text.language;
+      element("language-selector").setAttribute("aria-label", text.language);
+      element("masthead-caption").textContent = text.masthead;
+      element("plan-version").textContent = "Version " + PLAN_VERSION;
+      element("plan-version").title = language === "en" ? "View version history" : "Consulter l’historique des versions";
+      document.querySelector(".brand span[style]").textContent = "/ " + text.brand;
+      element("sidebar").setAttribute("aria-label", text.roadmap);
+      element("roadmap-title").textContent = text.roadmap;
+      element("navigation").setAttribute("aria-label", text.roadmap);
+      element("reference-plan").textContent = text.referencePlan;
+      element("reset").textContent = text.reset;
+      element("reset-mobile").textContent = text.reset;
+      element("declarative-note").textContent = text.declarative;
+      element("page-title").textContent = text.title;
+      element("page-subtitle").textContent = text.subtitle;
+      element("top-actions").setAttribute("aria-label", text.actions);
+      element("import").textContent = text.import;
+      element("export").textContent = text.export;
+      element("export-csv").textContent = text.exportCsv;
+      element("print").textContent = text.print;
+      element("summary").setAttribute("aria-label", text.progress);
+      element("chart").setAttribute("aria-label", text.progress);
+      element("applicable-label").textContent = text.applicable;
+      element("done-label").textContent = text.done;
+      element("doing-label").textContent = text.doing;
+      element("todo-label").textContent = text.todo;
+      element("organization-label").textContent = text.organization;
+      element("organization").placeholder = text.organizationPlaceholder;
+      element("coordinator-label").textContent = text.coordinator;
+      element("coordinator").placeholder = text.coordinatorPlaceholder;
+      element("save-status").textContent = text.saving;
+      element("search-label").textContent = text.search;
+      element("search").placeholder = text.searchPlaceholder;
+      element("status-label").textContent = text.status;
+      for (const option of element("status-filter").options) option.textContent = option.value === "all" ? text.allStatuses : text.statuses[option.value];
+      for (const key of Object.keys(tagDefinitions)) {
+        element(key + "-filter-label").textContent = tagsCopy()[key];
+        populateTagSelect(element(key + "-filter"), key, true);
+      }
+      element("expand").textContent = element("expand").getAttribute("aria-expanded") === "true" ? text.collapse : text.expand;
+      element("list-title").textContent = selectedPhase === "all" ? text.allTopics : phaseCopy(phases.find(phase => phase.id === selectedPhase)).title;
+      element("empty-title").textContent = text.noMatch;
+      element("clear-filters").textContent = text.clearFilters;
+      element("footnote-copy").textContent = text.footnote;
+      element("full-plan").textContent = text.fullPlan;
+      element("noscript-note").textContent = text.noscript;
+      element("confirm-title").textContent = pendingAction === "reset" ? text.resetTitle : pendingAction === "delete-task" ? text.deleteTaskTitle : text.replaceTitle;
+      element("confirm-dialog").querySelector('[value="cancel"]').textContent = text.cancel;
+      element("confirm-dialog").querySelector('[value="confirm"]').textContent = text.confirm;
+    }
+
+    function syncTask(taskId) {
+      const item = state.tasks[taskId];
+      const row = element("task-" + taskId);
+      row.dataset.status = item.status;
+      element("check-" + taskId).checked = item.status === "done";
+      element("status-" + taskId).value = item.status;
+      element("badge-" + taskId).textContent = copy().statuses[item.status];
+      const tagList = element("tags-" + taskId);
+      tagList.replaceChildren();
+      for (const key of Object.keys(tagDefinitions)) {
+        element("tag-" + key + "-" + taskId).value = item.tags[key];
+        if (!item.tags[key]) continue;
+        tagList.append(make("span", "tag tag-" + key, tagsCopy()[key] + ": " + tagValueLabel(item.tags[key])));
+      }
+      const completed = element("completed-" + taskId);
+      completed.textContent = item.completedAt ? copy().completedOn + " " + new Date(item.completedAt).toLocaleString(state.language === "en" ? "en-CA" : "fr-CA") : "";
+      completed.hidden = !item.completedAt;
+    }
+
+    function setStatus(taskId, nextStatus) {
+      const item = state.tasks[taskId];
+      const wasDone = item.status === "done";
+      item.status = nextStatus;
+      item.completedAt = nextStatus === "done" ? (wasDone ? item.completedAt : new Date().toISOString()) : "";
+      syncTask(taskId);
+      changed(true);
+      updateProgress();
+      applyFilters();
+    }
+
+    function setTag(taskId, key, value) {
+      state.tasks[taskId].tags[key] = tagDefinitions[key].includes(value) ? value : "";
+      syncTask(taskId);
+      changed(true);
+      applyFilters();
+    }
+
+    function buildTask(task) {
+      const taskId = task[0];
+      const custom = state.customTasks.some(item => item.id === taskId);
+      const [title, hint] = taskCopy(task);
+      const row = make("article", "task");
+      row.id = "task-" + taskId;
+      const line = make("div", "task-line");
+      const checkbox = make("input");
+      checkbox.type = "checkbox";
+      checkbox.id = "check-" + taskId;
+      checkbox.addEventListener("change", () => setStatus(taskId, checkbox.checked ? "done" : "todo"));
+      const label = make("label", "task-label");
+      label.htmlFor = checkbox.id;
+      label.append(make("span", "task-id", custom ? copy().customTask : taskId.toUpperCase()), document.createTextNode(title));
+      const badge = make("span", "badge");
+      badge.id = "badge-" + taskId;
+      const tagList = make("div", "task-tags");
+      tagList.id = "tags-" + taskId;
+      line.append(checkbox, label, tagList, badge);
+      const details = make("details", "task-details");
+      const summary = make("summary", "", copy().details);
+      summary.setAttribute("aria-label", copy().details + ": " + taskId.toUpperCase());
+      const content = make("div", "detail-content");
+      if (hint) content.append(make("p", "hint", hint));
+      const taskLinks = taskReferences.get(taskId) || [];
+      if (taskLinks.length) {
+        const references = make("div", "learn-references");
+        references.append(make("strong", "", copy().references));
+        const links = make("ul");
+        for (const reference of taskLinks) {
+          const linkTitle = referenceCopy(reference);
+          const link = make("a", "", linkTitle);
+          link.href = reference.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.title = copy().openLearn;
+          link.setAttribute("aria-label", linkTitle + " - Microsoft Learn (" + (state.language === "en" ? "opens in a new tab" : "nouvel onglet") + ")");
+          const item = make("li");
+          item.append(link);
+          links.append(item);
+        }
+        references.append(links);
+        content.append(references);
+      }
+      const grid = make("div", "detail-grid");
+      const select = make("select");
+      select.id = "status-" + taskId;
+      for (const value of Object.keys(statuses)) {
+        const option = make("option", "", copy().statuses[value]); option.value = value; select.append(option);
+      }
+      select.addEventListener("change", () => setStatus(taskId, select.value));
+      grid.append(makeField(copy().statusLabel, select));
+      for (const [key, caption, type] of [["owner", copy().owner, "text"], ["due", copy().due, "date"]]) {
+        const input = make("input");
+        input.type = type;
+        input.id = key + "-" + taskId;
+        input.value = state.tasks[taskId][key];
+        if (key === "owner") input.maxLength = 200;
+        input.addEventListener("input", () => {
+          if (key === "due" && !validDate(input.value)) return;
+          state.tasks[taskId][key] = input.value;
+          changed();
+        });
+        grid.append(makeField(caption, input));
+      }
+      const tagGrid = make("div", "tag-grid");
+      for (const key of Object.keys(tagDefinitions)) {
+        const tagSelect = make("select");
+        tagSelect.id = "tag-" + key + "-" + taskId;
+        populateTagSelect(tagSelect, key);
+        tagSelect.addEventListener("change", () => setTag(taskId, key, tagSelect.value));
+        tagGrid.append(makeField(tagsCopy()[key], tagSelect));
+      }
+      const note = make("textarea");
+      note.id = "note-" + taskId;
+      note.maxLength = 5000;
+      note.value = state.tasks[taskId].note;
+      note.placeholder = copy().notePlaceholder;
+      note.addEventListener("input", () => { state.tasks[taskId].note = note.value; changed(); });
+      const completed = make("p", "completed-at");
+      completed.id = "completed-" + taskId;
+      content.append(grid, tagGrid, makeField(copy().notes, note), completed);
+      if (custom) {
+        const actions = make("div", "custom-task-actions");
+        const deleteButton = make("button", "danger", copy().deleteTask);
+        deleteButton.type = "button";
+        deleteButton.addEventListener("click", () => confirmTaskDeletion(taskId));
+        actions.append(deleteButton);
+        content.append(actions);
+      }
+      details.append(summary, content);
+      row.append(line, details);
+      return row;
+    }
+
+    function buildNavigation() {
+      const navigation = element("navigation");
+      navigation.replaceChildren();
+      for (const phase of [{ id: "all", short: copy().allTopics }, ...phases.map(item => ({ id: item.id, short: phaseCopy(item).short }))]) {
+        const button = make("button");
+        button.type = "button";
+        button.dataset.phase = phase.id;
+        button.setAttribute("aria-current", String(selectedPhase === phase.id));
+        const counter = make("span", "nav-count");
+        counter.id = "nav-count-" + phase.id;
+        button.append(make("span", "", phase.short), counter);
+        button.addEventListener("click", () => {
+          selectedPhase = phase.id;
+          if (phase.id !== "all") element("phase-" + phase.id).open = true;
+          applyFilters();
+        });
+        navigation.append(button);
+      }
+    }
+
+    function render() {
+      element("language-selector").value = state.language;
+      element("organization").value = state.organization;
+      element("coordinator").value = state.coordinator;
+      buildNavigation();
+      const checklist = element("checklist");
+      checklist.replaceChildren();
+      applyLanguage();
+      for (const phase of phases) {
+        const localized = phaseCopy(phase);
+        const section = make("details", "phase");
+        section.id = "phase-" + phase.id;
+        section.open = expandedAll || phase.id === "scope" || selectedPhase === phase.id;
+        const summary = make("summary");
+        const title = make("div", "phase-title");
+        title.append(make("h3", "", localized.title), make("span", "", localized.timing + " / " + localized.owner));
+        const progress = make("div", "phase-progress");
+        const counter = make("span"); counter.id = "phase-count-" + phase.id;
+        const bar = make("progress"); bar.id = "phase-progress-" + phase.id; bar.max = 100;
+        bar.setAttribute("aria-label", copy().phaseProgress + " " + localized.title);
+        progress.append(counter, bar);
+        summary.append(title, progress);
+        section.append(summary, make("p", "phase-note", localized.note));
+        phase.tasks.forEach(task => section.append(buildTask(task)));
+        section.addEventListener("toggle", updateExpandButton);
+        checklist.append(section);
+      }
+      tasks.forEach(task => syncTask(task[0]));
+      updateProgress();
+      applyFilters();
+    }
+
+    function normalize(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function applyFilters() {
+      const query = normalize(element("search").value.trim());
+      const filter = element("status-filter").value;
+      const tagFilters = Object.fromEntries(Object.keys(tagDefinitions).map(key => [key, element(key + "-filter").value]));
+      const hasTagFilter = Object.values(tagFilters).some(value => value !== "all");
+      let visible = 0;
+      for (const phase of phases) {
+        let phaseVisible = 0;
+        for (const task of phase.tasks) {
+          const item = state.tasks[task[0]];
+          const localizedPhase = phaseCopy(phase);
+          const localizedTask = taskCopy(task);
+          const localizedReferences = (taskReferences.get(task[0]) || []).map(referenceCopy);
+          const haystack = normalize([localizedPhase.title, localizedPhase.short, ...localizedTask, ...localizedReferences, item.owner, item.note, ...Object.values(item.tags), ...Object.values(item.tags).map(tagValueLabel)].join(" "));
+          const tagsMatch = Object.entries(tagFilters).every(([key, value]) => value === "all" || item.tags[key] === value);
+          const matches = (selectedPhase === "all" || selectedPhase === phase.id) &&
+            (filter === "all" || item.status === filter) && tagsMatch && (!query || haystack.includes(query));
+          const row = element("task-" + task[0]);
+          if (!matches && row.contains(document.activeElement)) element("status-filter").focus();
+          row.hidden = !matches;
+          if (matches) phaseVisible++;
+        }
+        const section = element("phase-" + phase.id);
+        section.hidden = phaseVisible === 0;
+        if (phaseVisible && (query || filter !== "all" || hasTagFilter)) section.open = true;
+        visible += phaseVisible;
+      }
+      element("list-title").textContent = selectedPhase === "all" ? copy().allTopics : phaseCopy(phases.find(phase => phase.id === selectedPhase)).title;
+      element("result-count").textContent = visible + " " + copy().searchCount + (visible > 1 ? (state.language === "en" ? "s" : "") : "") + " " + copy().searchSeparator + " " + tasks.length;
+      element("empty").hidden = visible > 0;
+      document.querySelectorAll("nav button").forEach(button => button.setAttribute("aria-current", String(button.dataset.phase === selectedPhase)));
+      updateExpandButton();
+    }
+
+    function updateExpandButton() {
+      const visible = [...document.querySelectorAll(".phase:not([hidden])")];
+      const allOpen = visible.length > 0 && visible.every(section => section.open);
+      element("expand").textContent = allOpen ? copy().collapse : copy().expand;
+      element("expand").setAttribute("aria-expanded", String(allOpen));
+    }
+
+    function clearFilters() {
+      selectedPhase = "all";
+      element("search").value = "";
+      element("status-filter").value = "all";
+      for (const key of Object.keys(tagDefinitions)) element(key + "-filter").value = "all";
+      applyFilters();
+    }
+
+    function confirmAction(action, message) {
+      pendingAction = action;
+      element("confirm-title").textContent = action === "reset" ? copy().resetTitle : action === "delete-task" ? copy().deleteTaskTitle : copy().replaceTitle;
+      element("confirm-description").textContent = message;
+      element("confirm-dialog").returnValue = "cancel";
+      element("confirm-dialog").showModal();
+    }
+
+    element("confirm-dialog").addEventListener("close", () => {
+      if (element("confirm-dialog").returnValue === "confirm") {
+        clearTimeout(saveTimer);
+        if (pendingAction === "delete-task") {
+          state.customTasks = state.customTasks.filter(task => task.id !== pendingTaskId);
+          delete state.tasks[pendingTaskId];
+          syncCustomTasks();
+          changed(true);
+          render();
+          announce(copy().taskDeleted);
+        } else {
+          state = pendingAction === "import" ? pendingImport : newState(state.language);
+          syncCustomTasks();
+          storageBlocked = false;
+          selectedPhase = "all";
+          expandedAll = false;
+          element("search").value = "";
+          element("status-filter").value = "all";
+          for (const key of Object.keys(tagDefinitions)) element(key + "-filter").value = "all";
+          changed(true);
+          render();
+          announce(pendingAction === "import" ? copy().imported : copy().resetDone);
+        }
+      }
+      pendingAction = null;
+      pendingImport = null;
+      pendingTaskId = null;
+    });
+
+    function confirmTaskDeletion(taskId) {
+      pendingTaskId = taskId;
+      confirmAction("delete-task", copy().deleteTaskConfirm);
+    }
+
+    element("export").addEventListener("click", () => {
+      persist();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = make("a");
+      link.href = url;
+      const name = state.organization.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 60) || "client";
+      link.download = "workforce-v" + PLAN_VERSION + "-" + name + "-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announce(copy().exportPrepared);
+    });
+
+    function csvCell(value) {
+      let text = value === undefined || value === null ? "" : String(value);
+      if (/^[\t\r\n]/.test(text) || /^ *[=+\-@]/.test(text)) text = "'" + text;
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    function buildCsv() {
+      const generatedAt = new Date().toISOString();
+      const headers = [
+        "plan_id", "plan_version", "plan_released_at", "exported_at", "organization", "coordinator",
+        "phase_index", "phase_short", "phase_title", "phase_owner", "phase_note",
+        "task_title", "task_hint", "status_code", "status_label", "applicable", "owner", "due_date", "completed_at", "notes_evidence",
+        "priority_code", "priority_label", "criticality_code", "criticality_label", "impact_code", "impact_label", "reference_count", "reference_titles", "reference_urls"
+      ];
+      const rows = [headers];
+      phases.forEach((phase, phaseIndex) => {
+        const localizedPhase = phaseCopy(phase);
+        phase.tasks.forEach(task => {
+          const item = state.tasks[task[0]];
+          const localizedTask = taskCopy(task);
+          const references = taskReferences.get(task[0]) || [];
+          rows.push([
+            state.planId, PLAN_VERSION, PLAN_RELEASE_DATE, generatedAt, state.organization, state.coordinator,
+            phaseIndex + 1, localizedPhase.short, localizedPhase.title, localizedPhase.owner, localizedPhase.note,
+            localizedTask[0], localizedTask[1] || "", item.status, copy().statuses[item.status], item.status !== "na", item.owner, item.due, item.completedAt, item.note,
+            item.tags.priority, item.tags.priority ? tagValueLabel(item.tags.priority) : "", item.tags.criticity, item.tags.criticity ? tagValueLabel(item.tags.criticity) : "", item.tags.impact, item.tags.impact ? tagValueLabel(item.tags.impact) : "",
+            references.length, references.map(referenceCopy).join("\n"), references.map(reference => reference.url).join("\n")
+          ]);
+        });
+      });
+      return "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+    }
+
+    element("export-csv").addEventListener("click", () => {
+      persist();
+      const blob = new Blob([buildCsv()], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = make("a");
+      link.href = url;
+      const name = state.organization.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 60) || "client";
+      link.download = "workforce-v" + PLAN_VERSION + "-" + name + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announce(copy().csvPrepared);
+    });
+
+    element("import").addEventListener("click", () => element("import-file").click());
+    element("import-file").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 2000000) throw new Error(copy().importTooLarge);
+        pendingImport = validateState(JSON.parse(await file.text()));
+        confirmAction("import", copy().importConfirm + (pendingImport.organization || copy().notProvided) + ".");
+      } catch (error) {
+        pendingImport = null;
+        announce(copy().importInvalid + error.message, true);
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+    for (const id of ["reset", "reset-mobile"]) element(id).addEventListener("click", () => confirmAction("reset", copy().resetConfirm));
+    element("language-selector").addEventListener("change", event => {
+      state.language = event.target.value === "en" ? "en" : "fr";
+      changed(true);
+      render();
+    });
+    for (const key of ["organization", "coordinator"]) element(key).addEventListener("input", event => { state[key] = event.target.value; changed(); });
+    element("search").addEventListener("input", applyFilters);
+    element("status-filter").addEventListener("change", applyFilters);
+    for (const key of Object.keys(tagDefinitions)) element(key + "-filter").addEventListener("change", applyFilters);
+    element("clear-filters").addEventListener("click", clearFilters);
+    element("expand").addEventListener("click", () => {
+      expandedAll = element("expand").getAttribute("aria-expanded") !== "true";
+      document.querySelectorAll(".phase:not([hidden])").forEach(section => { section.open = expandedAll; });
+      updateExpandButton();
+    });
+
+    function preparePrint() {
+      if (printSnapshot) return;
+      printSnapshot = [...document.querySelectorAll(".phase, .task, .task-details")].map(node => ({ node, hidden: node.hidden, open: node.open }));
+      for (const { node } of printSnapshot) {
+        node.hidden = false;
+        if (node.tagName === "DETAILS") node.open = true;
+      }
+      element("empty").hidden = true;
+      element("list-title").textContent = copy().allTopics;
+      element("result-count").textContent = tasks.length + " " + copy().searchItems;
+      document.querySelectorAll("textarea").forEach(node => { node.style.height = "auto"; node.style.height = node.scrollHeight + "px"; });
+    }
+
+    function restorePrint() {
+      if (!printSnapshot) return;
+      for (const { node, hidden, open } of printSnapshot) {
+        node.hidden = hidden;
+        if (node.tagName === "DETAILS") node.open = open;
+      }
+      printSnapshot = null;
+      document.querySelectorAll("textarea").forEach(node => { node.style.height = ""; });
+      applyFilters();
+    }
+
+    element("print").addEventListener("click", () => { persist(); preparePrint(); window.print(); restorePrint(); });
+    window.addEventListener("beforeprint", preparePrint);
+    window.addEventListener("afterprint", restorePrint);
+    window.addEventListener("pagehide", () => { if (saveTimer) persist(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && saveTimer) persist(); });
+    window.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY || event.key === null) {
+        storageBlocked = true;
+        clearTimeout(saveTimer);
+        storageWarning(copy().saveConflict);
+      }
+    });
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        state = validateState(JSON.parse(saved));
+        element("save-status").textContent = copy().restored + (state.updatedAt ? " / " + new Date(state.updatedAt).toLocaleString(state.language === "en" ? "en-CA" : "fr-CA") : "");
+      }
+    } catch {
+      storageBlocked = true;
+      storageWarning(copy().localInvalid);
+    }
+    syncCustomTasks();
+    render();
+  </script>
+</body>
+</html>

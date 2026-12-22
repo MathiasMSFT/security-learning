@@ -24,6 +24,7 @@ agents/                    Index Agents
     index.html
     assets/content.js      Contenu FR/EN, règles du simulateur et sources
 use-cases/                 Sous-site MkDocs Material (FR/EN) : la valeur des solutions
+apps/                      Applications autonomes, une par dossier (apps/secure-workforce-tenant/)
 .github/workflows/         Déploiement GitHub Pages
 ```
 
@@ -46,6 +47,13 @@ Une page peut remplacer le simulateur par le sien : si elle définit la fonction
 1. Copie un dossier d'index existant (par exemple `entra-id/`, sans sa page guide) et renomme-le.
 2. Adapte `index.html` (`data-page`, titre) et `assets/content.js` (`pageCopy`, `pageCards`).
 3. Déclare le sujet dans `topics` de [common.js](./assets/common.js) et ajoute le dossier à l'étape **Stage static website** du [workflow](./.github/workflows/pages.yml).
+
+## Ajouter une application
+
+Une application est une page autonome (HTML, CSS et JavaScript dans un seul fichier, sans dépendance externe) affichée dans la section **Applications** de l'accueil.
+
+1. Copie le fichier dans `apps/<id>/index.html` (le dossier `apps/` est déjà copié par le [workflow](./.github/workflows/pages.yml)).
+2. Déclare l'application dans `apps` de [common.js](./assets/common.js) (`id`, `title`, `tags`, `fr`, `en`) et ajoute la même carte, en français, dans la liste statique de [index.html](./index.html).
 
 ## Tester localement
 
