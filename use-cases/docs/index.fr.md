@@ -8,6 +8,8 @@ title: Accueil
 
 Des scénarios concrets qui montrent ce que chaque solution apporte, avec la preuve que vous pouvez en montrer dans votre propre tenant. [← Retour à Microsoft Security Notes](https://mathiasmsft.github.io/security-learning/index.html)
 
+*Pensé par un humain, réécrit par une IA*
+
 </div>
 
 !!! info "Comment lire ce site"
