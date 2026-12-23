@@ -8,7 +8,7 @@ title: Home
 
 Concrete scenarios that show what each solution brings, with the evidence you can show in your own tenant. [← Back to Microsoft Security Notes](https://mathiasmsft.github.io/security-learning/index.html)
 
-*Designed by a human, rewritten by an AI*
+*Designed by a human, written by an AI, validated by a human*
 
 </div>
 
