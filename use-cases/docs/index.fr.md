@@ -70,7 +70,7 @@ Des scénarios concrets qui montrent ce que chaque solution apporte, avec la pre
 | **[ID Governance](id-governance/index.md)** | Communiquer un identifiant et un mot de passe à un nouvel employé expose le mot de passe | Un manager demande un TAP par un package d’accès ; une custom extension appelle une Logic App qui l’envoie par courriel chiffré ; l’accès expire | Historique de la demande, journaux d’exécution de la Logic App, affectation qui expire |
 | **[Private Access](global-secure-access/index.md)** | Les utilisateurs distants ont besoin d’applications internes | Accès par Quick Access ou par application, sans VPN hérité | Règle active dans le client, état des connecteurs |
 | **[Agent ID](agents/index.md)** | Des agents IA sans identité ni responsable | Identités d’agent avec sponsor, accès gouverné et protégé | Sponsors, onglet Identités d’agent, journaux de connexion |
-| **[Azure](azure/index.md)** | Chaque Logic App implémente sa propre action d’envoi de courriel | Une Logic App de notification appelée par les autres, avec une managed identity limitée à une boîte aux lettres | Appels de la Logic App de notification, Application Access Policy qui restreint l’envoi |
+| **[Azure](azure/index.md)** | Chaque Logic App implémente sa propre action d’envoi de courriel | Une Logic App de notification appelée par les autres, avec une managed identity limitée à une boîte aux lettres | Appels de la Logic App de notification, assignation de rôle RBAC for Applications qui restreint l’envoi |
 
 ## Scénarios de bout en bout
 

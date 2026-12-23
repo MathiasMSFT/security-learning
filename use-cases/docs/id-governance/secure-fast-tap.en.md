@@ -101,11 +101,11 @@ Here is the flow of the Logic App linked to the custom extension.
 !!! info "Execution identity: a managed identity"
     The flow is run by a **managed identity**: there’s no secret or certificate to manage, and Microsoft recommends using a managed identity to authenticate the calls of a Logic App linked to a custom extension.
 
-    To send an email, the managed identity needs the **Mail.Send** Microsoft Graph application permission, which would let it send an email **as anyone**. To limit this risk, an **Application Access Policy** in Exchange Online restricts this identity to **a single mailbox**, held by a mail-enabled security group.
+    To send an email, the managed identity needs the **Mail.Send** Microsoft Graph application permission, which would let it send an email **as anyone**. To limit this risk, this permission is granted with **RBAC for Applications in Exchange Online**, with a resource scope:     the identity is restricted to **a single mailbox**.
 
-    The guide [Manage notifications with a Logic App](../azure/logic-app-notifications.md) describes this setup: creating the Consumption Logic App and its system-assigned managed identity, granting **Mail.Send** by script, creating the mail-enabled security group with its mailbox, then creating the access policy (`New-ApplicationAccessPolicy` with `RestrictAccess`). Sending the email can also go through a dedicated notification Logic App, called by the other Logic Apps, so this configuration isn’t repeated.
+        The guide [Manage notifications with a Logic App](../azure/logic-app-notifications.md) describes this setup: creating the Consumption Logic App and its system-assigned managed identity, creating its service principal in Exchange Online, then creating the management scope and the assignment of the **Application Mail.Send** role with this scope. Sending the email can also go through a dedicated notification Logic App, called by the other Logic Apps, so this configuration isn’t repeated.
 
-    Microsoft states that **RBAC for Applications in Exchange Online replaces Application Access Policies**. For a new deployment, prefer that mechanism: see [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
+    Microsoft states that RBAC for Applications in Exchange Online replaces Application Access Policies: see [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
 
 !!! note "Details coming soon"
     The details of each action (HTTP calls, permissions, message content) are being written.

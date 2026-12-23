@@ -70,7 +70,7 @@ Concrete scenarios that show what each solution brings, with the evidence you ca
 | **[ID Governance](id-governance/index.md)** | Communicating a username and password to a new employee exposes the password | A manager requests a TAP through an access package; a custom extension calls a Logic App that sends it in an encrypted email; the access expires | The request history, the Logic App run logs, the assignment that expires |
 | **[Private Access](global-secure-access/index.md)** | Remote users need internal applications | Access through Quick Access or per app, without a legacy VPN | Active rule in the client, connector status |
 | **[Agent ID](agents/index.md)** | AI agents with no identity or accountable person | Agent identities with a sponsor, governed and protected access | Sponsors, the Agent identities tab, sign-in logs |
-| **[Azure](azure/index.md)** | Each Logic App implements its own send-email action | A notification Logic App called by the others, with a managed identity limited to one mailbox | Calls to the notification Logic App, the Application Access Policy that restricts sending |
+| **[Azure](azure/index.md)** | Each Logic App implements its own send-email action | A notification Logic App called by the others, with a managed identity limited to one mailbox | Calls to the notification Logic App, the RBAC for Applications role assignment that restricts sending |
 
 ## End-to-end scenarios
 
