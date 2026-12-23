@@ -82,6 +82,9 @@ nav:
       - agents/temporary-access.md
       - agents/zero-trust-agents.md
       - agents/agent-logs.md
+  - Azure:
+      - azure/index.md
+      - azure/logic-app-notifications.md
 
 plugins:
   - search

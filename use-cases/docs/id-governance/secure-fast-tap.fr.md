@@ -103,7 +103,7 @@ Voici le flux de la Logic App liée à la custom extension.
 
     Pour envoyer un courriel, l’identité managée a besoin de la permission d’application Microsoft Graph **Mail.Send**, qui lui permettrait d’envoyer un courriel **au nom de n’importe qui**. Pour limiter ce risque, une **Application Access Policy** dans Exchange Online restreint cette identité à **une seule boîte aux lettres**, portée par un groupe de sécurité à extension messagerie.
 
-    Le guide [How to manage notification with Logic App](https://github.com/MathiasMSFT/MyWiki/blob/main/Logic-App/Notifications/README.md) (wiki de l’auteur) décrit cette mise en place : création de la Logic App Consommation et de son identité managée système, attribution de **Mail.Send** par script, création du groupe de sécurité à extension messagerie avec sa boîte aux lettres, puis création de la stratégie d’accès (`New-ApplicationAccessPolicy` avec `RestrictAccess`). L’envoi du courriel peut aussi passer par une Logic App de notification dédiée, appelée par les autres Logic Apps, pour ne pas répéter cette configuration.
+    Le guide [Gérer les notifications avec une Logic App](../azure/logic-app-notifications.md) décrit cette mise en place : création de la Logic App Consommation et de son identité managée système, attribution de **Mail.Send** par script, création du groupe de sécurité à extension messagerie avec sa boîte aux lettres, puis création de la stratégie d’accès (`New-ApplicationAccessPolicy` avec `RestrictAccess`). L’envoi du courriel peut aussi passer par une Logic App de notification dédiée, appelée par les autres Logic Apps, pour ne pas répéter cette configuration.
 
     Microsoft indique que **RBAC for Applications in Exchange Online remplace les Application Access Policies**. Pour un nouveau déploiement, privilégiez ce mécanisme : voir [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/fr-fr/exchange/permissions-exo/application-rbac).
 
@@ -160,5 +160,5 @@ En moins d’une minute, le nouvel employé peut se connecter avec un TAP, puis 
 - [Définir des règles de flux de messagerie pour chiffrer les messages électroniques](https://learn.microsoft.com/fr-fr/purview/define-mail-flow-rules-to-encrypt-email)
 - [Bonnes pratiques pour sécuriser l’extensibilité des extensions personnalisées vers Azure Logic Apps](https://learn.microsoft.com/fr-fr/entra/id-governance/custom-extension-security)
 - [Contrôle d’accès en fonction du rôle pour les applications dans Exchange Online](https://learn.microsoft.com/fr-fr/exchange/permissions-exo/application-rbac)
-- [How to manage notification with Logic App](https://github.com/MathiasMSFT/MyWiki/blob/main/Logic-App/Notifications/README.md) (wiki de l’auteur)
+- [Gérer les notifications avec une Logic App](../azure/logic-app-notifications.md)
 - [Forces d’authentification de l’accès conditionnel](https://learn.microsoft.com/fr-fr/entra/identity/authentication/concept-authentication-strengths)

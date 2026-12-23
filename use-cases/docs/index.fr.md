@@ -11,7 +11,7 @@ Des scénarios concrets qui montrent ce que chaque solution apporte, avec la pre
 </div>
 
 !!! info "Comment lire ce site"
-    - Chaque solution a une **vue d’ensemble** et **une page par cas d’usage**. Chaque cas suit le même gabarit : **défi → ce que fait la solution → preuve à montrer → en savoir plus**.
+    - Chaque solution a une **vue d’ensemble** et **une page par cas d’usage**. Chaque cas suit le même gabarit : **défi → ce que fait la solution → implémentation de la solution → résultat → en savoir plus**. Les cas qui n’ont pas encore été repris gardent l’ancien gabarit, où l’implémentation et le résultat sont remplacés par une **preuve à montrer**.
     - Toute description du comportement d’un produit vient de **[Microsoft Learn](https://learn.microsoft.com/fr-fr/)** et est citée dans les sections *En savoir plus* et *Sources* de chaque page.
     - Les scénarios sont **illustratifs** : aucun client réel, **aucun chiffre de gain** n’est avancé. La valeur se démontre avec les preuves listées, dans votre propre tenant.
     - Une composition de plusieurs solutions est marquée **⚠️ Non vérifié comme procédure unique sur Microsoft Learn** : chaque maillon est documenté, mais pas l’enchaînement complet.
@@ -52,32 +52,41 @@ Des scénarios concrets qui montrent ce que chaque solution apporte, avec la pre
 
     [Voir les cas d’usage](agents/index.md)
 
+- :material-microsoft-azure: **[Azure](azure/index.md)**
+
+    ---
+
+    Des scénarios de Logic App réutilisables, comme l’envoi de notifications depuis une seule Logic App.
+
+    [Voir les cas d’usage](azure/index.md)
+
 </div>
 
 ## De la solution à la valeur
 
 | Solution | Le problème métier | Ce que la solution apporte | Preuve à montrer |
 | --- | --- | --- | --- |
-| **[Accès conditionnel](entra-id/index.md)** | Un mot de passe valide ne doit pas suffire pour tout accès | Des décisions d’accès fondées sur des signaux : bloquer, accorder, exiger des contrôles | Résultats par stratégie dans les journaux de connexion, onglet Couverture |
-| **[Gestion des droits d’accès](id-governance/index.md)** | Des accès accordés sans fin ni responsable | Packages d’accès avec approbation, expiration et délégation | États des demandes, affectations qui expirent |
+| **[Accès conditionnel](entra-id/conditional-access/index.md)** | Les comptes d’administration sont les plus sensibles et ne doivent pas dépendre d’un simple mot de passe | Une authentification multifacteur résistante à l’hameçonnage exigée pour les administrateurs, ciblés via un groupe de persona alimenté automatiquement | Résultat de la stratégie pour chaque connexion dans les journaux de connexion, mode rapport seul avant l’activation |
+| **[ID Governance](id-governance/index.md)** | Communiquer un identifiant et un mot de passe à un nouvel employé expose le mot de passe | Un manager demande un TAP par un package d’accès ; une custom extension appelle une Logic App qui l’envoie par courriel chiffré ; l’accès expire | Historique de la demande, journaux d’exécution de la Logic App, affectation qui expire |
 | **[Private Access](global-secure-access/index.md)** | Les utilisateurs distants ont besoin d’applications internes | Accès par Quick Access ou par application, sans VPN hérité | Règle active dans le client, état des connecteurs |
 | **[Agent ID](agents/index.md)** | Des agents IA sans identité ni responsable | Identités d’agent avec sponsor, accès gouverné et protégé | Sponsors, onglet Identités d’agent, journaux de connexion |
+| **[Azure](azure/index.md)** | Chaque Logic App implémente sa propre action d’envoi de courriel | Une Logic App de notification appelée par les autres, avec une managed identity limitée à une boîte aux lettres | Appels de la Logic App de notification, Application Access Policy qui restreint l’envoi |
 
 ## Scénarios de bout en bout
 
-### Constituer une équipe projet
+### Intégrer un nouvel employé avec un TAP
 
 ```mermaid
 flowchart LR
-    A[Demande d’un<br/>package d’accès] --> B[Approbation<br/>du responsable]
-    B --> C[Accès au groupe<br/>et aux applications]
-    C --> D[Accès conditionnel<br/>à la connexion]
-    D --> E[Private Access vers<br/>l’application interne]
-    E --> F[Expiration de<br/>l’affectation]
+    A[Le manager demande<br/>le package d’accès] --> B[Appel de la<br/>custom extension]
+    B --> C[La Logic App génère le TAP<br/>et l’envoie au manager]
+    C --> D[Courriel chiffré]
+    D --> E[Le nouvel employé se<br/>connecte avec le TAP]
+    E --> F[L’affectation expire<br/>après 1 jour]
 ```
 
 !!! warning "Non vérifié comme procédure unique sur Microsoft Learn"
-    Chaque maillon est documenté séparément. Pour Private Access, les utilisateurs doivent être affectés à l’application directement ou via un groupe (les groupes imbriqués ne sont pas pris en charge). Validez l’enchaînement dans un tenant de laboratoire.
+    Ce scénario est la conception de l’auteur : chaque maillon est documenté séparément (package d’accès, custom extension, Logic App, TAP, chiffrement Exchange), mais pas l’enchaînement complet. Validez-le dans un tenant de laboratoire.
 
 ### Introduire un agent IA
 
@@ -98,9 +107,9 @@ Plutôt que des gains chiffrés, appuyez-vous sur des preuves que votre tenant p
 
 | Ce que vous voulez montrer | Où le voir |
 | --- | --- |
-| Quelles applications sont protégées par l’accès conditionnel | Onglet *Couverture* de l’accès conditionnel |
-| L’effet d’une stratégie avant de l’appliquer | Mode rapport seul, vue d’impact des stratégies, outil What If |
-| Le cycle de vie d’un accès | États de la demande d’un package d’accès, de *Soumise* à *Accès expiré* |
+| Que la connexion des administrateurs est bien évaluée par la stratégie | Onglets *Accès conditionnel* et *Rapport seul* des détails du journal de connexion |
+| L’effet d’une stratégie avant de l’appliquer | Mode rapport seul, vue d’impact des stratégies |
+| Qu’un TAP a bien été demandé, livré puis retiré | Détails de l’historique de la demande du package d’accès, journaux d’exécution de la Logic App, affectation qui expire |
 | La santé du chemin vers les applications privées | État des connecteurs, testeur de stratégie du client |
 | Qui répond de chaque agent | Sponsors et onglet *Identités d’agent* |
 | Ce que font les agents | Journaux de connexion Microsoft Entra |

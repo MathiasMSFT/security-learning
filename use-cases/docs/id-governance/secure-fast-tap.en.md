@@ -103,7 +103,7 @@ Here is the flow of the Logic App linked to the custom extension.
 
     To send an email, the managed identity needs the **Mail.Send** Microsoft Graph application permission, which would let it send an email **as anyone**. To limit this risk, an **Application Access Policy** in Exchange Online restricts this identity to **a single mailbox**, held by a mail-enabled security group.
 
-    The guide [How to manage notification with Logic App](https://github.com/MathiasMSFT/MyWiki/blob/main/Logic-App/Notifications/README.md) (the author’s wiki) describes this setup: creating the Consumption Logic App and its system-assigned managed identity, granting **Mail.Send** by script, creating the mail-enabled security group with its mailbox, then creating the access policy (`New-ApplicationAccessPolicy` with `RestrictAccess`). Sending the email can also go through a dedicated notification Logic App, called by the other Logic Apps, so this configuration isn’t repeated.
+    The guide [Manage notifications with a Logic App](../azure/logic-app-notifications.md) describes this setup: creating the Consumption Logic App and its system-assigned managed identity, granting **Mail.Send** by script, creating the mail-enabled security group with its mailbox, then creating the access policy (`New-ApplicationAccessPolicy` with `RestrictAccess`). Sending the email can also go through a dedicated notification Logic App, called by the other Logic Apps, so this configuration isn’t repeated.
 
     Microsoft states that **RBAC for Applications in Exchange Online replaces Application Access Policies**. For a new deployment, prefer that mechanism: see [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
 
@@ -160,5 +160,5 @@ In less than one minute, the new employee can sign in with a TAP, then change th
 - [Define mail flow rules to encrypt email messages](https://learn.microsoft.com/en-us/purview/define-mail-flow-rules-to-encrypt-email)
 - [Best practices for securing the custom extension extensibility to Azure Logic Apps](https://learn.microsoft.com/en-us/entra/id-governance/custom-extension-security)
 - [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac)
-- [How to manage notification with Logic App](https://github.com/MathiasMSFT/MyWiki/blob/main/Logic-App/Notifications/README.md) (the author’s wiki)
+- [Manage notifications with a Logic App](../azure/logic-app-notifications.md)
 - [Conditional Access authentication strengths](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths)
