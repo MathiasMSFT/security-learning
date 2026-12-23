@@ -23,6 +23,7 @@ No human, neither at the helpdesk nor among the managers, has the privilege requ
 - A **Microsoft Entra ID group**.
 - An **ID Governance license**.
 - An **Azure subscription**.
+- An **Exchange mail flow rule** (transport rule) that **encrypts outgoing email**: the TAP is sent in an encrypted email.
 
 ### Steps
 
@@ -79,8 +80,35 @@ The extension then appears in the **Custom Extensions** tab of the catalog, and 
 !!! info "Good to know"
     A new Logic App created from this wizard starts **blank**: you then need to edit its definition in the Logic App designer. The path `/subscriptions/{SubscriptionId}/resourceGroups/{RG Name}/providers/Microsoft.Logic/workflows/{Logicapp Name}` can’t exceed 150 characters.
 
-!!! note "Logic App coming soon"
-    The Logic App used to generate and send the TAP will be added to this page.
+#### The Logic App
+
+Here is the flow of the Logic App linked to the custom extension.
+
+![Logic App flow: manual trigger, initialize an HTML variable, condition, then get the manager’s mail, generate the TAP, build the HTML message, and send the TAP to the manager](images/secure-fast-tap-logic-app.png){ loading=lazy }
+
+1. **manual**: the trigger of the Logic App.
+2. **Initialize html**: initializes the variable that will hold the body of the email.
+3. **Condition – If AP = IGA-TAP**: the flow only runs if the condition is true. Otherwise (**False**), no action runs.
+4. If the condition is true (**True**):
+    1. **HTTP – Get mail of manager**: gets the manager’s email address.
+    2. **HTTP – Generate TAP – 1h**: generates the TAP, with a lifetime of 1 hour.
+    3. **Append html** then **Append html – close**: build the HTML body of the message that contains the TAP.
+    4. **HTTP – Send TAP to manager**: sends the TAP to the manager by email.
+
+!!! info "Security: an OAuth policy protects the Logic App"
+    An **OAuth authorization policy** is defined on the Logic App trigger: only the **Entitlement Management application** can run it. Calls from Microsoft Entra ID Governance to a Logic App are authorized with **Microsoft Entra access tokens**; *proof-of-possession* (PoP) tokens are used by default for extensions created from the user interface. Microsoft also recommends **disabling the shared access signature (SAS) authorization scheme**: it’s disabled by default for Logic Apps created from the custom extensions wizard after April 29, 2024.
+
+!!! info "Execution identity: a managed identity"
+    The flow is run by a **managed identity**: there’s no secret or certificate to manage, and Microsoft recommends using a managed identity to authenticate the calls of a Logic App linked to a custom extension.
+
+    To send an email, the managed identity needs the **Mail.Send** Microsoft Graph application permission, which would let it send an email **as anyone**. To limit this risk, an **Application Access Policy** in Exchange Online restricts this identity to **a single mailbox**, held by a mail-enabled security group.
+
+    The guide [How to manage notification with Logic App](https://github.com/MathiasMSFT/MyWiki/blob/main/Logic-App/Notifications/README.md) (the author’s wiki) describes this setup: creating the Consumption Logic App and its system-assigned managed identity, granting **Mail.Send** by script, creating the mail-enabled security group with its mailbox, then creating the access policy (`New-ApplicationAccessPolicy` with `RestrictAccess`). Sending the email can also go through a dedicated notification Logic App, called by the other Logic Apps, so this configuration isn’t repeated.
+
+    Microsoft states that **RBAC for Applications in Exchange Online replaces Application Access Policies**. For a new deployment, prefer that mechanism: see [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
+
+!!! note "Details coming soon"
+    The details of each action (HTTP calls, permissions, message content) are being written.
 
 #### Step 4: create the "Request a TAP" access package
 
@@ -129,4 +157,8 @@ In less than one minute, the new employee can sign in with a TAP, then change th
 - [Trigger Logic Apps with custom extensions in entitlement management](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-logic-apps-integration)
 - [Create an access package in entitlement management](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create)
 - [Change lifecycle settings for an access package](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-lifecycle-policy)
+- [Define mail flow rules to encrypt email messages](https://learn.microsoft.com/en-us/purview/define-mail-flow-rules-to-encrypt-email)
+- [Best practices for securing the custom extension extensibility to Azure Logic Apps](https://learn.microsoft.com/en-us/entra/id-governance/custom-extension-security)
+- [Role Based Access Control for Applications in Exchange Online](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac)
+- [How to manage notification with Logic App](https://github.com/MathiasMSFT/MyWiki/blob/main/Logic-App/Notifications/README.md) (the author’s wiki)
 - [Conditional Access authentication strengths](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths)
