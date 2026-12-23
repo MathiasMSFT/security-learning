@@ -72,10 +72,7 @@ nav:
       - id-governance/secure-fast-tap.md
   - Global Secure Access:
       - global-secure-access/index.md
-      - global-secure-access/no-legacy-vpn.md
-      - global-secure-access/per-app-policy.md
-      - global-secure-access/gradual-deployment.md
-      - global-secure-access/resilient-path.md
+      - global-secure-access/configure-global-secure-access.md
   - Agents:
       - agents/index.md
       - agents/accountability.md

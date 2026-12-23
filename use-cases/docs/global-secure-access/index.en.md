@@ -22,29 +22,11 @@ The active rule in the client, and the connector status.
 
 <div class="grid cards" markdown>
 
-- **[Reach internal applications without a legacy VPN](no-legacy-vpn.md)**
+- **[Configure Global Secure Access](configure-global-secure-access.md)**
 
     ---
 
-    Quick Access with the Global Secure Access client.
-
-- **[Apply a different policy to a sensitive application](per-app-policy.md)**
-
-    ---
-
-    Per-app access, with its own assignments and Conditional Access policies.
-
-- **[Deploy gradually](gradual-deployment.md)**
-
-    ---
-
-    Custom Private Access profiles for a progressive rollout.
-
-- **[Make the access path resilient](resilient-path.md)**
-
-    ---
-
-    Connector groups with at least two connectors.
+    The Global Secure Access configuration steps.
 
 </div>
 
@@ -54,6 +36,4 @@ All pages are on Microsoft Learn.
 
 - [What is Global Secure Access?](https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access)
 - [Microsoft Entra Private Access](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access)
-- [Configure per-app access](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-per-app-access)
-- [Microsoft Entra private network connectors](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-connectors)
 - [Traffic forwarding profiles](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-traffic-forwarding)
