@@ -22,29 +22,11 @@ Les sponsors, l’onglet *Identités d’agent* et les journaux de connexion.
 
 <div class="grid cards" markdown>
 
-- **[Savoir qui est responsable de chaque agent](accountability.md)**
+- **[Gouvernance des agents via Entra](agent-governance-entra.md)**
 
     ---
 
-    Identités d’agent et sponsor obligatoire.
-
-- **[Donner à un agent un accès adapté et temporaire](temporary-access.md)**
-
-    ---
-
-    Gestion des droits d’accès pour les identités d’agent, avec expiration.
-
-- **[Appliquer les principes Zero Trust aux agents](zero-trust-agents.md)**
-
-    ---
-
-    Accès conditionnel pour les agents.
-
-- **[Distinguer l’activité des agents dans les journaux](agent-logs.md)**
-
-    ---
-
-    Authentifications des agents journalisées comme émanant d’agents IA.
+    À venir.
 
 </div>
 
@@ -53,7 +35,4 @@ Les sponsors, l’onglet *Identités d’agent* et les journaux de connexion.
 Toutes les pages sont sur Microsoft Learn.
 
 - [Que sont les identités d’agent ?](https://learn.microsoft.com/fr-fr/entra/agent-id/what-are-agent-identities)
-- [Propriétaires, sponsors et responsables](https://learn.microsoft.com/fr-fr/entra/agent-id/agent-owners-sponsors-managers)
-- [Accès conditionnel pour les agents](https://learn.microsoft.com/fr-fr/entra/identity/conditional-access/agent-id)
 - [Gouverner les identités et accès des agents](https://learn.microsoft.com/fr-fr/entra/id-governance/agent-id-governance-overview)
-- [Bonnes pratiques pour Microsoft Entra Agent ID](https://learn.microsoft.com/fr-fr/entra/agent-id/best-practices-agent-id)

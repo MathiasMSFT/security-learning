@@ -75,10 +75,7 @@ nav:
       - global-secure-access/configure-global-secure-access.md
   - Agents:
       - agents/index.md
-      - agents/accountability.md
-      - agents/temporary-access.md
-      - agents/zero-trust-agents.md
-      - agents/agent-logs.md
+      - agents/agent-governance-entra.md
   - Azure:
       - azure/index.md
       - azure/logic-app-notifications.md
